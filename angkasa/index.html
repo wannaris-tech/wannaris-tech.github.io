@@ -523,128 +523,431 @@
             const pointLight = new THREE.PointLight(0xffffff, 0.8, 100);
             pointLight.position.set(5, 10, -10);
             scene.add(pointLight);
+
+            updatePlanetsLayout();
         }
 
+        function updatePlanetsLayout() {
+            if (!backgroundPlanets || backgroundPlanets.length < 5 || !camera) return;
+
+            const isMobile = window.innerWidth < 768;
+            const [p1, p2Group, p3, p4, p5] = backgroundPlanets;
+
+            if (isMobile) {
+                // Kira sempadan paparan kamera sebenar supaya semua planet masuk dalam skrin telefon
+                const halfTan = Math.tan((camera.fov * Math.PI) / 360);
+                const getBounds = (z) => {
+                    const dist = camera.position.z - z;
+                    const halfH = dist * halfTan;
+                    const halfW = halfH * camera.aspect;
+                    return { halfW, halfH };
+                };
+
+                // Planet Gas Biru (atas kiri, di bawah kotak soalan)
+                const b1 = getBounds(-25);
+                p1.position.set(-b1.halfW * 0.58, camera.position.y + b1.halfH * 0.30, -25);
+                p1.scale.set(0.7, 0.7, 0.7);
+
+                // Planet Bergelang (tengah kanan)
+                const b2 = getBounds(-30);
+                p2Group.position.set(b2.halfW * 0.52, camera.position.y + b2.halfH * 0.14, -30);
+                p2Group.scale.set(0.68, 0.68, 0.68);
+
+                // Planet Merah (bawah kiri)
+                const b3 = getBounds(-20);
+                p3.position.set(-b3.halfW * 0.58, camera.position.y - b3.halfH * 0.42, -20);
+                p3.scale.set(0.8, 0.8, 0.8);
+
+                // Planet Ungu (bawah kanan)
+                const b4 = getBounds(-22);
+                p4.position.set(b4.halfW * 0.58, camera.position.y - b4.halfH * 0.55, -22);
+                p4.scale.set(0.78, 0.78, 0.78);
+
+                // Bulan Kecil (bawah tengah, di atas teks panduan)
+                const b5 = getBounds(-25);
+                p5.position.set(-b5.halfW * 0.10, camera.position.y - b5.halfH * 0.65, -25);
+                p5.scale.set(0.9, 0.9, 0.9);
+            } else {
+                // Kekalkan kedudukan asal untuk komputer dan tablet besar
+                p1.position.set(-15, 12, -25); p1.scale.set(1, 1, 1);
+                p2Group.position.set(16, 5, -30); p2Group.scale.set(1, 1, 1);
+                p3.position.set(-12, -10, -20); p3.scale.set(1, 1, 1);
+                p4.position.set(12, -15, -22); p4.scale.set(1, 1, 1);
+                p5.position.set(0, 18, -25); p5.scale.set(1, 1, 1);
+            }
+        }
+
+        // --- ROKET 3D ---
         function createRocket() {
             rocket = new THREE.Group();
-            
-            const metalMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.6, roughness: 0.3 });
-            const redMat = new THREE.MeshStandardMaterial({ color: 0xef4444, metalness: 0.5, roughness: 0.3 });
-            const darkMat = new THREE.MeshStandardMaterial({ color: 0x333333, metalness: 0.8, roughness: 0.2 });
-            
-            const body = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 2.5, 32), metalMat);
-            const nose = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.5, 32), redMat); nose.position.y = 2.0;
 
-            const ringG = new THREE.TorusGeometry(0.7, 0.05, 16, 32);
-            const ring1 = new THREE.Mesh(ringG, darkMat); ring1.position.y = 1.0; ring1.rotation.x = Math.PI / 2;
-            const ring2 = new THREE.Mesh(ringG, darkMat); ring2.position.y = -1.0; ring2.rotation.x = Math.PI / 2;
+            // Badan utama roket (children[0] dikekalkan untuk kesan warna apabila salah jawab)
+            const bodyMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.6, roughness: 0.3 });
+            const bodyMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.9, 2.6, 32), bodyMat);
+            rocket.add(bodyMesh);
 
-            const frame = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.08, 16, 32), darkMat); frame.position.set(0, 0.5, 0.68);
-            const win = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.1, 32), new THREE.MeshStandardMaterial({ color: 0x3b82f6, metalness: 0.9, roughness: 0.1, transparent: true, opacity: 0.8 }));
-            win.rotation.x = Math.PI / 2; win.position.set(0, 0.5, 0.65);
+            // Muncung kon roket
+            const noseMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.7, roughness: 0.25 });
+            const noseMesh = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.35, 32), noseMat);
+            noseMesh.position.y = 1.97;
+            rocket.add(noseMesh);
 
-            const finG = new THREE.ConeGeometry(0.15, 1.4, 32);
-            const finPositions = [
-                {x: -0.7, y: -0.8, z: 0, rz: Math.PI / 6, rx: 0},
-                {x: 0.7, y: -0.8, z: 0, rz: -Math.PI / 6, rx: 0},
-                {x: 0, y: -0.8, z: -0.7, rz: 0, rx: -Math.PI / 6},
-                {x: 0, y: -0.8, z: 0.7, rz: 0, rx: Math.PI / 6},
-            ];
-            finPositions.forEach(p => {
-                const fin = new THREE.Mesh(finG, redMat);
-                fin.position.set(p.x, p.y, p.z); fin.rotation.z = p.rz; fin.rotation.x = p.rx;
-                rocket.add(fin);
-            });
+            // Gelang logam atas & bawah badan
+            const ringMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.25 });
+            const topRing = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.06, 12, 32), ringMat);
+            topRing.rotation.x = Math.PI / 2;
+            topRing.position.y = 1.28;
+            rocket.add(topRing);
 
-            const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.6, 0.5, 32), darkMat); nozzle.position.y = -1.5;
-            
-            const flame = new THREE.Mesh(new THREE.ConeGeometry(0.5, 2.0, 16), new THREE.MeshBasicMaterial({color: 0xfbbf24}));
-            flame.position.y = -2.5; flame.rotation.z = Math.PI; flame.name = "flame";
-            
-            const innerFlame = new THREE.Mesh(new THREE.ConeGeometry(0.3, 1.2, 16), new THREE.MeshBasicMaterial({color: 0xffffff}));
-            innerFlame.position.y = -2.1; innerFlame.rotation.z = Math.PI; innerFlame.name = "innerFlame";
+            const bottomRing = new THREE.Mesh(new THREE.TorusGeometry(0.89, 0.07, 12, 32), ringMat);
+            bottomRing.rotation.x = Math.PI / 2;
+            bottomRing.position.y = -1.15;
+            rocket.add(bottomRing);
 
-            rocket.add(body, nose, ring1, ring2, frame, win, nozzle, flame, innerFlame);
-            rocket.scale.set(0.7, 0.7, 0.7); 
+            // Tingkap bulat dengan bingkai torus
+            const frameMesh = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.08, 16, 32), ringMat);
+            frameMesh.position.set(0, 0.45, 0.78);
+            rocket.add(frameMesh);
+
+            const glassMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, metalness: 0.9, roughness: 0.1 });
+            const glassMesh = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), glassMat);
+            glassMesh.scale.set(1, 1, 0.35);
+            glassMesh.position.set(0, 0.45, 0.76);
+            rocket.add(glassMesh);
+
+            // 4 Sirip roket 3D
+            const finMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.65, roughness: 0.3 });
+            const finGeo = new THREE.BoxGeometry(0.14, 1.15, 0.75);
+            for (let i = 0; i < 4; i++) {
+                const finPivot = new THREE.Group();
+                const fin = new THREE.Mesh(finGeo, finMat);
+                fin.position.set(0, -0.85, 0.95);
+                fin.rotation.x = 0.35;
+                finPivot.add(fin);
+                finPivot.rotation.y = (i * Math.PI) / 2;
+                rocket.add(finPivot);
+            }
+
+            // Corong enjin bawah (Nozzle)
+            const nozzleMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.85, roughness: 0.3 });
+            const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.72, 0.45, 24), nozzleMat);
+            nozzle.position.y = -1.48;
+            rocket.add(nozzle);
+
+            // Api enjin 2 lapisan (luar & dalam)
+            const flameMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.9 });
+            const flame = new THREE.Mesh(new THREE.ConeGeometry(0.48, 1.5, 16), flameMat);
+            flame.rotation.x = Math.PI;
+            flame.position.y = -2.35;
+            flame.name = "flame";
+            rocket.add(flame);
+
+            const innerFlameMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+            const innerFlame = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.95, 16), innerFlameMat);
+            innerFlame.rotation.x = Math.PI;
+            innerFlame.position.y = -2.1;
+            innerFlame.name = "innerFlame";
+            rocket.add(innerFlame);
+
+            rocket.scale.set(0.7, 0.7, 0.7);
             rocket.position.set(0, -6, 0);
             scene.add(rocket);
         }
 
+        // --- ANGKASAWAN 3D ---
         function createAstronaut() {
             astronaut = new THREE.Group();
-            
-            const suitM = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.8, metalness: 0.1});
-            const jointM = new THREE.MeshStandardMaterial({color: 0x64748b, roughness: 0.7});
-            
-            const glass = new THREE.Mesh(new THREE.SphereGeometry(0.65, 32, 32), new THREE.MeshPhysicalMaterial({
-                color: 0x333333, transmission: 0.6, opacity: 1.0, transparent: true, roughness: 0.05, metalness: 0.2
-            })); glass.position.set(0, 0.15, 0.12);
-            
-            const head = new THREE.Mesh(new THREE.SphereGeometry(0.75, 32, 32), suitM);
-            const body = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.55, 1.2, 32), suitM); body.position.y = -1.0;
-            const pack = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.0, 0.5), new THREE.MeshStandardMaterial({color: 0x3b82f6, roughness: 0.6})); pack.position.set(0, -0.9, -0.6);
-            const belt = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.08, 16, 32), jointM); belt.position.y = -1.5; belt.rotation.x = Math.PI / 2;
-            
-            const limbG = new THREE.CylinderGeometry(0.2, 0.18, 0.8, 32);
-            const armL = new THREE.Mesh(limbG, suitM); armL.position.set(-0.7, -0.8, 0); armL.rotation.z = Math.PI / 4;
-            const armR = new THREE.Mesh(limbG, suitM); armR.position.set(0.7, -0.8, 0); armR.rotation.z = -Math.PI / 4;
-            const legL = new THREE.Mesh(limbG, suitM); legL.position.set(-0.25, -2.0, 0);
-            const legR = new THREE.Mesh(limbG, suitM); legR.position.set(0.25, -2.0, 0);
 
-            astronaut.add(head, glass, body, pack, belt, armL, armR, legL, legR);
-            updateAstronautLayout();
+            // Bahan pakaian angkasawan (EVA Suit) dan visor hitam berkilat
+            const suitMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.42, metalness: 0.08 });
+            const helmetShellMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.22, metalness: 0.12 });
+            const jointMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.55, metalness: 0.15 });
+            const collarMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.3, metalness: 0.8 });
+            const darkTrimMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.48, metalness: 0.35 });
+            const visorMat = new THREE.MeshPhongMaterial({ color: 0x07090e, emissive: 0x04070d, specular: 0xffffff, shininess: 160 });
+            const visorGlossMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.55 });
+            const lampMat = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, emissive: 0x38bdf8, emissiveIntensity: 0.9, roughness: 0.2 });
+            const accentBlueMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.4, metalness: 0.2 });
+            const accentRedMat = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.4, metalness: 0.2 });
+            const accentGreenMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.35, metalness: 0.2 });
+
+            // 1. Kepala & Topi Keledar Realistik yang Lebih Cantik dengan Visor Hitam Berkilat
+            const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.47, 32, 32), helmetShellMat);
+            helmet.scale.set(1.0, 1.02, 1.02);
+            helmet.position.set(0, 0.98, 0);
+            astronaut.add(helmet);
+
+            // Jalur aerodinamik atas topi keledar
+            const crestPivot = new THREE.Group();
+            crestPivot.position.set(0, 0.98, 0);
+            crestPivot.rotation.y = Math.PI / 2;
+            const helmetCrest = new THREE.Mesh(new THREE.TorusGeometry(0.475, 0.022, 12, 24, Math.PI * 0.56), accentBlueMat);
+            helmetCrest.rotation.z = Math.PI * 0.22;
+            crestPivot.add(helmetCrest);
+            astronaut.add(crestPivot);
+
+            // Visor hitam melengkung penuh & berkilat (terserlah kemas di hadapan topi keledar)
+            const visor = new THREE.Mesh(new THREE.SphereGeometry(0.44, 32, 32), visorMat);
+            visor.scale.set(0.94, 0.76, 0.85);
+            visor.position.set(0, 0.99, 0.18);
+            astronaut.add(visor);
+
+            // Kilauan pantulan cahaya pada visor hitam
+            const visorGloss1 = new THREE.Mesh(new THREE.SphereGeometry(0.085, 14, 14), visorGlossMat);
+            visorGloss1.scale.set(0.95, 0.35, 0.15);
+            visorGloss1.position.set(-0.17, 1.13, 0.495);
+            visorGloss1.rotation.set(0.35, -0.45, -0.55);
+            astronaut.add(visorGloss1);
+
+            const visorGloss2 = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 12), visorGlossMat);
+            visorGloss2.scale.set(1.0, 0.8, 0.3);
+            visorGloss2.position.set(-0.245, 1.035, 0.478);
+            astronaut.add(visorGloss2);
+
+            // Bingkai visor logam & pelindung atas visor (brow guard)
+            const visorRim = new THREE.Mesh(new THREE.TorusGeometry(0.365, 0.036, 16, 36), collarMat);
+            visorRim.scale.set(1.11, 0.91, 1.0);
+            visorRim.position.set(0, 0.99, 0.255);
+            astronaut.add(visorRim);
+
+            const visorBrow = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.028, 12, 24, Math.PI * 0.72), darkTrimMat);
+            visorBrow.scale.set(1.09, 0.92, 1.0);
+            visorBrow.rotation.z = Math.PI * 0.14;
+            visorBrow.rotation.x = -0.15;
+            visorBrow.position.set(0, 0.99, 0.27);
+            astronaut.add(visorBrow);
+
+            // Pod komunikasi sisi & lampu LED mini topi keledar
+            const earPodGeo = new THREE.CylinderGeometry(0.1, 0.1, 0.1, 20);
+            const earCapGeo = new THREE.CylinderGeometry(0.072, 0.072, 0.12, 18);
+            const lampGeo = new THREE.SphereGeometry(0.036, 12, 12);
+
+            [-1, 1].forEach((side) => {
+                const pod = new THREE.Mesh(earPodGeo, collarMat);
+                pod.rotation.z = Math.PI / 2;
+                pod.position.set(side * 0.47, 0.98, 0.02);
+                astronaut.add(pod);
+
+                const cap = new THREE.Mesh(earCapGeo, helmetShellMat);
+                cap.rotation.z = Math.PI / 2;
+                cap.position.set(side * 0.49, 0.98, 0.02);
+                astronaut.add(cap);
+
+                const lamp = new THREE.Mesh(lampGeo, lampMat);
+                lamp.position.set(side * 0.47, 1.04, 0.12);
+                astronaut.add(lamp);
+            });
+
+            // Gelang leher logam & jalur biru topi keledar
+            const neckRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.055, 14, 28), collarMat);
+            neckRing.rotation.x = Math.PI / 2;
+            neckRing.position.set(0, 0.56, 0);
+            astronaut.add(neckRing);
+
+            const neckAccent = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.018, 10, 28), accentBlueMat);
+            neckAccent.rotation.x = Math.PI / 2;
+            neckAccent.position.set(0, 0.52, 0);
+            astronaut.add(neckAccent);
+
+            // 2. Badan Atas (Hard Upper Torso), Bahu & Pinggul
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.34, 0.78, 24), suitMat);
+            torso.scale.set(1.12, 1.0, 0.82);
+            torso.position.set(0, 0.14, 0);
+            astronaut.add(torso);
+
+            // Panel Kawalan Dada (DCM)
+            const dcmBox = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.26, 0.14), suitMat);
+            dcmBox.position.set(0, 0.18, 0.31);
+            astronaut.add(dcmBox);
+
+            const dcmScreen = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.04), darkTrimMat);
+            dcmScreen.position.set(0, 0.22, 0.37);
+            astronaut.add(dcmScreen);
+
+            const btnRed = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, 0.04), accentRedMat);
+            btnRed.position.set(-0.09, 0.1, 0.37);
+            astronaut.add(btnRed);
+
+            const btnBlue = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, 0.04), accentBlueMat);
+            btnBlue.position.set(0, 0.1, 0.37);
+            astronaut.add(btnBlue);
+
+            const btnGreen = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, 0.04), accentGreenMat);
+            btnGreen.position.set(0.09, 0.1, 0.37);
+            astronaut.add(btnGreen);
+
+            // Tali pinggang & bahagian pinggul
+            const waistRing = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.045, 12, 24), collarMat);
+            waistRing.rotation.x = Math.PI / 2;
+            waistRing.scale.set(1.08, 0.85, 1);
+            waistRing.position.set(0, -0.25, 0);
+            astronaut.add(waistRing);
+
+            const pelvis = new THREE.Mesh(new THREE.SphereGeometry(0.35, 20, 16), suitMat);
+            pelvis.scale.set(1.05, 0.72, 0.82);
+            pelvis.position.set(0, -0.34, 0);
+            astronaut.add(pelvis);
+
+            // 3. Beg Sokongan Hayat (PLSS Backpack) & Antena
+            const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.82, 0.32), suitMat);
+            backpack.position.set(0, 0.18, -0.4);
+            astronaut.add(backpack);
+
+            const packTrim = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.18, 0.34), jointMat);
+            packTrim.position.set(0, -0.18, -0.4);
+            astronaut.add(packTrim);
+
+            const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.42, 8), collarMat);
+            antenna.position.set(0.24, 0.78, -0.42);
+            astronaut.add(antenna);
+
+            const antennaTip = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), accentRedMat);
+            antennaTip.position.set(0.24, 1.0, -0.42);
+            astronaut.add(antennaTip);
+
+            // 4. Lengan Kiri & Kanan Berartikulasi (Bahu, Siku, Pergelangan & Sarung Tangan)
+            function buildArm(side) {
+                const armGroup = new THREE.Group();
+
+                const shoulder = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), suitMat);
+                armGroup.add(shoulder);
+
+                const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.11, 0.38, 16), suitMat);
+                upperArm.position.set(0, -0.2, 0);
+                armGroup.add(upperArm);
+
+                const stripe = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.02, 10, 20), accentRedMat);
+                stripe.rotation.x = Math.PI / 2;
+                stripe.position.set(0, -0.15, 0);
+                armGroup.add(stripe);
+
+                const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 14), jointMat);
+                elbow.position.set(0, -0.4, 0);
+                armGroup.add(elbow);
+
+                const forearmGroup = new THREE.Group();
+                forearmGroup.position.set(0, -0.4, 0);
+                forearmGroup.rotation.x = -0.65;
+                forearmGroup.rotation.z = side * -0.25;
+
+                const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.095, 0.34, 16), suitMat);
+                forearm.position.set(0, -0.18, 0);
+                forearmGroup.add(forearm);
+
+                const wrist = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.022, 10, 20), collarMat);
+                wrist.rotation.x = Math.PI / 2;
+                wrist.position.set(0, -0.35, 0);
+                forearmGroup.add(wrist);
+
+                const glove = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), darkTrimMat);
+                glove.scale.set(0.95, 1.2, 0.85);
+                glove.position.set(0, -0.45, 0.02);
+                forearmGroup.add(glove);
+
+                armGroup.add(forearmGroup);
+                return armGroup;
+            }
+
+            const leftArm = buildArm(-1);
+            leftArm.position.set(-0.46, 0.4, 0);
+            leftArm.rotation.z = -0.45;
+            leftArm.rotation.x = -0.15;
+            astronaut.add(leftArm);
+
+            const rightArm = buildArm(1);
+            rightArm.position.set(0.46, 0.4, 0);
+            rightArm.rotation.z = 0.85;
+            rightArm.rotation.x = -0.35;
+            astronaut.add(rightArm);
+
+            // 5. Kaki Kiri & Kanan Berartikulasi (Peha, Lutut, Betis & But Angkasa)
+            function buildLeg(bendX, angleZ) {
+                const legGroup = new THREE.Group();
+
+                const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.13, 0.42, 16), suitMat);
+                thigh.position.set(0, -0.21, 0);
+                legGroup.add(thigh);
+
+                const knee = new THREE.Mesh(new THREE.SphereGeometry(0.135, 14, 14), jointMat);
+                knee.position.set(0, -0.43, 0);
+                legGroup.add(knee);
+
+                const shinGroup = new THREE.Group();
+                shinGroup.position.set(0, -0.43, 0);
+                shinGroup.rotation.x = bendX;
+
+                const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.115, 0.4, 16), suitMat);
+                shin.position.set(0, -0.21, 0);
+                shinGroup.add(shin);
+
+                const ankle = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.02, 10, 20), accentBlueMat);
+                ankle.rotation.x = Math.PI / 2;
+                ankle.position.set(0, -0.39, 0);
+                shinGroup.add(ankle);
+
+                // But angkasawan
+                const bootUpper = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.34), suitMat);
+                bootUpper.position.set(0, -0.46, 0.07);
+                shinGroup.add(bootUpper);
+
+                const bootToe = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), suitMat);
+                bootToe.scale.set(1.0, 0.72, 1.1);
+                bootToe.position.set(0, -0.47, 0.22);
+                shinGroup.add(bootToe);
+
+                const bootSole = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.07, 0.38), darkTrimMat);
+                bootSole.position.set(0, -0.54, 0.08);
+                shinGroup.add(bootSole);
+
+                legGroup.add(shinGroup);
+                legGroup.rotation.z = angleZ;
+                return legGroup;
+            }
+
+            const leftLeg = buildLeg(0.28, -0.08);
+            leftLeg.position.set(-0.2, -0.42, 0);
+            leftLeg.rotation.x = -0.18;
+            astronaut.add(leftLeg);
+
+            const rightLeg = buildLeg(0.45, 0.1);
+            rightLeg.position.set(0.2, -0.42, 0);
+            rightLeg.rotation.x = -0.32;
+            astronaut.add(rightLeg);
+
             scene.add(astronaut);
+            updateAstronautLayout();
         }
 
         function updateAstronautLayout() {
-            if (!astronaut) return;
+            if (!astronaut || !camera) return;
+
             const isMobile = window.innerWidth < 768;
             if (isMobile) {
-                // Alih sedikit ke kanan dan jauhkan sedikit ke latar belakang supaya kelihatan penuh di telefon
-                astronaut.scale.set(0.85, 0.85, 0.85);
-                astronautBasePos.x = -3.4;
-                astronautBasePos.y = 3.2;
-                astronautBasePos.z = -10;
+                const zPos = -10;
+                const dist = camera.position.z - zPos;
+                const halfH = dist * Math.tan((camera.fov * Math.PI) / 360);
+                const halfW = halfH * camera.aspect;
+
+                // Beralih sedikit ke kanan supaya bentuk penuh kelihatan di telefon tanpa ganggu roket/nombor
+                astronautBasePos = {
+                    x: -Math.min(3.4, halfW * 0.52),
+                    y: camera.position.y - halfH * 0.18,
+                    z: zPos
+                };
+                astronaut.scale.set(0.75, 0.75, 0.75);
             } else {
-                astronaut.scale.set(1.1, 1.1, 1.1);
-                astronautBasePos.x = -6.5;
-                astronautBasePos.y = 2.0;
-                astronautBasePos.z = -9;
+                astronautBasePos = { x: -6.5, y: 2, z: -9 };
+                astronaut.scale.set(0.85, 0.85, 0.85);
             }
             astronaut.position.set(astronautBasePos.x, astronautBasePos.y, astronautBasePos.z);
         }
 
-        function createTextSprite(text, isCorrect) {
-            const canvas = document.createElement('canvas');
-            canvas.width = 256; canvas.height = 256;
-            const ctx = canvas.getContext('2d');
-            
-            ctx.shadowColor = '#fcd34d'; ctx.shadowBlur = 30; ctx.fillStyle = '#fbbf24'; 
-            ctx.beginPath(); ctx.arc(128, 128, 90, 0, Math.PI * 2); ctx.fill();
-            
-            ctx.shadowBlur = 0; ctx.lineWidth = 10; ctx.strokeStyle = '#d97706'; ctx.stroke();
-            ctx.font = "bold 90px 'Fredoka One', sans-serif"; ctx.fillStyle = '#78350f'; 
-            ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, 128, 138);
-
-            const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas) }));
-            sprite.scale.set(3, 3, 1); sprite.userData = { value: text, isCorrect: isCorrect };
-            return sprite;
-        }
-
-        function createMeteor() {
-            const meteor = new THREE.Mesh(new THREE.DodecahedronGeometry(0.8, 0), new THREE.MeshLambertMaterial({color: 0x78350f}));
-            meteor.position.set((Math.random() - 0.5) * 16, 12 + Math.random() * 5, 0);
-            meteor.rotation.set(Math.random(), Math.random(), Math.random());
-            meteor.userData = { speedX: (Math.random() - 0.5) * 0.05, speedY: -(0.05 + Math.random() * 0.05), rotSpeed: Math.random() * 0.05 };
-            scene.add(meteor); meteors.push(meteor);
-        }
-
-        // --- UI MENUS ---
+        // --- MENU TAHAP 4 & KOLEKSI LENCANA ---
         function showLevel4Menu() {
             document.getElementById('main-levels').classList.add('hidden');
             document.getElementById('btn-lencana').classList.add('hidden');
             document.getElementById('level4-missions').classList.remove('hidden');
-            document.getElementById('menu-desc').innerText = "Pilih Misi Komander untuk menguji kemahiran lanjutan anda!";
+            document.getElementById('menu-desc').innerText = "Tahap 4: Pilih satu daripada 4 Misi Komander Roket Elit!";
         }
 
         function hideLevel4Menu() {
@@ -654,240 +957,385 @@
             document.getElementById('menu-desc').innerText = "Selesaikan soalan Matematik dengan menangkap jawapan bintang yang betul!";
         }
 
-        function showBadgesMenu() {
+        function renderBadges() {
             const container = document.getElementById('badges-container');
+            if (!container) return;
             container.innerHTML = '';
-            
-            badgeData.forEach(b => {
-                const hasBadge = userBadges.includes(b.id);
-                // Jika ada lencana warnakan cerah, jika tiada jadikan pudar (kelabu)
-                const opacityClass = hasBadge ? 'opacity-100' : 'opacity-40 grayscale';
-                const bgClass = hasBadge ? 'bg-gradient-to-b from-yellow-500/20 to-yellow-700/40 border-yellow-500/50' : 'bg-white/5 border-white/10';
-                const textClass = hasBadge ? 'text-yellow-300' : 'text-gray-400';
-                const statusText = hasBadge ? '<div class="text-[10px] text-green-400 mt-2 uppercase font-bold bg-green-900/40 px-2 py-1 rounded-full">Dimiliki</div>' : '<div class="text-[10px] text-gray-400 mt-2 uppercase font-bold bg-gray-800/60 px-2 py-1 rounded-full">Terkunci</div>';
-                
-                container.innerHTML += `
-                    <div class="flex flex-col items-center justify-between p-3 md:p-4 rounded-2xl border-2 ${bgClass} ${opacityClass} transition-all">
-                        <div class="text-4xl md:text-5xl mb-2 drop-shadow-md">${b.icon}</div>
-                        <div class="text-xs md:text-sm font-heading ${textClass} leading-tight">${b.name}</div>
-                        ${statusText}
+
+            badgeData.forEach(badge => {
+                const unlocked = userBadges.includes(badge.id);
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border-2 flex flex-col items-center justify-center transition ${
+                    unlocked
+                        ? 'bg-gradient-to-b from-yellow-500/30 to-amber-700/30 border-yellow-400 shadow-[0_0_15px_rgba(250,204,21,0.3)]'
+                        : 'bg-black/40 border-white/10 opacity-50 grayscale'
+                }`;
+                card.innerHTML = `
+                    <div class="text-4xl md:text-5xl mb-2">${badge.icon}</div>
+                    <div class="font-heading text-sm md:text-base text-white leading-tight mb-1">${badge.name}</div>
+                    <div class="text-xs font-bold ${unlocked ? 'text-green-300' : 'text-gray-400'}">
+                        ${unlocked ? 'Dimiliki ✓' : 'Terkunci 🔒'}
                     </div>
                 `;
+                container.appendChild(card);
             });
+        }
 
-            document.getElementById('menu-screen').classList.add('hidden');
+        function showBadgesMenu() {
+            renderBadges();
             document.getElementById('badges-screen').classList.remove('hidden');
         }
 
         function hideBadgesMenu() {
             document.getElementById('badges-screen').classList.add('hidden');
-            document.getElementById('menu-screen').classList.remove('hidden');
         }
 
-        // --- FUNGSI RESET LENCANA ---
         function confirmResetBadges() {
-            playSound('pop');
             document.getElementById('reset-confirm-screen').classList.remove('hidden');
         }
 
         function cancelResetBadges() {
-            playSound('pop');
             document.getElementById('reset-confirm-screen').classList.add('hidden');
         }
 
         function executeResetBadges() {
-            playSound('pop');
-            userBadges = []; // Kosongkan senarai lencana
-            localStorage.removeItem('MisiAngkasa_Badges'); // Buang data simpanan tempatan
+            userBadges = [];
+            localStorage.removeItem('MisiAngkasa_Badges');
+            renderBadges();
             document.getElementById('reset-confirm-screen').classList.add('hidden');
-            showBadgesMenu(); // Segar semula paparan menu lencana supaya kembali "Terkunci"
         }
 
-        // --- MATH QUESTION GENERATOR ---
+        // --- PENJANAAN SOALAN MATEMATIK (TIADA NEGATIF, TIADA SIFIR, ANTI-ULANGAN) ---
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
         function generateMathLogic() {
-            let qText = "", correct = 0, wrong1 = 0, wrong2 = 0, starCount = 3;
+            let text = "";
+            let answer = 0;
+            let numChoices = currentLevel === 1 ? 2 : 3;
+            let fixedChoices = null;
+
             let attempts = 0;
-
             do {
+                fixedChoices = null;
+                attempts++;
+
                 if (currentLevel === 1) {
-                    // TAHAP 1: Persediaan Prasekolah (Kiraan objek angkasa & asas nilai)
-                    const type = Math.floor(Math.random() * 3);
-                    starCount = 2; // Tahap 1 sentiasa 2 pilihan
-                    
+                    // Tahap 1: Persediaan Prasekolah (usia 5 tahun)
+                    const type = randInt(0, 2);
                     if (type === 0) {
-                        // Lebih besar / Lebih kecil
-                        if (Math.random() < 0.5) {
-                            let a = Math.floor(Math.random() * 5) + 1;
-                            correct = a + Math.floor(Math.random() * 3) + 1;
-                            qText = `Nombor yang lebih\nbesar daripada ${a}?`;
-                            wrong1 = Math.max(0, a - 1);
-                        } else {
-                            let a = Math.floor(Math.random() * 5) + 4;
-                            correct = a - (Math.floor(Math.random() * 3) + 1);
-                            qText = `Nombor yang lebih\nkecil daripada ${a}?`;
-                            wrong1 = a + 1;
-                        }
+                        // Mengira objek bertema angkasa (1 hingga 5)
+                        const spaceItems = [
+                            { emoji: '⭐', name: 'bintang' },
+                            { emoji: '🪐', name: 'planet' },
+                            { emoji: '🚀', name: 'roket' },
+                            { emoji: '🛸', name: 'piring terbang' },
+                            { emoji: '🌎', name: 'bumi' }
+                        ];
+                        const item = spaceItems[randInt(0, spaceItems.length - 1)];
+                        answer = randInt(1, 5);
+                        const icons = Array(answer).fill(item.emoji).join(' ');
+                        text = `Berapa ${item.name} ini?\n${icons}`;
                     } else if (type === 1) {
-                        // Lengkapkan turutan
-                        let start = Math.floor(Math.random() * 5) + 1;
-                        correct = start + 2;
-                        qText = `Lengkapkan:\n${start}, ${start+1}, _ , ${start+3}`;
-                        wrong1 = correct + 1;
+                        // Isi tempat kosong urutan nombor
+                        const start = randInt(1, 6);
+                        const missingIdx = randInt(1, 2);
+                        const seq = [start, start + 1, start + 2, start + 3];
+                        answer = seq[missingIdx];
+                        const display = seq.map((n, idx) => idx === missingIdx ? '_' : n).join(', ');
+                        text = `Isi tempat kosong:\n${display}`;
                     } else {
-                        // Kira objek bertemakan angkasa
-                        const emojis = ['🚀', '⭐', '🪐', '🌎', '🛸'];
-                        const emoji = emojis[Math.floor(Math.random() * emojis.length)];
-                        correct = Math.floor(Math.random() * 5) + 1; // Kira 1 hingga 5
-                        let str = Array(correct).fill(emoji).join(' ');
-                        qText = `Kira bilangan objek:\n${str}`;
-                        wrong1 = correct === 1 ? 2 : correct + (Math.random() < 0.5 ? 1 : -1);
+                        // Banding nombor lebih besar atau lebih kecil
+                        let a = randInt(1, 9);
+                        let b = randInt(1, 9);
+                        while (b === a) b = randInt(1, 9);
+                        const askBigger = Math.random() < 0.5;
+                        answer = askBigger ? Math.max(a, b) : Math.min(a, b);
+                        text = askBigger
+                            ? `Nombor mana lebih BESAR?\n${a} atau ${b}`
+                            : `Nombor mana lebih KECIL?\n${a} atau ${b}`;
+                        fixedChoices = [a, b];
                     }
-                    
                 } else if (currentLevel === 2) {
-                    // TAHAP 2: Prasekolah - Tahun 1
-                    let type2 = Math.floor(Math.random() * 3);
-                    if (type2 === 0) {
-                        let a = Math.floor(Math.random() * 5) + 1;
-                        let b = Math.floor(Math.random() * 5) + 1;
-                        correct = a + b;
-                        qText = `${a} + ${b} = ?`;
-                    } else if (type2 === 1) {
-                        let a = Math.floor(Math.random() * 5) + 5;
-                        let b = Math.floor(Math.random() * 4) + 1;
-                        correct = a - b;
-                        qText = `${a} - ${b} = ?`;
+                    // Tahap 2: Prasekolah - Tahun 1 (Tambah, Tolak asas & Nombor hilang)
+                    const type = randInt(0, 2);
+                    if (type === 0) {
+                        const a = randInt(1, 9);
+                        const b = randInt(1, 10 - a);
+                        answer = a + b;
+                        text = `${a} + ${b} = ?`;
+                    } else if (type === 1) {
+                        const a = randInt(3, 10);
+                        const b = randInt(1, a);
+                        answer = a - b;
+                        text = `${a} - ${b} = ?`;
                     } else {
-                        let a = Math.floor(Math.random() * 5) + 1;
-                        correct = Math.floor(Math.random() * 5) + 2;
-                        let sum = a + correct;
-                        qText = `${a} + _ = ${sum}`;
+                        if (Math.random() < 0.5) {
+                            const a = randInt(2, 9);
+                            const missing = randInt(1, 6);
+                            const total = a + missing;
+                            answer = missing;
+                            text = `${a} + _ = ${total}`;
+                        } else {
+                            const total = randInt(6, 15);
+                            const missing = randInt(1, total - 1);
+                            const rem = total - missing;
+                            answer = missing;
+                            text = `${total} - _ = ${rem}`;
+                        }
                     }
-                    wrong1 = correct + 1; 
-                    wrong2 = Math.max(0, correct - 1);
-
                 } else if (currentLevel === 3) {
-                    // TAHAP 3: Tahun 1 (Penyelesaian Masalah Ringkas)
-                    let a = Math.floor(Math.random() * 10) + 8;
-                    let b = Math.floor(Math.random() * 6) + 2;
-                    if (Math.random() < 0.5) {
-                        correct = a + b;
-                        qText = `Ali ada ${a} bintang.\nDia dapat ${b} lagi.\nJumlah bintang?`;
+                    // Tahap 3: Tahun 1 (Tambah/tolak lingkungan 20 & soalan cerita, tiada negatif)
+                    const type = randInt(0, 2);
+                    if (type === 0) {
+                        const a = randInt(5, 14);
+                        const b = randInt(2, 20 - a);
+                        answer = a + b;
+                        text = `${a} + ${b} = ?`;
+                    } else if (type === 1) {
+                        const a = randInt(10, 20);
+                        const b = randInt(2, a - 1);
+                        answer = a - b;
+                        text = `${a} - ${b} = ?`;
                     } else {
-                        correct = a - b;
-                        qText = `Roket ada ${a} tenaga.\nGuna ${b} tenaga.\nBaki tenaga?`;
+                        const stories = [
+                            () => { const a = randInt(6, 12), b = randInt(3, 8); return { q: `Ali ada ${a} bintang.\nDapat ${b} lagi. Jumlah?`, ans: a + b }; },
+                            () => { const a = randInt(12, 20), b = randInt(3, a - 2); return { q: `Roket ada ${a} tenaga.\nGuna ${b}. Baki tenaga?`, ans: a - b }; },
+                            () => { const a = randInt(5, 11), b = randInt(4, 9); return { q: `Ada ${a} planet.\nJumpa ${b} lagi. Jumlah?`, ans: a + b }; },
+                            () => { const a = randInt(11, 19), b = randInt(2, a - 2); return { q: `Adam ada ${a} pelekat.\nBeri ${b} pada adik. Baki?`, ans: a - b }; }
+                        ];
+                        const s = stories[randInt(0, stories.length - 1)]();
+                        text = s.q;
+                        answer = s.ans;
                     }
-                    wrong1 = correct + 2; 
-                    wrong2 = Math.max(1, correct - 1);
-                    
                 } else {
-                    // TAHAP 4: Tahun 1 Lanjutan (Pecahan kepada 4 Misi)
-                    let activeMission = currentMission;
-                    if (activeMission === 1) {
-                        // Misi 1: Bintang Bijak
-                        if (Math.random() < 0.5) {
-                            let a = Math.floor(Math.random() * 20) + 10;
-                            let b = Math.floor(Math.random() * 15) + 5;
-                            correct = a + b;
-                            qText = `${a} + ${b} = ?`;
-                        } else {
-                            let a = Math.floor(Math.random() * 15) + 10;
-                            correct = Math.floor(Math.random() * 12) + 5;
-                            let sum = a + correct;
-                            qText = `${a} + _ = ${sum}`;
-                        }
-                    } else if (activeMission === 2) {
-                        // Misi 2: Cabaran Meteor (Tolak lebih mencabar <= 50)
-                        if (Math.random() < 0.5) {
-                            let a = Math.floor(Math.random() * 20) + 20; // 20-39
-                            let b = Math.floor(Math.random() * 10) + 5;  // 5-14 (Kawal b lebih kecil untuk elak jawapan negatif)
-                            correct = a - b;
-                            qText = `${a} - ${b} = ?`;
-                        } else {
-                            let a = Math.floor(Math.random() * 20) + 20;
-                            correct = Math.floor(Math.random() * 15) + 5;
-                            let diff = a - correct;
-                            qText = `${a} - _ = ${diff}`;
-                        }
-                    } else if (activeMission === 3) {
-                        // Misi 3: Rahsia Planet (Soalan cerita lingkungan 50)
-                        if (Math.random() < 0.5) {
-                            let a = Math.floor(Math.random() * 15) + 15;
-                            let b = Math.floor(Math.random() * 10) + 5;
-                            correct = a + b;
-                            qText = `Ada ${a} planet biru.\nAda ${b} planet merah.\nJumlah planet?`;
-                        } else {
-                            let a = Math.floor(Math.random() * 20) + 25; // 25-44
-                            let b = Math.floor(Math.random() * 10) + 5;  // 5-14 (Kawal b lebih kecil untuk elak baki kotak jadi negatif)
-                            correct = a - b;
-                            qText = `Bawa ${a} kotak.\nTurunkan ${b}.\nBaki kotak?`;
-                        }
-                    } else {
-                        // Misi 4: Misi Komander (Campuran)
-                        let type = Math.floor(Math.random() * 3);
+                    // Tahap 4: Komander Roket Elit (4 Misi, tiada sifir, tiada jawapan negatif, lingkungan 50)
+                    if (currentMission === 1) {
+                        // Misi 1: Bintang Bijak (Tambah, tolak & nombor hilang)
+                        const type = randInt(0, 2);
                         if (type === 0) {
-                            let a = Math.floor(Math.random() * 20) + 15;
-                            let b = Math.floor(Math.random() * 10) + 5;
-                            correct = a + b;
-                            qText = `Misi 4:\n${a} + ${b} = ?`;
+                            const a = randInt(10, 28);
+                            const b = randInt(5, 45 - a);
+                            answer = a + b;
+                            text = `${a} + ${b} = ?`;
                         } else if (type === 1) {
-                            let a = Math.floor(Math.random() * 30) + 20;
-                            let b = Math.floor(Math.random() * 15) + 5;
-                            correct = a - b;
-                            qText = `Misi 4:\n${a} - ${b} = ?`;
+                            const a = randInt(20, 45);
+                            const b = randInt(5, a - 2);
+                            answer = a - b;
+                            text = `${a} - ${b} = ?`;
                         } else {
-                            let a = Math.floor(Math.random() * 15) + 15;
-                            correct = Math.floor(Math.random() * 10) + 10;
-                            let sum = a + correct;
-                            qText = `Misi 4:\n${a} + _ = ${sum}`;
+                            const a = randInt(10, 25);
+                            const missing = randInt(4, 15);
+                            answer = missing;
+                            text = `${a} + _ = ${a + missing}`;
+                        }
+                    } else if (currentMission === 2) {
+                        // Misi 2: Cabaran Meteor (Operasi mencabar & melengkapkan ayat)
+                        const type = randInt(0, 2);
+                        if (type === 0) {
+                            const a = randInt(15, 32);
+                            const b = randInt(8, 50 - a);
+                            answer = a + b;
+                            text = `${a} + ${b} = ?`;
+                        } else if (type === 1) {
+                            const total = randInt(25, 50);
+                            const missing = randInt(6, total - 5);
+                            answer = missing;
+                            text = `${total} - _ = ${total - missing}`;
+                        } else {
+                            const b = randInt(6, 18);
+                            const rem = randInt(8, 25);
+                            answer = b + rem;
+                            text = `_ - ${b} = ${rem}`;
+                        }
+                    } else if (currentMission === 3) {
+                        // Misi 3: Rahsia Planet (Soalan cerita menggunakan "kotak" & situasi harian)
+                        const stories = [
+                            () => { const a = randInt(20, 40), b = randInt(5, a - 5); return { q: `Bawa ${a} kotak.\nTurunkan ${b}. Baki kotak?`, ans: a - b }; },
+                            () => { const a = randInt(12, 26), b = randInt(8, 20); return { q: `Ada ${a} kotak di roket.\nTambah ${b} lagi. Jumlah?`, ans: a + b }; },
+                            () => { const a = randInt(15, 30), b = randInt(6, 18); return { q: `Ali kumpul ${a} bintang.\nDapat ${b} lagi. Jumlah?`, ans: a + b }; },
+                            () => { const a = randInt(25, 48), b = randInt(8, a - 5); return { q: `Stesen ada ${a} bateri.\nGuna ${b}. Baki bateri?`, ans: a - b }; },
+                            () => { const a = randInt(18, 36), b = randInt(5, a - 4); return { q: `Siti ada ${a} buku.\nBeri ${b} pada kawan. Baki?`, ans: a - b }; }
+                        ];
+                        const s = stories[randInt(0, stories.length - 1)]();
+                        text = s.q;
+                        answer = s.ans;
+                    } else {
+                        // Misi 4: Misi Komander (Gabungan tambah & tolak, nombor hilang & cerita)
+                        const type = randInt(0, 2);
+                        if (type === 0) {
+                            // Gabungan tambah & tolak tanpa keputusan negatif
+                            const a = randInt(10, 24);
+                            const b = randInt(5, 16);
+                            const c = randInt(3, a + b - 2);
+                            answer = a + b - c;
+                            text = `${a} + ${b} - ${c} = ?`;
+                        } else if (type === 1) {
+                            const a = randInt(18, 35);
+                            const b = randInt(5, a - 4);
+                            const c = randInt(4, 15);
+                            answer = a - b + c;
+                            text = `${a} - ${b} + ${c} = ?`;
+                        } else {
+                            const a = randInt(15, 30);
+                            const b = randInt(5, 14);
+                            const c = randInt(4, a + b - 3);
+                            answer = a + b - c;
+                            text = `Ada ${a} kotak, tambah ${b},\nkeluar ${c}. Baki kotak?`;
                         }
                     }
-                    wrong1 = correct + (Math.floor(Math.random() * 4) + 1); 
-                    // Guna Math.max untuk pastikan jawapan salah yang dicipta TIDAK menjadi nombor negatif
-                    wrong2 = Math.max(0, correct - (Math.floor(Math.random() * 4) + 1)); 
                 }
-            } while (qText === lastQuestionText && attempts++ < 10);
-            
-            lastQuestionText = qText;
+            } while (text === lastQuestionText && attempts < 10);
 
-            // Pastikan pilihan jawapan berbeza (unik) dan tidak bertindih
-            let answers = [];
-            if (wrong1 === correct) wrong1++;
-            if (wrong2 === correct || wrong2 === wrong1) wrong2 += 2;
-            
-            if (starCount === 3) answers = [correct, wrong1, wrong2];
-            else answers = [correct, wrong1];
-            
-            answers.sort(() => Math.random() - 0.5);
-            return { text: qText, correctAns: correct, options: answers };
+            lastQuestionText = text;
+
+            // Jana pilihan jawapan (pastikan unik dan TIADA nombor negatif)
+            let choices = [];
+            if (fixedChoices) {
+                choices = [...fixedChoices];
+            } else {
+                choices.push(answer);
+                const minVal = (currentLevel === 1) ? 1 : 0;
+                const deltaRange = answer > 15 ? 5 : 3;
+                let guard = 0;
+                while (choices.length < numChoices && guard < 50) {
+                    guard++;
+                    let offset = randInt(-deltaRange, deltaRange);
+                    if (offset === 0) offset = randInt(1, 3);
+                    let candidate = answer + offset;
+                    if (candidate < minVal) candidate = answer + Math.abs(offset) + choices.length;
+                    if (!choices.includes(candidate)) {
+                        choices.push(candidate);
+                    }
+                }
+            }
+
+            // Kocok kedudukan pilihan jawapan
+            for (let i = choices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [choices[i], choices[j]] = [choices[j], choices[i]];
+            }
+
+            return { text, answer, choices };
+        }
+
+        // --- BINTANG JAWAPAN & METEOR ---
+        function createAnswerStar(value, isCorrect) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            // Kesan cahaya keemasan
+            ctx.save();
+            ctx.shadowColor = 'rgba(251, 191, 36, 0.9)';
+            ctx.shadowBlur = 24;
+            ctx.beginPath();
+            ctx.arc(128, 128, 92, 0, Math.PI * 2);
+            ctx.fillStyle = '#fbbf24';
+            ctx.fill();
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.stroke();
+            ctx.restore();
+
+            // Nombor jawapan yang besar dan jelas
+            ctx.fillStyle = '#5c2d0c';
+            ctx.font = 'bold 92px "Fredoka One", "Nunito", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(value), 128, 134);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            const material = new THREE.SpriteMaterial({ map: texture, transparent: true });
+            const sprite = new THREE.Sprite(material);
+
+            const isMobile = window.innerWidth < 768;
+            const starSize = isMobile ? 2.15 : 2.75;
+            sprite.scale.set(starSize, starSize, 1);
+            sprite.userData = { value, isCorrect };
+
+            return sprite;
+        }
+
+        function createMeteors() {
+            meteors.forEach(m => scene.remove(m));
+            meteors = [];
+
+            let count = 0;
+            if (currentLevel === 2) count = 1;
+            else if (currentLevel === 3) count = 2;
+            else if (currentLevel === 4) count = 4;
+
+            const isMobile = window.innerWidth < 768;
+            const spreadX = isMobile ? 6 : 14;
+
+            for (let i = 0; i < count; i++) {
+                const mat = new THREE.MeshStandardMaterial({
+                    color: i % 2 === 0 ? 0xb45309 : 0x9a3412,
+                    roughness: 0.9,
+                    metalness: 0.1
+                });
+                const mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.65, 0), mat);
+                mesh.position.set(
+                    (Math.random() - 0.5) * spreadX,
+                    10 + Math.random() * 8,
+                    0
+                );
+                mesh.userData = {
+                    speedX: (Math.random() - 0.5) * 0.02,
+                    speedY: -(0.03 + Math.random() * 0.025),
+                    rotSpeed: 0.015 + Math.random() * 0.02
+                };
+                scene.add(mesh);
+                meteors.push(mesh);
+            }
         }
 
         function loadQuestion() {
-            if (questionCount >= MAX_QUESTIONS) { endGame(); return; }
+            document.getElementById('score-display').innerText = `${score}/${MAX_QUESTIONS}`;
 
-            const qData = generateMathLogic();
-            currentAnswer = qData.correctAns;
-            isFirstTryCorrect = true; // Set penanda kembali kepada TRUE
-            
-            document.getElementById('question-text').innerText = qData.text;
-            document.getElementById('score-display').innerText = `${score}/10`;
+            if (questionCount >= MAX_QUESTIONS) {
+                endGame();
+                return;
+            }
 
-            answerStars.forEach(s => scene.remove(s)); answerStars = [];
+            // Set semula penanda cubaan pertama untuk soalan baharu
+            isFirstTryCorrect = true;
 
+            const q = generateMathLogic();
+            currentAnswer = q.answer;
+            document.getElementById('question-text').innerText = q.text;
+
+            // Buang bintang jawapan lama
+            answerStars.forEach(s => scene.remove(s));
+            answerStars = [];
+
+            // Kira kedudukan mendatar supaya semua nombor jelas & tidak terpotong di telefon
             const isMobile = window.innerWidth < 768;
-            let positionsX = qData.options.length === 2 ? 
-                (isMobile ? [-1.8, 1.8] : [-4, 4]) : 
-                (isMobile ? [-2.5, 0, 2.5] : [-5, 0, 5]);
-            
-            qData.options.forEach((opt, idx) => {
-                const star = createTextSprite(opt.toString(), opt === qData.correctAns);
-                star.position.set(positionsX[idx], 10 + Math.random() * 2, 0);
-                scene.add(star); answerStars.push(star);
+            let positionsX = [];
+            if (isMobile) {
+                const halfH = camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
+                const halfW = halfH * camera.aspect;
+                const safeSpread = Math.min(2.4, Math.max(1.5, halfW * 0.6));
+                positionsX = q.choices.length === 2
+                    ? [-safeSpread * 0.65, safeSpread * 0.65]
+                    : [-safeSpread, 0, safeSpread];
+            } else {
+                positionsX = q.choices.length === 2 ? [-3.5, 3.5] : [-5, 0, 5];
+            }
+
+            q.choices.forEach((val, idx) => {
+                const star = createAnswerStar(val, val === q.answer);
+                const startY = 7.5 + (idx % 2) * 1.6;
+                star.position.set(positionsX[idx], startY, 0);
+                scene.add(star);
+                answerStars.push(star);
             });
 
-            // Meteor difficulty
-            if (currentLevel >= 2) {
-                let maxMeteors = currentLevel === 4 ? 4 : (currentLevel === 3 ? 3 : 2);
-                while(meteors.length < maxMeteors) createMeteor();
+            if (meteors.length === 0) {
+                createMeteors();
             }
         }
 
@@ -1089,6 +1537,7 @@
             camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
             updateAstronautLayout();
+            updatePlanetsLayout();
         }
 
         function onKeyDown(e) {
