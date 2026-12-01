@@ -1,0 +1,3183 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CelikPlay – Permainan Pendidikan Digital Interaktif Kanak-Kanak (5–7 Tahun)</title>
+  <meta name="description" content="Kenalkan anak kepada nombor, wang, matematik asas dan perkataan Bahasa Inggeris melalui 4 pengalaman permainan interaktif CelikPlay. Cuba demo percuma sekarang!">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CelikPlay – Belajar Jadi Lebih Menyeronokkan Sambil Bermain">
+  <meta property="og:description" content="Permainan pendidikan interaktif untuk anak 5–7 tahun: Kedai Roti Tappy, English First Words, Pasar Mini Bijak & Bonus Misi Angkasa.">
+  <!-- Placeholder untuk OG Image sebenar apabila tersedia -->
+  <meta property="og:image" content="assets/celikplay-og-placeholder.png">
+
+  <!-- Google Fonts: Fredoka (Tajuk mesra kanak-kanak) & Plus Jakarta Sans (Teks bersih & moden) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Ruang untuk kod Analytics (Contoh: Google Analytics / Meta Pixel) pada masa hadapan -->
+  <!-- <script> /* Masukkan kod tracking anda di sini */ </script> -->
+
+  <style>
+    /* ==========================================================================
+       RESET ASAS & EMBED COMPATIBILITY SCOPE (#celikplay-sales)
+       Semua gaya di-scope di bawah #celikplay-sales supaya selamat untuk embed/iframe
+       ========================================================================== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #F8FAFC;
+    }
+
+    #celikplay-sales {
+      --cp-blue-dark: #0F4C81;
+      --cp-blue: #1D70B8;
+      --cp-blue-light: #EBF5FF;
+      --cp-yellow: #FFB800;
+      --cp-yellow-hover: #E5A500;
+      --cp-yellow-light: #FFF8E1;
+      --cp-green: #10B981;
+      --cp-green-light: #ECFDF5;
+      --cp-coral: #F43F5E;
+      --cp-purple: #7C3AED;
+      --cp-bg: #F8FAFC;
+      --cp-surface: #FFFFFF;
+      --cp-text-main: #0F172A;
+      --cp-text-muted: #475569;
+      --cp-border: #E2E8F0;
+      --cp-radius-sm: 12px;
+      --cp-radius-md: 20px;
+      --cp-radius-lg: 28px;
+      --cp-shadow-sm: 0 6px 18px rgba(15, 76, 129, 0.07), 0 2px 6px rgba(15, 76, 129, 0.04);
+      --cp-shadow-md: 0 16px 36px rgba(15, 76, 129, 0.12), 0 4px 12px rgba(15, 76, 129, 0.06);
+      --cp-shadow-lg: 0 26px 54px rgba(15, 76, 129, 0.16), 0 8px 20px rgba(15, 76, 129, 0.08);
+      --cp-font-heading: 'Fredoka', system-ui, -apple-system, sans-serif;
+      --cp-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+      font-family: var(--cp-font-body);
+      color: var(--cp-text-main);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 35%, #F2F8FF 70%, #FFFDF8 100%);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.07) 0%, transparent 32%),
+        radial-gradient(circle at 88% 42%, rgba(255, 184, 0, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 20% 78%, rgba(16, 185, 129, 0.06) 0%, transparent 34%),
+        linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 35%, #F2F8FF 70%, #FFFDF8 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px; /* Ruang untuk sticky mobile CTA */
+    }
+
+    #celikplay-sales *,
+    #celikplay-sales *::before,
+    #celikplay-sales *::after {
+      box-sizing: border-box;
+    }
+
+    #celikplay-sales h1,
+    #celikplay-sales h2,
+    #celikplay-sales h3,
+    #celikplay-sales h4,
+    #celikplay-sales .cp-section-title,
+    #celikplay-sales .cp-hero-title,
+    #celikplay-sales .cp-individual-heading {
+      font-family: var(--cp-font-heading);
+      margin-top: 0;
+      line-height: 1.22;
+      color: var(--cp-text-main);
+      letter-spacing: 0.01em;
+    }
+
+    #celikplay-sales p,
+    #celikplay-sales li,
+    #celikplay-sales span,
+    #celikplay-sales .cp-section-subtitle,
+    #celikplay-sales .cp-hero-subtitle {
+      font-family: var(--cp-font-body);
+    }
+
+    #celikplay-sales p {
+      margin-top: 0;
+    }
+
+    #celikplay-sales a {
+      text-decoration: none;
+    }
+
+    /* Container */
+    #celikplay-sales .cp-container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    #celikplay-sales .cp-section {
+      padding: 64px 0;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales {
+        padding-bottom: 0;
+      }
+      #celikplay-sales .cp-section {
+        padding: 88px 0;
+      }
+    }
+
+    /* ==========================================================================
+       BUTTONS & CONSISTENT CTA SYSTEM
+       Warna utama CTA: Kuning Cerah (#FFB800) dengan teks biru gelap kontras tinggi
+       ========================================================================== */
+    #celikplay-sales .cp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--cp-font-heading);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 15px 28px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+      text-align: center;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    #celikplay-sales .cp-btn:active {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    #celikplay-sales .cp-btn-primary {
+      background: linear-gradient(135deg, #FFE047 0%, #FFB800 55%, #F59E0B 100%);
+      color: #0B2545;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 0 #C78500, 0 14px 28px rgba(245, 158, 11, 0.38);
+    }
+
+    #celikplay-sales .cp-btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    #celikplay-sales .cp-btn-primary:hover {
+      background: linear-gradient(135deg, #FFE66D 0%, #FFC31F 55%, #FBBF24 100%);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 9px 0 #C78500, 0 18px 34px rgba(245, 158, 11, 0.48);
+    }
+
+    #celikplay-sales .cp-btn-primary:hover::after {
+      left: 150%;
+    }
+
+    #celikplay-sales .cp-btn-primary:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 3px 0 #C78500, 0 8px 16px rgba(245, 158, 11, 0.3);
+    }
+
+    #celikplay-sales .cp-btn-primary {
+      background: linear-gradient(180deg, #FFD038 0%, #FFB800 100%);
+      color: #0F2942;
+      box-shadow: 0 6px 0 #CC8E00, 0 12px 24px rgba(255, 184, 0, 0.35);
+    }
+
+    #celikplay-sales .cp-btn-primary:hover {
+      background: linear-gradient(180deg, #FFD859 0%, #FFC11E 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #CC8E00, 0 16px 28px rgba(255, 184, 0, 0.45);
+    }
+
+    #celikplay-sales .cp-btn-secondary {
+      background-color: var(--cp-surface);
+      color: var(--cp-blue-dark);
+      border: 2px solid #CBD5E1;
+      box-shadow: 0 4px 0 #CBD5E1;
+    }
+
+    #celikplay-sales .cp-btn-secondary:hover {
+      border-color: var(--cp-blue);
+      color: var(--cp-blue);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #93C5FD;
+    }
+
+    #celikplay-sales .cp-btn-sm {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+
+    #celikplay-sales .cp-btn-block {
+      width: 100%;
+    }
+
+    /* Section Headers */
+    #celikplay-sales .cp-section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    #celikplay-sales .cp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--cp-blue-light);
+      color: var(--cp-blue-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    #celikplay-sales .cp-section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--cp-blue-dark);
+      margin-bottom: 14px;
+    }
+
+    #celikplay-sales .cp-section-subtitle {
+      font-size: 1.05rem;
+      color: var(--cp-text-muted);
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       1. TOP HEADER & ANNOUNCEMENT BAR
+       ========================================================================== */
+    #celikplay-sales .cp-topbar {
+      background: linear-gradient(90deg, #0F4C81 0%, #1D70B8 100%);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+    }
+
+    #celikplay-sales .cp-topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: center;
+    }
+
+    @media (min-width: 900px) {
+      #celikplay-sales .cp-topbar-inner {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    #celikplay-sales .cp-topbar-text strong {
+      color: #FFD038;
+      font-weight: 700;
+    }
+
+    #celikplay-sales .cp-navbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cp-border);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      padding: 12px 0;
+    }
+
+    #celikplay-sales .cp-navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #celikplay-sales .cp-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--cp-font-heading);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--cp-blue-dark);
+    }
+    /* Hero Section */
+    #celikplay-sales .cp-hero {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 208, 56, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 84% 18%, rgba(56, 189, 248, 0.18) 0%, transparent 40%),
+        linear-gradient(180deg, #EBF6FF 0%, #FFFDF8 65%, #FFFFFF 100%);
+      padding: 48px 0 64px;
+      overflow: hidden;
+    }
+
+    #celikplay-sales .cp-hero-content {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 44px;
+    }
+
+    #celikplay-sales .cp-hero-title {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      color: var(--cp-blue-dark);
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    #celikplay-sales .cp-hero-title span {
+      color: var(--cp-blue);
+      position: relative;
+      display: inline-block;
+    }
+
+    #celikplay-sales .cp-hero-subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+      color: var(--cp-text-muted);
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+
+    #celikplay-sales .cp-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Hero Mockup Composition */
+    #celikplay-sales .cp-mockup-stage {
+      position: relative;
+      max-width: 1020px;
+      margin: 0 auto 44px;
+      padding: 10px 0 24px;
+    }
+
+    #celikplay-sales .cp-device-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+    }
+
+    /* Device A: Desktop PC (Lobi Permainan CelikPlay) */
+    #celikplay-sales .cp-device-desktop {
+      width: 100%;
+      max-width: 720px;
+      background: #1E293B;
+      border-radius: 20px;
+      padding: 12px 12px 18px;
+      box-shadow: var(--cp-shadow-lg);
+      border: 3px solid #334155;
+      animation: cpFadeUp 0.8s ease-out forwards;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Baris Dua Kad Contoh Terapung di Bawah Mockup Utama (Tidak Bertindih) */
+    #celikplay-sales .cp-floating-cards-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 20px;
+      margin-top: 16px;
+      width: 100%;
+      max-width: 720px;
+      z-index: 3;
+    }
+
+    @media (min-width: 640px) {
+      #celikplay-sales .cp-floating-cards-row {
+        justify-content: space-between;
+        padding: 0 28px;
+      }
+    }
+
+    /* Kad Contoh Terapung Seragam (Kiri & Kanan) */
+    #celikplay-sales .cp-sample-float-card {
+      width: 190px;
+      height: 155px;
+      background: #0F172A;
+      border-radius: 20px;
+      padding: 8px;
+      box-shadow: var(--cp-shadow-lg);
+      border: 3px solid #475569;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    #celikplay-sales .cp-sample-float-left {
+      animation: cpFloat 4.2s ease-in-out infinite;
+    }
+
+    #celikplay-sales .cp-sample-float-right {
+      animation: cpFloat 4.5s ease-in-out 0.6s infinite;
+    }
+
+    #celikplay-sales .cp-sample-float-inner {
+      background: #FFFFFF;
+      border-radius: 13px;
+      padding: 6px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    #celikplay-sales .cp-sample-float-label {
+      font-family: var(--cp-font-heading);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0F4C81;
+      background: #EFF6FF;
+      padding: 2px 6px;
+      border-radius: 6px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+
+    #celikplay-sales .cp-sample-float-img-box {
+      flex: 1;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 9px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #celikplay-sales .cp-sample-float-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+      display: block;
+    }
+
+    #celikplay-sales .cp-desktop-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 0 6px;
+    }
+
+    #celikplay-sales .cp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    #celikplay-sales .cp-desktop-screen {
+      background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+      border-radius: 12px;
+      padding: 18px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #celikplay-sales .cp-lobby-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    #celikplay-sales .cp-lobby-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      #celikplay-sales .cp-lobby-cards {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-lobby-card {
+      background: #FFFFFF;
+      color: var(--cp-text-main);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(15, 76, 129, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    #celikplay-sales .cp-lobby-card:nth-child(2) {
+      animation: cpLobbyCardFloat 3.8s ease-in-out infinite;
+    }
+
+    #celikplay-sales .cp-lobby-card:nth-child(4) {
+      animation: cpLobbyCardFloat 4.2s ease-in-out 0.7s infinite;
+    }
+
+    #celikplay-sales .cp-lobby-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 14px 24px rgba(15, 76, 129, 0.22);
+    }
+
+    #celikplay-sales .cp-lobby-card-title {
+      font-family: var(--cp-font-heading);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 8px 0 6px;
+      line-height: 1.2;
+    }
+
+    #celikplay-sales .cp-lobby-pill {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    #celikplay-sales .cp-lobby-pill-bonus {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    /* Hero 3 Feature Cards */
+    #celikplay-sales .cp-hero-features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales .cp-hero-features {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-hero-feat-card {
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--cp-shadow-sm);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    #celikplay-sales .cp-hero-feat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--cp-shadow-md);
+      border-color: #BAE6FD;
+    }
+
+    #celikplay-sales .cp-feat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       3. PROBLEM AWARENESS SECTION
+       ========================================================================== */
+    #celikplay-sales .cp-problem-section {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF7 100%);
+    }
+
+    #celikplay-sales .cp-problem-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales .cp-problem-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-problem-card {
+      background: #FFFFFF;
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--cp-shadow-sm);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    #celikplay-sales .cp-problem-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--cp-shadow-lg);
+      border-color: #93C5FD;
+    }
+
+    #celikplay-sales .cp-problem-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales .cp-problem-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-problem-card {
+      background: var(--cp-bg);
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #celikplay-sales .cp-problem-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--cp-shadow-md);
+    }
+
+    #celikplay-sales .cp-problem-illus {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 20px;
+    }
+
+    #celikplay-sales .cp-problem-bridge {
+      background: linear-gradient(135deg, #EBF5FF 0%, #FFF8E1 100%);
+      border: 2px solid #BFDBFE;
+      border-radius: var(--cp-radius-md);
+      padding: 24px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    #celikplay-sales .cp-problem-bridge p {
+      font-family: var(--cp-font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--cp-blue-dark);
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       4. INTERACTIVE DEMO SECTION (PASAR MINI BIJAK)
+       ========================================================================== */
+    #celikplay-sales .cp-demo-section {
+      background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
+      border-top: 1px solid #BAE6FD;
+      border-bottom: 1px solid #BAE6FD;
+    }
+
+    #celikplay-sales .cp-demo-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Animated Pointer Hand */
+    #celikplay-sales .cp-pointer-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0F4C81;
+      color: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      box-shadow: var(--cp-shadow-sm);
+    }
+
+    #celikplay-sales .cp-pointer-svg {
+      animation: cpBounceHand 1.2s infinite ease-in-out;
+    }
+
+    #celikplay-sales .cp-demo-box {
+      background: var(--cp-surface);
+      border-radius: var(--cp-radius-lg);
+      border: 4px solid #38BDF8;
+      box-shadow: var(--cp-shadow-lg);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      #celikplay-sales .cp-demo-box {
+        padding: 36px;
+      }
+    }
+
+    #celikplay-sales .cp-demo-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 2px dashed #E2E8F0;
+    }
+
+    #celikplay-sales .cp-demo-tag {
+      background: #FEF3C7;
+      color: #92400E;
+      font-family: var(--cp-font-heading);
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+    }
+
+    #celikplay-sales .cp-demo-progress {
+      font-weight: 700;
+      color: var(--cp-blue);
+      font-size: 0.95rem;
+    }
+
+    #celikplay-sales .cp-demo-item-card {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--cp-radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 540px) {
+      #celikplay-sales .cp-demo-item-card {
+        flex-direction: row;
+        text-align: left;
+        gap: 20px;
+      }
+    }
+
+    #celikplay-sales .cp-demo-question {
+      font-family: var(--cp-font-heading);
+      font-size: 1.25rem;
+      color: var(--cp-blue-dark);
+      margin-bottom: 6px;
+    }
+
+    #celikplay-sales .cp-wallet-tray {
+      background: #EFF6FF;
+      border: 2px dashed #60A5FA;
+      border-radius: var(--cp-radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #celikplay-sales .cp-tray-amount {
+      font-family: var(--cp-font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--cp-blue-dark);
+    }
+
+    #celikplay-sales .cp-selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      min-height: 34px;
+      margin-top: 10px;
+    }
+
+    #celikplay-sales .cp-chip {
+      background: #FFFFFF;
+      border: 1.5px solid #93C5FD;
+      color: #1E40AF;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    #celikplay-sales .cp-money-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 540px) {
+      #celikplay-sales .cp-money-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-money-btn {
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 14px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--cp-font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--cp-text-main);
+      box-shadow: 0 4px 0 #CBD5E1;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    #celikplay-sales .cp-money-btn:hover {
+      border-color: var(--cp-blue);
+      background: #F0F9FF;
+      transform: translateY(-2px);
+    }
+
+    #celikplay-sales .cp-money-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #CBD5E1;
+    }
+
+    #celikplay-sales .cp-demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    #celikplay-sales .cp-demo-feedback {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    #celikplay-sales .cp-feedback-success {
+      display: block;
+      background: #DCFCE7;
+      color: #166534;
+      border: 2px solid #86EFAC;
+    }
+
+    #celikplay-sales .cp-feedback-error {
+      display: block;
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 2px solid #FCA5A5;
+    }
+
+    /* Demo Result Card */
+    #celikplay-sales .cp-demo-result {
+      display: none;
+      text-align: center;
+      padding: 16px 8px;
+      animation: cpScaleReveal 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    #celikplay-sales .cp-demo-result.is-visible {
+      display: block;
+    }
+
+    #celikplay-sales .cp-stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    #celikplay-sales .cp-star-item {
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #celikplay-sales .cp-star-item.is-earned {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #celikplay-sales .cp-score-stats {
+      display: inline-flex;
+      gap: 20px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 12px 24px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    /* Confetti Layer */
+    #celikplay-sales .cp-confetti-container {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #celikplay-sales .cp-confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      top: -12px;
+      border-radius: 3px;
+      animation: cpConfettiFall 2.4s ease-out forwards;
+    }
+
+    /* ==========================================================================
+       5. WHAT YOU GET (6 PRODUCT & EXPERIENCE CARDS)
+       ========================================================================== */
+    #celikplay-sales .cp-products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales .cp-products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      #celikplay-sales .cp-products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-product-card {
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--cp-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    #celikplay-sales .cp-product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--cp-shadow-lg);
+      border-color: #93C5FD;
+    }
+
+    #celikplay-sales .cp-product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--cp-shadow-md);
+    }
+
+    #celikplay-sales .cp-product-visual {
+      padding: 20px 20px 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 185px;
+      position: relative;
+    }
+
+    #celikplay-sales .cp-mini-device {
+      width: 88%;
+      height: 155px;
+      background: #0F172A;
+      border-radius: 16px 16px 0 0;
+      padding: 8px 8px 0;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    #celikplay-sales .cp-mini-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 10px 10px 0 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    #celikplay-sales .cp-product-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #celikplay-sales .cp-product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    #celikplay-sales .cp-price-tag {
+      background: var(--cp-blue-light);
+      color: var(--cp-blue-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    #celikplay-sales .cp-price-tag-bonus {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    #celikplay-sales .cp-price-tag-included {
+      background: #ECFDF5;
+      color: #047857;
+    }
+
+    #celikplay-sales .cp-module-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    #celikplay-sales .cp-module-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: #F1F5F9;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    #celikplay-sales .cp-benefit-box {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--cp-border);
+      font-size: 0.9rem;
+      color: var(--cp-blue-dark);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. HOW IT WORKS (3 STEPS)
+       ========================================================================== */
+    #celikplay-sales .cp-steps-section {
+      background: linear-gradient(180deg, #FFFDF8 0%, #F4F9FF 100%);
+    }
+
+    #celikplay-sales .cp-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales .cp-steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--cp-shadow-sm);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+    }
+
+    #celikplay-sales .cp-step-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--cp-shadow-md);
+    }
+
+    #celikplay-sales .cp-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales .cp-steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-step-card {
+      background: var(--cp-bg);
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    #celikplay-sales .cp-step-num {
+      width: 36px;
+      height: 36px;
+      background: var(--cp-blue);
+      color: #FFFFFF;
+      font-family: var(--cp-font-heading);
+      font-weight: 700;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       6B. PARENT & EDUCATOR REPORT SECTION (2-COLUMN)
+       ========================================================================== */
+    #celikplay-sales .cp-report-section {
+      background: linear-gradient(180deg, #F4F9FF 0%, #FFFFFF 100%);
+      border-top: 1px solid var(--cp-border);
+    }
+
+    #celikplay-sales .cp-report-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 920px) {
+      #celikplay-sales .cp-report-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 48px;
+      }
+    }
+
+    #celikplay-sales .cp-report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    #celikplay-sales .cp-report-item {
+      background: #FFFFFF;
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-md);
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--cp-shadow-sm);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    #celikplay-sales .cp-report-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--cp-shadow-md);
+      border-color: #93C5FD;
+    }
+
+    #celikplay-sales .cp-report-phones {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (min-width: 540px) {
+      #celikplay-sales .cp-report-phones {
+        gap: 22px;
+      }
+    }
+
+    #celikplay-sales .cp-phone-frame {
+      background: #0F172A;
+      border-radius: 30px;
+      padding: 9px;
+      border: 3px solid #334155;
+      box-shadow: var(--cp-shadow-lg);
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    #celikplay-sales .cp-phone-frame:hover {
+      transform: translateY(-6px);
+    }
+
+    #celikplay-sales .cp-phone-frame-offset {
+      margin-top: 24px;
+    }
+
+    #celikplay-sales .cp-phone-notch {
+      width: 36%;
+      height: 12px;
+      background: #0F172A;
+      border-radius: 0 0 10px 10px;
+      margin: 0 auto 6px;
+    }
+
+    #celikplay-sales .cp-phone-viewport {
+      background: #FFFFFF;
+      border-radius: 21px;
+      overflow: hidden;
+      aspect-ratio: 9 / 18;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #celikplay-sales .cp-phone-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    #celikplay-sales .cp-phone-caption {
+      text-align: center;
+      font-family: var(--cp-font-heading);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--cp-blue-dark);
+      margin-top: 10px;
+    }
+
+    /* ==========================================================================
+       7. PRICING SECTION (4 PACKAGES - HIGH CONVERSION)
+       ========================================================================== */
+    #celikplay-sales .cp-pricing-section {
+      background: linear-gradient(180deg, #F4F9FF 0%, #FFFDF6 55%, #EBF5FF 100%);
+    }
+
+    /* Combo Spotlight Card (Top or Prominent) */
+    #celikplay-sales .cp-combo-featured {
+      background: #FFFFFF;
+      border: 4px solid var(--cp-yellow);
+      border-radius: var(--cp-radius-lg);
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(15, 76, 129, 0.16);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales .cp-combo-featured {
+        padding: 40px;
+      }
+    }
+
+    #celikplay-sales .cp-combo-ribbon {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+      color: #FFFFFF;
+      font-family: var(--cp-font-heading);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 22px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+      white-space: nowrap;
+    }
+
+    #celikplay-sales .cp-combo-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      #celikplay-sales .cp-combo-layout {
+        grid-template-columns: 1.35fr 1fr;
+      }
+    }
+
+    #celikplay-sales .cp-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #celikplay-sales .cp-checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+      color: var(--cp-text-main);
+    }
+
+    #celikplay-sales .cp-combo-price-box {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--cp-radius-md);
+      padding: 24px;
+      text-align: center;
+    }
+
+    #celikplay-sales .cp-price-compare {
+      font-size: 0.95rem;
+      color: var(--cp-text-muted);
+      margin-bottom: 4px;
+    }
+
+    #celikplay-sales .cp-price-main {
+      font-family: var(--cp-font-heading);
+      font-size: 2.85rem;
+      font-weight: 700;
+      color: var(--cp-blue-dark);
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    #celikplay-sales .cp-save-pill {
+      display: inline-block;
+      background: #DCFCE7;
+      color: #166534;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 5px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+    }
+
+    /* Individual 3 Cards Grid */
+    #celikplay-sales .cp-individual-heading {
+      text-align: center;
+      font-size: 1.25rem;
+      color: var(--cp-text-muted);
+      margin-bottom: 24px;
+    }
+
+    #celikplay-sales .cp-pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales .cp-pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-price-card {
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--cp-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    #celikplay-sales .cp-price-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--cp-shadow-lg);
+      border-color: #93C5FD;
+    }
+
+    #celikplay-sales .cp-price-card-amount {
+      font-family: var(--cp-font-heading);
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--cp-blue-dark);
+      margin: 8px 0 18px;
+    }
+
+    /* ==========================================================================
+       8. TRUST & CREDIBILITY SECTION
+       ========================================================================== */
+    #celikplay-sales .cp-trust-section {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+    }
+
+    #celikplay-sales .cp-trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      max-width: 960px;
+      margin: 0 auto 36px;
+    }
+
+    @media (min-width: 640px) {
+      #celikplay-sales .cp-trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      #celikplay-sales .cp-trust-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-trust-item {
+      background: #FFFFFF;
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--cp-shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #celikplay-sales .cp-trust-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--cp-shadow-md);
+    }
+
+    #celikplay-sales .cp-trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      max-width: 960px;
+      margin: 0 auto 36px;
+    }
+
+    @media (min-width: 640px) {
+      #celikplay-sales .cp-trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      #celikplay-sales .cp-trust-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    #celikplay-sales .cp-trust-item {
+      background: var(--cp-bg);
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    /* Ruang Sedia Ada untuk Testimoni Masa Hadapan (Tersembunyi secara lalai) */
+    #celikplay-sales .cp-testimonials-slot[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       9. FAQ ACCORDION SECTION
+       ========================================================================== */
+    #celikplay-sales .cp-faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #celikplay-sales .cp-faq-item {
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: var(--cp-radius-md);
+      overflow: hidden;
+    }
+
+    #celikplay-sales .cp-faq-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      font-family: var(--cp-font-heading);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--cp-blue-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    #celikplay-sales .cp-faq-icon {
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    #celikplay-sales .cp-faq-item.is-open .cp-faq-icon {
+      transform: rotate(180deg);
+    }
+
+    #celikplay-sales .cp-faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 22px;
+      color: var(--cp-text-muted);
+      font-size: 0.96rem;
+    }
+
+    #celikplay-sales .cp-faq-item.is-open .cp-faq-answer {
+      max-height: 300px;
+      padding-bottom: 18px;
+    }
+
+    /* ==========================================================================
+       10. FINAL CTA & FOOTER
+       ========================================================================== */
+    #celikplay-sales .cp-final-cta {
+      background: linear-gradient(135deg, #0F4C81 0%, #1D70B8 100%);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 68px 0;
+    }
+
+    #celikplay-sales .cp-final-cta h2 {
+      color: #FFFFFF;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 14px;
+    }
+
+    #celikplay-sales .cp-final-summary {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 16px 24px;
+      max-width: 760px;
+      margin: 24px auto 32px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    #celikplay-sales .cp-footer {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 36px 0;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    /* Mobile Sticky Bottom CTA */
+    #celikplay-sales .cp-mobile-sticky {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--cp-border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 95;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      #celikplay-sales .cp-mobile-sticky {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       ANIMATIONS & REDUCED MOTION ACCESSIBILITY
+       ========================================================================== */
+    @keyframes cpFadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cpSlideUp {
+      from { opacity: 0; transform: translateY(34px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cpFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @keyframes cpLobbyCardFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes cpBounceHand {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    @keyframes cpScaleReveal {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes cpConfettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(360px) rotate(540deg); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #celikplay-sales *,
+      #celikplay-sales *::before,
+      #celikplay-sales *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ROOT CONTAINER UNTUK KESERASIAN PENUH & HTML EMBED -->
+  <div id="celikplay-sales">
+
+    <!-- ======================================================================
+         TOP HEADER – TARIK PERHATIAN AUDIENS
+         ====================================================================== -->
+    <div class="cp-topbar">
+      <div class="cp-topbar-inner">
+        <div class="cp-topbar-text">
+          <strong>Untuk ibu bapa yang mahu anak belajar sambil bermain:</strong> Kenalkan anak kepada nombor, wang, matematik asas dan perkataan Bahasa Inggeris melalui permainan interaktif CelikPlay.
+        </div>
+        <a href="#cp-pricing" class="cp-btn cp-btn-primary cp-btn-sm" data-cp-scroll="cp-pricing">
+          LIHAT PAKEJ PERMAINAN
+        </a>
+      </div>
+    </div>
+
+    <header class="cp-navbar">
+      <div class="cp-container cp-navbar-inner">
+        <!-- Logo Identiti CelikPlay -->
+        <a href="#celikplay-sales" class="cp-logo" aria-label="CelikPlay Halaman Utama">
+          <img src="logo.png" alt="Logo CelikPlay - Learn, Play, Grow" width="46" height="46" style="width:46px; height:46px; border-radius:50%; object-fit:cover; box-shadow:0 2px 8px rgba(15,76,129,0.15); flex-shrink:0;" onerror="this.onerror=null; this.src='https://placehold.co/92x92/1D70B8/FFD038?text=CP';">
+          <span>Celik<span style="color: #1D70B8;">Play</span></span>
+        </a>
+
+        <a href="#cp-pricing" class="cp-btn cp-btn-primary cp-btn-sm" data-cp-scroll="cp-pricing">
+          LIHAT PAKEJ PERMAINAN
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ======================================================================
+           HERO SECTION – FIRST IMPRESSION & 3-DEVICE MOCKUP
+           ====================================================================== -->
+      <section class="cp-hero">
+        <div class="cp-container">
+          <div class="cp-hero-content">
+            <div class="cp-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L14.9 8.6L22 9.3L16.6 14L18.2 21L12 17.3L5.8 21L7.4 14L2 9.3L9.1 8.6L12 2Z" fill="#FFB800"/>
+              </svg>
+              Direka Untuk Kanak-Kanak Sekitar Umur 5–7 Tahun
+            </div>
+            <h1 class="cp-hero-title">
+              Belajar Jadi Lebih Menyeronokkan Apabila Anak Boleh <span>Bermain Sambil Meneroka!</span>
+            </h1>
+            <p class="cp-hero-subtitle">
+              4 pengalaman permainan digital dalam satu dunia pembelajaran CelikPlay – daripada mengenal nombor dan wang hingga perkataan Bahasa Inggeris.
+            </p>
+            <div class="cp-hero-actions">
+              <a href="#cp-pricing" class="cp-btn cp-btn-primary" data-cp-scroll="cp-pricing">
+                LIHAT PAKEJ CELIKPLAY
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="#cp-demo" class="cp-btn cp-btn-secondary" data-cp-scroll="cp-demo">
+                CUBA DEMO PERCUMA
+              </a>
+            </div>
+          </div>
+
+          <!-- KOMPOSISI MOCKUP 3 PERANTI (DESKTOP, TABLET, PHONE) -->
+          <div class="cp-mockup-stage" aria-label="Paparan ilustratif Lobi Permainan CelikPlay merentasi peranti">
+            <div class="cp-device-grid">
+              
+              <!-- A. DESKTOP / PC: LOBI PERMAINAN CELIKPLAY -->
+              <div class="cp-device-desktop" data-cp-parallax="0.03">
+                <div class="cp-desktop-bar">
+                  <span class="cp-dot" style="background:#EF4444;"></span>
+                  <span class="cp-dot" style="background:#F59E0B;"></span>
+                  <span class="cp-dot" style="background:#10B981;"></span>
+                  <span style="color:#94A3B8; font-size:0.72rem; margin-left:8px; font-weight:600;">Lobi Permainan CelikPlay</span>
+                </div>
+                <div class="cp-desktop-screen">
+                  <div class="cp-lobby-header">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <span style="background:#FFD038; color:#0F2942; font-weight:800; font-size:0.72rem; padding:3px 9px; border-radius:8px;">CELIKPLAY</span>
+                      <span style="font-size:0.8rem; font-weight:700;">Pilih Permainan Anda</span>
+                    </div>
+                    <span style="font-size:0.7rem; background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:20px;">4 Permainan</span>
+                  </div>
+
+                  <div class="cp-lobby-cards">
+                    <!-- Kad 1: Kedai Roti Tappy -->
+                    <div class="cp-lobby-card">
+                      <img src="game-roti.png" alt="Kedai Roti Tappy" width="68" height="46" style="width:100%; height:48px; object-fit:cover; border-radius:8px; display:block;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/140x96/FEF3C7/B45309?text=Tappy';">
+                      <div class="cp-lobby-card-title">Kedai Roti Tappy</div>
+                      <span class="cp-lobby-pill">Nombor & Kira</span>
+                    </div>
+
+                    <!-- Kad 2: English First Words -->
+                    <div class="cp-lobby-card">
+                      <img src="game-english.png" alt="English First Words" width="68" height="46" style="width:100%; height:48px; object-fit:cover; border-radius:8px; display:block;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/140x96/DBEAFE/1D4ED8?text=English';">
+                      <div class="cp-lobby-card-title">English First Words</div>
+                      <span class="cp-lobby-pill">Bahasa Inggeris</span>
+                    </div>
+
+                    <!-- Kad 3: Pasar Mini Bijak -->
+                    <div class="cp-lobby-card">
+                      <img src="game-pasar.png" alt="Pasar Mini Bijak" width="68" height="46" style="width:100%; height:48px; object-fit:cover; border-radius:8px; display:block;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/140x96/DCFCE7/047857?text=Pasar+Mini';">
+                      <div class="cp-lobby-card-title">Pasar Mini Bijak</div>
+                      <span class="cp-lobby-pill">Kenal Wang</span>
+                    </div>
+
+                    <!-- Kad 4: Misi Angkasa (Bonus) -->
+                    <div class="cp-lobby-card" style="border: 2px solid #FBBF24;">
+                      <img src="game-angkasa.png" alt="Misi Angkasa" width="68" height="46" style="width:100%; height:48px; object-fit:cover; border-radius:8px; display:block;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/140x96/1E1B4B/FDE047?text=Angkasa';">
+                      <div class="cp-lobby-card-title">Misi Angkasa</div>
+                      <span class="cp-lobby-pill cp-lobby-pill-bonus">Bonus Combo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DUA KAD CONTOH TERAPUNG SELARAS DI BAWAH MOCKUP UTAMA -->
+              <div class="cp-floating-cards-row">
+                <!-- Kad Kiri: Pasar Mini Bijak (Buih) -->
+                <div class="cp-sample-float-card cp-sample-float-left">
+                  <div class="cp-sample-float-inner">
+                    <div class="cp-sample-float-label">Pasar Mini Bijak: Kenali Wang</div>
+                    <div class="cp-sample-float-img-box">
+                      <img src="contoh-buih.png" alt="Contoh permainan Pasar Mini Bijak - Pecahkan Buih Wang" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/360x260/FEF3C7/92400E?text=Kenali+Wang';">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kad Kanan: Kad Pencapaian (Tahniah) -->
+                <div class="cp-sample-float-card cp-sample-float-right">
+                  <div class="cp-sample-float-inner">
+                    <div class="cp-sample-float-label">Contoh Pencapaian</div>
+                    <div class="cp-sample-float-img-box">
+                      <img src="contoh-tahniah.png" alt="Contoh paparan Tahniah selepas aktiviti" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/360x260/EFF6FF/0F4C81?text=Tahniah!';">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DUA KAD CONTOH TERAPUNG SELARAS DI BAWAH MOCKUP UTAMA -->
+              <div class="cp-floating-cards-row">
+                <!-- Kad Kiri: Pasar Mini Bijak (Buih) -->
+                <div class="cp-sample-float-card cp-sample-float-left">
+                  <div class="cp-sample-float-inner">
+                    <div class="cp-sample-float-label">Pasar Mini Bijak: Kenali Wang</div>
+                    <div class="cp-sample-float-img-box">
+                      <img src="https://i.ibb.co/dsLV3BK4/buih.jpg" alt="Contoh permainan Pasar Mini Bijak - Pecahkan Buih Wang" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/360x260/FEF3C7/92400E?text=Kenali+Wang';">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kad Kanan: Kad Pencapaian (Tahniah) -->
+                <div class="cp-sample-float-card cp-sample-float-right">
+                  <div class="cp-sample-float-inner">
+                    <div class="cp-sample-float-label">Contoh Pencapaian</div>
+                    <div class="cp-sample-float-img-box">
+                      <img src="https://i.ibb.co/DP3K8dHB/tahniah.jpg" alt="Contoh paparan Tahniah selepas aktiviti" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/360x260/EFF6FF/0F4C81?text=Tahniah!';">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 3 HERO FEATURE CARDS -->
+          <div class="cp-hero-features">
+            <div class="cp-hero-feat-card">
+              <div class="cp-feat-icon" style="background:#FEF3C7; color:#D97706;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">Belajar Sambil Bermain</h3>
+                <p style="font-size:0.9rem; color:var(--cp-text-muted); margin:0;">Aktiviti interaktif untuk meneroka kemahiran asas.</p>
+              </div>
+            </div>
+
+            <div class="cp-hero-feat-card">
+              <div class="cp-feat-icon" style="background:#DBEAFE; color:#1D4ED8;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">Pelbagai Pengalaman</h3>
+                <p style="font-size:0.9rem; color:var(--cp-text-muted); margin:0;">Matematik, wang dan Bahasa Inggeris.</p>
+              </div>
+            </div>
+
+            <div class="cp-hero-feat-card">
+              <div class="cp-feat-icon" style="background:#DCFCE7; color:#059669;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 18v3"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">Akses Digital</h3>
+                <p style="font-size:0.9rem; color:var(--cp-text-muted); margin:0;">Direka untuk paparan peranti digital yang disokong.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           MASALAH AUDIENS – PROBLEM AWARENESS
+           ====================================================================== -->
+      <section class="cp-section cp-problem-section">
+        <div class="cp-container">
+          <div class="cp-section-header">
+            <span class="cp-badge">Situasi Lazim Ibu Bapa</span>
+            <h2 class="cp-section-title">Pernah Hadapi Situasi Ini Apabila Anak Belajar?</h2>
+          </div>
+
+          <div class="cp-problem-grid">
+            <!-- Masalah 1 -->
+            <div class="cp-problem-card">
+              <div class="cp-problem-illus">
+                <!-- Ilustrasi 3D Fluent-Inspired: Buku Latihan Statik vs Interaktif -->
+                <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" fill="#E0F2FE"/>
+                  <rect x="28" y="36" width="64" height="48" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="3"/>
+                  <path d="M60 36V84" stroke="#93C5FD" stroke-width="3"/>
+                  <path d="M38 48H52M38 58H52M38 68H48" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M68 48H82M68 58H82M68 68H78" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="88" cy="34" r="14" fill="#FBBF24"/>
+                  <path d="M88 27V35M88 40H88.01" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3 style="font-size:1.2rem; margin-bottom:10px;">Anak cepat bosan dengan latihan yang sama.</h3>
+              <p style="color:var(--cp-text-muted); font-size:0.95rem; margin:0;">
+                Apabila aktiviti hanya tertumpu pada membaca dan menjawab soalan, sesetengah kanak-kanak mungkin memerlukan pendekatan yang lebih interaktif.
+              </p>
+            </div>
+
+            <!-- Masalah 2 -->
+            <div class="cp-problem-card">
+              <div class="cp-problem-illus">
+                <!-- Ilustrasi 3D Fluent-Inspired: Syiling & Situasi Membeli -->
+                <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" fill="#FEF3C7"/>
+                  <circle cx="48" cy="64" r="22" fill="#F59E0B"/>
+                  <circle cx="48" cy="64" r="16" stroke="#FEF08A" stroke-width="2" stroke-dasharray="3 3"/>
+                  <text x="48" y="69" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">50s</text>
+                  <circle cx="76" cy="50" r="16" fill="#94A3B8"/>
+                  <text x="76" y="54" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="11">20s</text>
+                  <rect x="62" y="72" width="32" height="18" rx="4" fill="#10B981"/>
+                  <text x="78" y="84" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="10">RM1</text>
+                </svg>
+              </div>
+              <h3 style="font-size:1.2rem; margin-bottom:10px;">Sukar memahami konsep wang dan pengiraan dalam kehidupan harian.</h3>
+              <p style="color:var(--cp-text-muted); font-size:0.95rem; margin:0;">
+                Konsep mengenal nilai wang, membeli barang dan mengira baki boleh lebih mudah diteroka melalui situasi permainan.
+              </p>
+            </div>
+
+            <!-- Masalah 3 -->
+            <div class="cp-problem-card">
+              <div class="cp-problem-illus">
+                <!-- Ilustrasi 3D Fluent-Inspired: Skrin Digital Positif -->
+                <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="60" r="52" fill="#DCFCE7"/>
+                  <rect x="26" y="32" width="68" height="52" rx="10" fill="#1E293B"/>
+                  <rect x="31" y="37" width="58" height="42" rx="6" fill="#38BDF8"/>
+                  <path d="M51 58L57 64L70 50" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="46" y="84" width="28" height="6" rx="3" fill="#64748B"/>
+                </svg>
+              </div>
+              <h3 style="font-size:1.2rem; margin-bottom:10px;">Mahu aktiviti digital yang ada tujuan pembelajaran.</h3>
+              <p style="color:var(--cp-text-muted); font-size:0.95rem; margin:0;">
+                Ibu bapa mahu memilih kandungan yang bukan sekadar hiburan, tetapi turut memberi peluang anak meneroka kemahiran asas.
+              </p>
+            </div>
+          </div>
+
+          <div class="cp-problem-bridge">
+            <p>“Sebab itu CelikPlay dibina untuk menggabungkan permainan dan penerokaan kemahiran asas.”</p>
+            <a href="#cp-pricing" class="cp-btn cp-btn-primary" data-cp-scroll="cp-pricing">
+              LIHAT PAKEJ PERMAINAN
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           DEMO INTERAKTIF – CUBA SEBELUM MEMBELI (PASAR MINI BIJAK)
+           ====================================================================== -->
+      <section id="cp-demo" class="cp-section cp-demo-section">
+        <div class="cp-container">
+          <div class="cp-section-header">
+            <span class="cp-badge" style="background:#FFFFFF; color:#0F4C81;">Sampel Interaktif Percuma</span>
+            <h2 class="cp-section-title">Cuba Demo Pasar Mini Bijak Sekarang</h2>
+            <p class="cp-section-subtitle">
+              Bantu anak pilih gabungan wang yang tepat untuk membayar barang di bawah. Tekan syiling atau wang kertas untuk mencuba!
+            </p>
+          </div>
+
+          <div class="cp-demo-wrapper">
+            <!-- Jari Telunjuk SVG Beranimasi -->
+            <div style="text-align:center;">
+              <div class="cp-pointer-guide" id="cp-demo-guide-badge">
+                <svg class="cp-pointer-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 11V4a2 2 0 1 1 4 0v5h1.5a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v3a5 5 0 0 1-5 5h-4a5 5 0 0 1-4.5-2.8L4.3 16.5a1.8 1.8 0 0 1 2.7-2.2L9 16v-5z" fill="#FFD038"/>
+                </svg>
+                <span id="cp-demo-guide-text">Tekan pilihan wang di bawah untuk mencuba demo</span>
+              </div>
+            </div>
+
+            <div class="cp-demo-box">
+              <div class="cp-confetti-container" id="cp-confetti-layer" aria-hidden="true"></div>
+
+              <!-- PAPARAN SOALAN DEMO -->
+              <div id="cp-demo-play-area">
+                <div class="cp-demo-topbar">
+                  <span class="cp-demo-tag">Demo: Pasar Mini Bijak</span>
+                  <span class="cp-demo-progress" id="cp-demo-step-label">Soalan 1 daripada 2</span>
+                </div>
+
+                <!-- Kad Barang & Soalan -->
+                <div class="cp-demo-item-card">
+                  <div id="cp-demo-item-art" style="flex-shrink:0;">
+                    <!-- SVG Barang Soalan 1 (Jus Oren & Roti) -->
+                    <svg width="76" height="76" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                      <circle cx="40" cy="40" r="36" fill="#FEF3C7"/>
+                      <rect x="26" y="24" width="28" height="36" rx="6" fill="#F97316"/>
+                      <path d="M40 24L46 14" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+                      <circle cx="40" cy="42" r="8" fill="#FDE047"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="cp-demo-question" id="cp-demo-question-text">
+                      Jumlah harga barang ialah RM0.80. Pilih wang yang betul.
+                    </h3>
+                    <p style="margin:0; color:var(--cp-text-muted); font-size:0.92rem;" id="cp-demo-hint-text">
+                      Pilih gabungan wang sehingga jumlahnya tepat <strong>RM0.80</strong>.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Dulang Wang Dipilih -->
+                <div class="cp-wallet-tray">
+                  <div style="font-size:0.82rem; font-weight:700; color:#1E40AF; text-transform:uppercase;">Jumlah Wang Dipilih:</div>
+                  <div class="cp-tray-amount" id="cp-demo-current-total">RM0.00</div>
+                  <div class="cp-selected-chips" id="cp-demo-chips">
+                    <span style="font-size:0.82rem; color:#64748B;">Belum ada wang dipilih</span>
+                  </div>
+                </div>
+
+                <!-- Pilihan Wang (RM0.50, RM0.20, RM0.10, RM1.00) -->
+                <div class="cp-money-grid" id="cp-money-options">
+                  <button type="button" class="cp-money-btn" data-val="50" data-label="RM0.50">
+                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <circle cx="24" cy="24" r="20" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"/>
+                      <text x="24" y="28" text-anchor="middle" fill="#78350F" font-family="Fredoka, sans-serif" font-weight="700" font-size="13">50s</text>
+                    </svg>
+                    <span>RM0.50</span>
+                  </button>
+
+                  <button type="button" class="cp-money-btn" data-val="20" data-label="RM0.20">
+                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <circle cx="24" cy="24" r="20" fill="#FCD34D" stroke="#D97706" stroke-width="2.5"/>
+                      <text x="24" y="28" text-anchor="middle" fill="#78350F" font-family="Fredoka, sans-serif" font-weight="700" font-size="13">20s</text>
+                    </svg>
+                    <span>RM0.20</span>
+                  </button>
+
+                  <button type="button" class="cp-money-btn" data-val="10" data-label="RM0.10">
+                    <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                      <circle cx="24" cy="24" r="20" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/>
+                      <text x="24" y="28" text-anchor="middle" fill="#1E293B" font-family="Fredoka, sans-serif" font-weight="700" font-size="13">10s</text>
+                    </svg>
+                    <span>RM0.10</span>
+                  </button>
+
+                  <button type="button" class="cp-money-btn" data-val="100" data-label="RM1.00">
+                    <svg width="56" height="36" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+                      <rect x="2" y="4" width="60" height="32" rx="6" fill="#60A5FA" stroke="#1D4ED8" stroke-width="2.5"/>
+                      <text x="32" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">RM1</text>
+                    </svg>
+                    <span>RM1.00</span>
+                  </button>
+                </div>
+
+                <!-- Butang Kawalan Demo -->
+                <div class="cp-demo-controls">
+                  <button type="button" class="cp-btn cp-btn-secondary cp-btn-sm" id="cp-demo-reset-btn">
+                    Kosongkan Pilihan
+                  </button>
+                  <button type="button" class="cp-btn cp-btn-primary" id="cp-demo-check-btn">
+                    Semak Jawapan
+                  </button>
+                </div>
+
+                <!-- Maklum Balas JavaScript -->
+                <div class="cp-demo-feedback" id="cp-demo-feedback" role="status" aria-live="polite"></div>
+              </div>
+
+              <!-- KAD KEPUTUSAN DEMO -->
+              <div class="cp-demo-result" id="cp-demo-result-card">
+                <span class="cp-badge" style="background:#DCFCE7; color:#166534;">Sampel Demo Tamat</span>
+                <h3 style="font-size:1.85rem; color:var(--cp-blue-dark); margin:8px 0;">Keputusan Demo</h3>
+
+                <!-- Bintang Pencapaian -->
+                <div class="cp-stars-row" id="cp-demo-stars">
+                  <div class="cp-star-item">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="#FFB800"><path d="M12 2l2.9 6.6L22 9.3l-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7L12 2z"/></svg>
+                  </div>
+                  <div class="cp-star-item">
+                    <svg width="52" height="52" viewBox="0 0 24 24" fill="#FFB800"><path d="M12 2l2.9 6.6L22 9.3l-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7L12 2z"/></svg>
+                  </div>
+                  <div class="cp-star-item">
+                    <svg width="44" height="44" viewBox="0 0 24 24" fill="#FFB800"><path d="M12 2l2.9 6.6L22 9.3l-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7L12 2z"/></svg>
+                  </div>
+                </div>
+
+                <div class="cp-score-stats">
+                  <div>
+                    <div style="font-size:0.8rem; color:var(--cp-text-muted);">Soalan Dijawab</div>
+                    <div style="font-family:var(--cp-font-heading); font-size:1.35rem; font-weight:700; color:var(--cp-blue-dark);" id="cp-stat-answered">2 / 2</div>
+                  </div>
+                  <div style="width:1px; background:#E2E8F0;"></div>
+                  <div>
+                    <div style="font-size:0.8rem; color:var(--cp-text-muted);">Jawapan Betul</div>
+                    <div style="font-family:var(--cp-font-heading); font-size:1.35rem; font-weight:700; color:#059669;" id="cp-stat-correct">2 / 2</div>
+                  </div>
+                </div>
+
+                <p style="font-size:1.05rem; font-weight:600; color:var(--cp-text-main); max-width:480px; margin:0 auto 24px;">
+                  Syabas! Begitulah cara anak berlatih mengenal nilai wang dan membuat pengiraan secara interaktif dalam CelikPlay.
+                </p>
+
+                <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+                  <a href="#cp-pricing" class="cp-btn cp-btn-primary" data-cp-scroll="cp-pricing">
+                    MAHU CUBA PERMAINAN PENUH?
+                  </a>
+                  <button type="button" class="cp-btn cp-btn-secondary cp-btn-sm" id="cp-demo-replay-btn">
+                    Main Semula Demo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           APA YANG CUSTOMER AKAN DAPAT (6 KAD PRODUK & PENGALAMAN)
+           ====================================================================== -->
+      <section class="cp-section">
+        <div class="cp-container">
+          <div class="cp-section-header">
+            <span class="cp-badge">Kandungan & Pengalaman</span>
+            <h2 class="cp-section-title">Apa Yang Anak Anda Boleh Terokai Dalam CelikPlay?</h2>
+            <p class="cp-section-subtitle">
+              Setiap permainan direka dengan aktiviti berstruktur supaya anak dapat meneroka kemahiran asas secara berperingkat.
+            </p>
+          </div>
+
+          <div class="cp-products-grid">
+            <!-- ITEM 1: KEDAI ROTI TAPPY -->
+            <article class="cp-product-card">
+              <div class="cp-product-visual" style="background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);">
+                <div class="cp-mini-device">
+                  <div class="cp-mini-screen" style="background:#FFFBEB; padding:0; overflow:hidden;">
+                    <img src="game-roti.png" alt="Paparan permainan Kedai Roti Tappy" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x260/FEF3C7/B45309?text=Kedai+Roti+Tappy';">
+                  </div>
+                </div>
+              </div>
+              <div class="cp-product-body">
+                <div class="cp-product-meta">
+                  <h3 style="font-size:1.22rem; margin:0;">Kedai Roti Tappy</h3>
+                  <span class="cp-price-tag">RM19.90</span>
+                </div>
+                <p style="color:var(--cp-text-muted); font-size:0.94rem;">
+                  Permainan membilang, mengenal nombor dan operasi tambah serta tolak asas. Pilihan Tahap Awal (Pra Sekolah), Tahap Asas Mudah sehingga Tahap Cabaran Tinggi, Mod Santai dan Cabaran Masa.
+                </p>
+                <div class="cp-benefit-box">
+                  Manfaat: Memberi peluang anak berlatih nombor dan pengiraan melalui situasi kedai roti.
+                </div>
+              </div>
+            </article>
+
+            <!-- ITEM 2: ENGLISH FIRST WORDS -->
+            <article class="cp-product-card">
+              <div class="cp-product-visual" style="background: linear-gradient(180deg, #DBEAFE 0%, #BFDBFE 100%);">
+                <div class="cp-mini-device">
+                  <div class="cp-mini-screen" style="background:#EFF6FF; padding:0; overflow:hidden;">
+                    <img src="game-english.png" alt="Paparan permainan English First Words" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x260/DBEAFE/1D4ED8?text=English+First+Words';">
+                  </div>
+                </div>
+              </div>
+              <div class="cp-product-body">
+                <div class="cp-product-meta">
+                  <h3 style="font-size:1.22rem; margin:0;">English First Words</h3>
+                  <span class="cp-price-tag">RM19.90</span>
+                </div>
+                <p style="color:var(--cp-text-muted); font-size:0.94rem; margin-bottom:6px;">
+                  Pengalaman pembelajaran perkataan Bahasa Inggeris merangkumi 5 modul:
+                </p>
+                <div class="cp-module-pills">
+                  <span class="cp-module-pill">My First Words</span>
+                  <span class="cp-module-pill">Animal World</span>
+                  <span class="cp-module-pill">Let’s Match!</span>
+                  <span class="cp-module-pill">Fun Spelling</span>
+                  <span class="cp-module-pill">Let’s Speak!</span>
+                </div>
+                <div class="cp-benefit-box">
+                  Manfaat: Membantu anak meneroka kosa kata, padanan perkataan dan ejaan asas.
+                </div>
+              </div>
+            </article>
+
+            <!-- ITEM 3: PASAR MINI BIJAK -->
+            <article class="cp-product-card">
+              <div class="cp-product-visual" style="background: linear-gradient(180deg, #DCFCE7 0%, #BBF7D0 100%);">
+                <div class="cp-mini-device">
+                  <div class="cp-mini-screen" style="background:#F0FDF4; padding:0; overflow:hidden; position:relative;">
+                    <img src="game-pasar.png" alt="Paparan permainan Pasar Mini Bijak" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x260/DCFCE7/047857?text=Pasar+Mini+Bijak';">
+                  </div>
+                </div>
+              </div>
+              <div class="cp-product-body">
+                <div class="cp-product-meta">
+                  <h3 style="font-size:1.22rem; margin:0;">Pasar Mini Bijak</h3>
+                  <span class="cp-price-tag">RM19.90</span>
+                </div>
+                <p style="color:var(--cp-text-muted); font-size:0.94rem; margin-bottom:6px;">
+                  Permainan mengenal wang Malaysia, membeli barang dan mengira baki:
+                </p>
+                <div class="cp-module-pills">
+                  <span class="cp-module-pill">1A Kenal Wang</span>
+                  <span class="cp-module-pill">1B Padan Nilai</span>
+                  <span class="cp-module-pill">2A Beli 2 Barang</span>
+                  <span class="cp-module-pill">2B Kira Baki</span>
+                  <span class="cp-module-pill">3A Beli 3 Barang</span>
+                  <span class="cp-module-pill">3B Cabaran Bajet</span>
+                </div>
+                <div class="cp-benefit-box">
+                  Manfaat: Memberi peluang anak meneroka nilai wang, pengiraan dan situasi membeli-belah.
+                </div>
+              </div>
+            </article>
+
+            <!-- ITEM 4: MISI ANGKASA (BONUS) -->
+            <article class="cp-product-card">
+              <div class="cp-product-visual" style="background: linear-gradient(180deg, #EDE9FE 0%, #DDD6FE 100%);">
+                <div class="cp-mini-device">
+                  <div class="cp-mini-screen" style="background:#1E1B4B; padding:0; overflow:hidden;">
+                    <img src="game-angkasa.png" alt="Paparan permainan Misi Angkasa" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x260/1E1B4B/FDE047?text=Misi+Angkasa';">
+                  </div>
+                </div>
+              </div>
+              <div class="cp-product-body">
+                <div class="cp-product-meta">
+                  <h3 style="font-size:1.22rem; margin:0;">Misi Angkasa</h3>
+                  <span class="cp-price-tag cp-price-tag-bonus">Bonus Percuma</span>
+                </div>
+                <p style="color:var(--cp-text-muted); font-size:0.94rem;">
+                  Permainan bonus bertemakan angkasa dengan cabaran matematik. Diberikan percuma mengikut syarat pembelian Combo atau ketiga-tiga permainan dengan e-mel yang sama.
+                </p>
+                <div class="cp-benefit-box">
+                  Manfaat: Menambah variasi aktiviti pembelajaran dalam suasana permainan angkasa.
+                </div>
+              </div>
+            </article>
+
+            <!-- ITEM 5: LOBI PERMAINAN CELIKPLAY -->
+            <article class="cp-product-card">
+              <div class="cp-product-visual" style="background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);">
+                <div class="cp-mini-device">
+                  <div class="cp-mini-screen" style="background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%); color:#FFFFFF;">
+                    <div style="font-size:0.7rem; font-weight:700; text-align:center; background:rgba(255,255,255,0.18); padding:3px; border-radius:6px;">
+                      Lobi Permainan CelikPlay
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin-top:8px;">
+                      <div style="background:#FFF; color:#0F172A; font-size:0.65rem; font-weight:700; padding:6px 4px; border-radius:6px; text-align:center;">Kedai Roti</div>
+                      <div style="background:#FFF; color:#0F172A; font-size:0.65rem; font-weight:700; padding:6px 4px; border-radius:6px; text-align:center;">English Words</div>
+                      <div style="background:#FFF; color:#0F172A; font-size:0.65rem; font-weight:700; padding:6px 4px; border-radius:6px; text-align:center;">Pasar Mini</div>
+                      <div style="background:#FEF3C7; color:#92400E; font-size:0.65rem; font-weight:700; padding:6px 4px; border-radius:6px; text-align:center;">Misi Angkasa</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="cp-product-body">
+                <div class="cp-product-meta">
+                  <h3 style="font-size:1.22rem; margin:0;">Lobi Permainan CelikPlay</h3>
+                  <span class="cp-price-tag cp-price-tag-included">Termasuk</span>
+                </div>
+                <p style="color:var(--cp-text-muted); font-size:0.94rem;">
+                  Paparan lobi berpusat untuk memilih permainan yang telah diaktifkan bagi akaun anda.
+                </p>
+                <div class="cp-benefit-box">
+                  Manfaat: Memudahkan pengguna mencari dan membuka permainan yang tersedia.
+                </div>
+              </div>
+            </article>
+
+            <!-- ITEM 6: PELBAGAI PENGALAMAN PEMBELAJARAN -->
+            <article class="cp-product-card">
+              <div class="cp-product-visual" style="background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%);">
+                <div class="cp-mini-device">
+                  <div class="cp-mini-screen" style="background:#FFFFFF;">
+                    <div style="font-size:0.7rem; font-weight:700; color:#0F4C81; text-align:center;">Gabungan Kemahiran Asas</div>
+                    <div style="display:flex; justify-content:space-around; align-items:center; margin:auto 0;">
+                      <span style="background:#FEF3C7; color:#B45309; font-weight:800; font-size:0.75rem; padding:8px 10px; border-radius:10px;">123</span>
+                      <span style="background:#DCFCE7; color:#047857; font-weight:800; font-size:0.75rem; padding:8px 10px; border-radius:10px;">RM</span>
+                      <span style="background:#DBEAFE; color:#1D4ED8; font-weight:800; font-size:0.75rem; padding:8px 10px; border-radius:10px;">ABC</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="cp-product-body">
+                <div class="cp-product-meta">
+                  <h3 style="font-size:1.22rem; margin:0;">Pelbagai Pengalaman</h3>
+                  <span class="cp-price-tag cp-price-tag-included">Termasuk</span>
+                </div>
+                <p style="color:var(--cp-text-muted); font-size:0.94rem;">
+                  Gabungan aktiviti nombor, matematik, wang dan Bahasa Inggeris dalam satu ekosistem.
+                </p>
+                <div class="cp-benefit-box">
+                  Manfaat: Memberikan variasi aktiviti supaya anak boleh meneroka beberapa kemahiran asas melalui satu jenama permainan.
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div style="text-align:center; margin-top:42px;">
+            <a href="#cp-pricing" class="cp-btn cp-btn-primary" data-cp-scroll="cp-pricing">
+              PILIH PAKEJ CELIKPLAY SEKARANG
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           BAGAIMANA CELIKPLAY DIGUNAKAN (3 LANGKAH)
+           ====================================================================== -->
+      <section class="cp-section cp-steps-section">
+        <div class="cp-container">
+          <div class="cp-section-header">
+            <span class="cp-badge">Proses Mudah</span>
+            <h2 class="cp-section-title">Bagaimana CelikPlay Digunakan?</h2>
+            <p class="cp-section-subtitle">
+              Tiga langkah ringkas untuk mula meneroka permainan CelikPlay bersama anak anda.
+            </p>
+          </div>
+
+          <div class="cp-steps-grid">
+            <!-- Langkah 1 -->
+            <div class="cp-step-card">
+              <div class="cp-step-num">1</div>
+              <div style="margin-bottom:14px;">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="10" y="12" width="44" height="40" rx="10" fill="#DBEAFE"/>
+                  <path d="M24 32L29 37L40 26" stroke="#1D70B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3 style="font-size:1.2rem; margin-bottom:8px;">Pilih permainan</h3>
+              <p style="color:var(--cp-text-muted); font-size:0.95rem; margin:0;">
+                Ibu bapa memilih permainan individu atau pakej Combo yang ingin dibeli.
+              </p>
+            </div>
+
+            <!-- Langkah 2 -->
+            <div class="cp-step-card">
+              <div class="cp-step-num">2</div>
+              <div style="margin-bottom:14px;">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="10" y="12" width="44" height="40" rx="10" fill="#FEF3C7"/>
+                  <rect x="20" y="24" width="24" height="16" rx="4" fill="#F59E0B"/>
+                  <circle cx="32" cy="32" r="3" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <h3 style="font-size:1.2rem; margin-bottom:8px;">Aktifkan akses</h3>
+              <p style="color:var(--cp-text-muted); font-size:0.95rem; margin:0;">
+                Ikut proses pembelian dan pengaktifan yang tersedia pada halaman pembelian.
+              </p>
+            </div>
+
+            <!-- Langkah 3 -->
+            <div class="cp-step-card">
+              <div class="cp-step-num">3</div>
+              <div style="margin-bottom:14px;">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="10" y="12" width="44" height="40" rx="10" fill="#DCFCE7"/>
+                  <polygon points="27,23 43,32 27,41" fill="#10B981"/>
+                </svg>
+              </div>
+              <h3 style="font-size:1.2rem; margin-bottom:8px;">Mula meneroka</h3>
+              <p style="color:var(--cp-text-muted); font-size:0.95rem; margin:0;">
+                Buka Lobi Permainan CelikPlay dan pilih permainan yang telah diaktifkan.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           LAPORAN IBU BAPA & PENDIDIK (SUSUNAN 2 KOLUM)
+           ====================================================================== -->
+      <section class="cp-section cp-report-section">
+        <div class="cp-container">
+          <div class="cp-report-grid">
+            <!-- KOLUM KIRI: PENERANGAN & 4 KELEBIHAN UTAMA -->
+            <div>
+              <span class="cp-badge">Papan Pemuka Prestasi</span>
+              <h2 class="cp-section-title" style="text-align:left; margin-bottom:12px;">
+                Pantau Kemajuan Anak dengan Laporan Ibu Bapa &amp; Pendidik
+              </h2>
+              <p class="cp-section-subtitle" style="text-align:left;">
+                Setiap permainan dilengkapi papan pemuka prestasi khusus untuk ibu bapa dan pendidik melihat perkembangan anak dengan mudah:
+              </p>
+
+              <div class="cp-report-list">
+                <!-- Kelebihan 1 -->
+                <div class="cp-report-item">
+                  <div class="cp-feat-icon" style="background:#DBEAFE; color:#1D4ED8; width:42px; height:42px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="18" y1="20" x2="18" y2="10"/>
+                      <line x1="12" y1="20" x2="12" y2="4"/>
+                      <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 style="font-size:1.06rem; margin-bottom:4px;">1. Statistik Ketepatan Jawapan</h3>
+                    <p style="font-size:0.92rem; color:var(--cp-text-muted); margin:0;">
+                      Pantau jumlah soalan dijawab dan peratusan ketepatan secara automatik.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Kelebihan 2 -->
+                <div class="cp-report-item">
+                  <div class="cp-feat-icon" style="background:#FEF3C7; color:#D97706; width:42px; height:42px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="8" r="6"/>
+                      <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 style="font-size:1.06rem; margin-bottom:4px;">2. Analisis Mengikut Tahap &amp; Pangkat</h3>
+                    <p style="font-size:0.92rem; color:var(--cp-text-muted); margin:0;">
+                      Kenal pasti tahap kemahiran anak (seperti Kadet Wang hingga Pengurus Bijak) serta koleksi ganjaran sticker mereka.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Kelebihan 3 -->
+                <div class="cp-report-item">
+                  <div class="cp-feat-icon" style="background:#DCFCE7; color:#059669; width:42px; height:42px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                      <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 style="font-size:1.06rem; margin-bottom:4px;">3. Kawalan Penuh Ibu Bapa</h3>
+                    <p style="font-size:0.92rem; color:var(--cp-text-muted); margin:0;">
+                      Fungsi 'Unlock All' untuk membuka semua tahap bila-bila masa mengikut kesesuaian umur anak.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Kelebihan 4 -->
+                <div class="cp-report-item">
+                  <div class="cp-feat-icon" style="background:#EDE9FE; color:#7C3AED; width:42px; height:42px;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="23 4 23 10 17 10"/>
+                      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 style="font-size:1.06rem; margin-bottom:4px;">4. Boleh Reset Data</h3>
+                    <p style="font-size:0.92rem; color:var(--cp-text-muted); margin:0;">
+                      Mudah digunakan untuk adik-beradik lain hanya dengan satu klik 'Reset Data Pemain'.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- KOLUM KANAN: 2 BINGKAI SKRIN TELEFON BERSEBELAHAN -->
+            <div>
+              <div class="cp-report-phones">
+                <!-- Bingkai Telefon 1: Laporan Pasar -->
+                <div>
+                  <div class="cp-phone-frame">
+                    <div class="cp-phone-notch" aria-hidden="true"></div>
+                    <div class="cp-phone-viewport">
+                      <img src="laporan-pasar.png" alt="Paparan skrin Laporan Pasar Mini Bijak" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/320x640/E0F2FE/0F4C81?text=Laporan+Pasar';">
+                    </div>
+                  </div>
+                  <div class="cp-phone-caption">Laporan Pasar Mini Bijak</div>
+                </div>
+
+                <!-- Bingkai Telefon 2: Laporan Roti -->
+                <div>
+                  <div class="cp-phone-frame cp-phone-frame-offset">
+                    <div class="cp-phone-notch" aria-hidden="true"></div>
+                    <div class="cp-phone-viewport">
+                      <img src="laporan-roti.png" alt="Paparan skrin Laporan Kedai Roti Tappy" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/320x640/FEF3C7/92400E?text=Laporan+Roti';">
+                    </div>
+                  </div>
+                  <div class="cp-phone-caption">Laporan Kedai Roti Tappy</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           PRICING TABLE – BAHAGIAN PALING PENTING
+           Harga & syarat dikekalkan 100% tepat mengikut spesifikasi produk sebenar
+           ====================================================================== -->
+      <section id="cp-pricing" class="cp-section cp-pricing-section">
+        <div class="cp-container">
+          <div class="cp-section-header">
+            <span class="cp-badge" style="background:#FFFFFF;">Pilihan Pakej Telus</span>
+            <h2 class="cp-section-title">Pilih Permainan CelikPlay Yang Sesuai Untuk Anak Anda</h2>
+            <p class="cp-section-subtitle">
+              Pilih permainan secara berasingan pada harga RM19.90 setiap satu, atau dapatkan kesemuanya dalam Combo untuk penjimatan RM9.80.
+            </p>
+          </div>
+
+          <!-- PAKEJ COMBO – PILIHAN UTAMA PALING MENONJOL -->
+          <div class="cp-combo-featured">
+            <div class="cp-combo-ribbon">JIMAT RM9.80 • PILIHAN LENGKAP</div>
+            <div class="cp-combo-layout">
+              <div>
+                <div style="display:inline-block; background:#FEF3C7; color:#92400E; font-weight:800; font-size:0.82rem; padding:4px 12px; border-radius:20px; margin-bottom:10px;">
+                  PAKEJ COMBO – SEMUA GAME CELIKPLAY
+                </div>
+                <h3 style="font-size:1.75rem; color:var(--cp-blue-dark); margin-bottom:14px;">
+                  Combo Ketiga-Tiga Permainan Utama + Bonus Misi Angkasa
+                </h3>
+                <ul class="cp-checklist">
+                  <li>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#DCFCE7"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span><strong>Kedai Roti Tappy</strong> (Bernilai RM19.90 jika dibeli berasingan)</span>
+                  </li>
+                  <li>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#DCFCE7"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span><strong>English First Words</strong> (Bernilai RM19.90 jika dibeli berasingan)</span>
+                  </li>
+                  <li>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#DCFCE7"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span><strong>Pasar Mini Bijak</strong> (Bernilai RM19.90 jika dibeli berasingan)</span>
+                  </li>
+                  <li>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#FEF3C7"/><path d="M12 7l1.5 3.2L17 10.7l-2.5 2.4.6 3.4L12 14.9l-3.1 1.6.6-3.4L7 10.7l3.5-.5L12 7z" fill="#D97706"/></svg>
+                    <span><strong>Misi Angkasa sebagai Bonus Percuma</strong> (Layak untuk pembelian Combo atau pembelian ketiga-tiga permainan menggunakan e-mel yang sama)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="cp-combo-price-box">
+                <div class="cp-price-compare">Jumlah harga berasingan: <strong>RM59.70</strong></div>
+                <div class="cp-price-main">RM49.90</div>
+                <div class="cp-save-pill">Anda Jimat RM9.80</div>
+                <a href="https://wannaris-tech.github.io/sales.html" class="cp-btn cp-btn-primary cp-btn-block" style="font-size:1.08rem; padding:17px 24px;">
+                  NAK SEMUA GAME – RM49.90
+                </a>
+                <p style="font-size:0.8rem; color:var(--cp-text-muted); margin:12px 0 0;">
+                  *Syarat bonus Misi Angkasa tertakluk kepada pembelian Combo atau ketiga-tiga permainan dengan e-mel yang sama pada halaman pembelian.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="cp-individual-heading">Atau Pilih Permainan Secara Berasingan (RM19.90 Setiap Satu):</h3>
+
+          <!-- 3 PILIHAN INDIVIDU -->
+          <div class="cp-pricing-grid">
+            <!-- PAKEJ 1: KEDAI ROTI TAPPY -->
+            <div class="cp-price-card">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--cp-blue); text-transform:uppercase;">Pakej 1</div>
+              <h3 style="font-size:1.35rem; margin:4px 0 0;">Kedai Roti Tappy</h3>
+              <div class="cp-price-card-amount">RM19.90</div>
+              <ul class="cp-checklist" style="margin-bottom:24px; flex:1;">
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#E0F2FE"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Permainan Kedai Roti Tappy</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#E0F2FE"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Aktiviti membilang dan nombor</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#E0F2FE"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Operasi tambah dan tolak asas</span>
+                </li>
+              </ul>
+              <a href="https://wannaris-tech.github.io/sales.html" class="cp-btn cp-btn-primary cp-btn-block">
+                PILIH KEDAI ROTI TAPPY
+              </a>
+            </div>
+
+            <!-- PAKEJ 2: ENGLISH FIRST WORDS -->
+            <div class="cp-price-card">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--cp-blue); text-transform:uppercase;">Pakej 2</div>
+              <h3 style="font-size:1.35rem; margin:4px 0 0;">English First Words</h3>
+              <div class="cp-price-card-amount">RM19.90</div>
+              <ul class="cp-checklist" style="margin-bottom:24px; flex:1;">
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#E0F2FE"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>My First Words &amp; Animal World</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#E0F2FE"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Let’s Match! &amp; Fun Spelling</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#E0F2FE"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Let’s Speak!</span>
+                </li>
+              </ul>
+              <a href="https://wannaris-tech.github.io/sales.html" class="cp-btn cp-btn-primary cp-btn-block">
+                PILIH ENGLISH FIRST WORDS
+              </a>
+            </div>
+
+            <!-- PAKEJ 3: PASAR MINI BIJAK -->
+            <div class="cp-price-card">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--cp-blue); text-transform:uppercase;">Pakej 3</div>
+              <h3 style="font-size:1.35rem; margin:4px 0 0;">Pasar Mini Bijak</h3>
+              <div class="cp-price-card-amount">RM19.90</div>
+              <ul class="cp-checklist" style="margin-bottom:24px; flex:1;">
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#E0F2FE"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>1A Kenal Wang &amp; 1B Padan Nilai</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#E0F2FE"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>2A Beli 2 Barang &amp; 2B Kira Baki</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10" fill="#E0F2FE"/><path d="M8 12.5l2.5 2.5L16 9.5" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>3A Beli 3 Barang &amp; 3B Cabaran Bajet</span>
+                </li>
+              </ul>
+              <a href="https://wannaris-tech.github.io/sales.html" class="cp-btn cp-btn-primary cp-btn-block">
+                PILIH PASAR MINI BIJAK
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           TRUST SECTION – BINA KEYAKINAN (BERASASKAN FAKTA PRODUK SEBENAR)
+           ====================================================================== -->
+      <section class="cp-section cp-trust-section">
+        <div class="cp-container">
+          <div class="cp-section-header">
+            <span class="cp-badge">Jelas &amp; Telus</span>
+            <h2 class="cp-section-title">Kenapa Pilih CelikPlay?</h2>
+            <p class="cp-section-subtitle">
+              Direka untuk membantu ibu bapa menyediakan aktiviti penerokaan kemahiran asas yang tersusun untuk anak.
+            </p>
+          </div>
+
+          <div class="cp-trust-grid">
+            <div class="cp-trust-item">
+              <div class="cp-feat-icon" style="background:#E0F2FE; color:#0284C7; width:40px; height:40px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">Permainan Pendidikan Interaktif</h3>
+                <p style="font-size:0.9rem; color:var(--cp-text-muted); margin:0;">Anak berinteraksi secara langsung dengan objek, wang dan perkataan.</p>
+              </div>
+            </div>
+
+            <div class="cp-trust-item">
+              <div class="cp-feat-icon" style="background:#FEF3C7; color:#D97706; width:40px; height:40px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">Kandungan Nombor, Wang &amp; English</h3>
+                <p style="font-size:0.9rem; color:var(--cp-text-muted); margin:0;">Merangkumi kemahiran asas awal yang relevan untuk anak 5–7 tahun.</p>
+              </div>
+            </div>
+
+            <div class="cp-trust-item">
+              <div class="cp-feat-icon" style="background:#DCFCE7; color:#059669; width:40px; height:40px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">Pelbagai Aktiviti Dalam Setiap Game</h3>
+                <p style="font-size:0.9rem; color:var(--cp-text-muted); margin:0;">Setiap tajuk mengandungi modul atau tahap aktiviti yang tersusun.</p>
+              </div>
+            </div>
+
+            <div class="cp-trust-item">
+              <div class="cp-feat-icon" style="background:#EDE9FE; color:#7C3AED; width:40px; height:40px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              </div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">Lobi Permainan Berpusat</h3>
+                <p style="font-size:0.9rem; color:var(--cp-text-muted); margin:0;">Mudah untuk anak memilih permainan yang telah diaktifkan.</p>
+              </div>
+            </div>
+
+            <div class="cp-trust-item">
+              <div class="cp-feat-icon" style="background:#FFE4E6; color:#E11D48; width:40px; height:40px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">Demo Interaktif Disediakan</h3>
+                <p style="font-size:0.9rem; color:var(--cp-text-muted); margin:0;">Ibu bapa boleh mencuba sampel permainan sebelum membuat pembelian.</p>
+              </div>
+            </div>
+
+            <div class="cp-trust-item">
+              <div class="cp-feat-icon" style="background:#E0F2FE; color:#0369A1; width:40px; height:40px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div>
+                <h3 style="font-size:1.05rem; margin-bottom:4px;">Harga Jelas Tanpa Caj Tersembunyi</h3>
+                <p style="font-size:0.9rem; color:var(--cp-text-muted); margin:0;">Pilihan harga individu RM19.90 atau pakej Combo RM49.90 yang telus.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLOT TESTIMONI (Disediakan untuk diaktifkan apabila testimoni sebenar tersedia - buang atribut 'hidden' untuk papar) -->
+          <div id="cp-testimonials-container" class="cp-testimonials-slot" hidden>
+            <!-- Masukkan kad testimoni sebenar ibu bapa di sini pada masa hadapan -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           FAQ – SOALAN LAZIM (10 SOALAN)
+           ====================================================================== -->
+      <section class="cp-section">
+        <div class="cp-container">
+          <div class="cp-section-header">
+            <span class="cp-badge">Bantuan &amp; Maklumat</span>
+            <h2 class="cp-section-title">Soalan Lazim (FAQ)</h2>
+          </div>
+
+          <div class="cp-faq-list" id="cp-faq-accordion">
+            <!-- FAQ 1 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>1. Apakah itu CelikPlay?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                CelikPlay ialah rangkaian permainan pendidikan digital interaktif yang membantu kanak-kanak meneroka nombor, pengiraan asas, nilai wang Malaysia dan perkataan Bahasa Inggeris melalui aktiviti bermain.
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>2. Permainan ini sesuai untuk umur berapa?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                CelikPlay direka sebagai aktiviti pembelajaran interaktif untuk kanak-kanak sekitar umur 5 hingga 7 tahun, bergantung pada tahap pendedahan dan bimbingan ibu bapa.
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>3. Apakah permainan yang termasuk dalam Combo?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                Pakej Combo merangkumi ketiga-tiga permainan utama iaitu Kedai Roti Tappy, English First Words dan Pasar Mini Bijak, serta permainan Misi Angkasa sebagai bonus percuma.
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>4. Berapakah harga setiap permainan?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                Setiap permainan utama (Kedai Roti Tappy, English First Words, dan Pasar Mini Bijak) berharga RM19.90 jika dibeli secara berasingan.
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>5. Apakah perbezaan harga individu dan Combo?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                Jika dibeli secara berasingan, jumlah bagi ketiga-tiga permainan utama ialah RM59.70. Dengan memilih pakej Combo pada harga RM49.90, anda menjimatkan RM9.80 dan turut menerima bonus percuma Misi Angkasa.
+              </div>
+            </div>
+
+            <!-- FAQ 6 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>6. Adakah Misi Angkasa percuma?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                Ya, Misi Angkasa diberikan sebagai bonus percuma untuk pembelian pakej Combo atau pembelian ketiga-tiga permainan utama menggunakan alamat e-mel yang sama, seperti syarat yang dinyatakan pada halaman pembelian.
+              </div>
+            </div>
+
+            <!-- FAQ 7 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>7. Bagaimana cara memilih dan membeli permainan?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                Tekan mana-mana butang pilihan pakej pada halaman ini untuk dibawa ke halaman pembelian rasmi CelikPlay (<a href="https://wannaris-tech.github.io/sales.html" style="color:var(--cp-blue); text-decoration:underline;">wannaris-tech.github.io/sales.html</a>), kemudian pilih produk yang dikehendaki dan lengkapkan maklumat pembelian anda.
+              </div>
+            </div>
+
+            <!-- FAQ 8 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>8. Bagaimana cara membuka permainan selepas pembelian?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                Selepas selesai proses pembelian dan pengaktifan mengikut arahan pada halaman pembelian, anda boleh membuka Lobi Permainan CelikPlay dan memilih permainan yang telah diaktifkan untuk mula bermain.
+              </div>
+            </div>
+
+            <!-- FAQ 9 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>9. Bolehkah permainan dibuka melalui telefon atau tablet?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                Permainan CelikPlay direka untuk paparan peranti digital yang disokong melalui pelayar web moden (seperti komputer, tablet atau telefon pintar yang serasi).
+              </div>
+            </div>
+
+            <!-- FAQ 10 -->
+            <div class="cp-faq-item">
+              <button type="button" class="cp-faq-btn" aria-expanded="false">
+                <span>10. Siapakah yang boleh dihubungi jika menghadapi masalah akses?</span>
+                <svg class="cp-faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="cp-faq-answer">
+                Sekiranya anda memerlukan bantuan berkaitan pembelian atau pengaktifan akses permainan, sila rujuk maklumat hubungan sokongan yang disediakan pada halaman pembelian rasmi CelikPlay.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           FINAL CTA – PENUTUP JUALAN
+           ====================================================================== -->
+      <section class="cp-final-cta">
+        <div class="cp-container">
+          <h2>Mulakan Pengalaman Belajar Sambil Bermain Dengan CelikPlay</h2>
+          <p style="font-size:1.1rem; color:#E0F2FE; max-width:640px; margin:0 auto;">
+            Pilih satu permainan kegemaran anak anda atau nikmati semua permainan utama dalam Combo RM49.90.
+          </p>
+
+          <div class="cp-final-summary">
+            <span>✓ 3 Permainan Utama</span>
+            <span>✓ Misi Angkasa Bonus Percuma</span>
+            <span>✓ Harga Combo RM49.90</span>
+            <span>✓ Jimat RM9.80</span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:14px;">
+            <a href="https://wannaris-tech.github.io/sales.html" class="cp-btn cp-btn-secondary">
+              LIHAT PILIHAN PERMAINAN
+            </a>
+            <a href="https://wannaris-tech.github.io/sales.html" class="cp-btn cp-btn-primary">
+              AMBIL COMBO RM49.90
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="cp-footer">
+      <div class="cp-container">
+        <div style="font-family:var(--cp-font-heading); font-size:1.25rem; color:#FFFFFF; margin-bottom:8px;">
+          CelikPlay
+        </div>
+        <p style="margin:0 0 8px;">Permainan Pendidikan Digital Interaktif Untuk Kanak-Kanak</p>
+        <p style="margin:0; font-size:0.8rem; color:#64748B;">&copy; <span id="cp-current-year"></span> CelikPlay. Hak Cipta Terpelihara.</p>
+      </div>
+    </footer>
+
+    <!-- STICKY CTA KHUSUS TELEFON (MOBILE-FIRST) -->
+    <div class="cp-mobile-sticky" aria-label="Pautan pantas ke pakej permainan">
+      <div>
+        <div style="font-size:0.75rem; color:var(--cp-text-muted); font-weight:600;">Combo 3+1 Game</div>
+        <div style="font-family:var(--cp-font-heading); font-size:1.15rem; font-weight:700; color:var(--cp-blue-dark);">RM49.90 <span style="font-size:0.75rem; color:#059669;">(Jimat RM9.80)</span></div>
+      </div>
+      <a href="#cp-pricing" class="cp-btn cp-btn-primary cp-btn-sm" data-cp-scroll="cp-pricing">
+        LIHAT PAKEJ
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ==========================================================================
+       VANILLA JAVASCRIPT (SELF-CONTAINED SCOPE - SELAMAT UNTUK EMBED)
+       ========================================================================== -->
+  <script>
+    (function() {
+      'use strict';
+
+      var root = document.getElementById('celikplay-sales');
+      if (!root) return;
+
+      // 1. Set tahun semasa secara dinamik di footer
+      var yearEl = root.querySelector('#cp-current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // 2. Smooth Scroll dalam skop halaman/embed
+      var scrollTriggers = root.querySelectorAll('[data-cp-scroll]');
+      scrollTriggers.forEach(function(trigger) {
+        trigger.addEventListener('click', function(e) {
+          var targetId = trigger.getAttribute('data-cp-scroll');
+          var targetEl = root.querySelector('#' + targetId);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // 3. Light Parallax pada Hero Mockup (Menghormati prefers-reduced-motion)
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion) {
+        var parallaxItems = root.querySelectorAll('[data-cp-parallax]');
+        window.addEventListener('scroll', function() {
+          if (window.innerWidth < 920) return;
+          var scrollY = window.scrollY;
+          if (scrollY > 700) return; // Hanya aktif di kawasan hero
+          parallaxItems.forEach(function(item) {
+            var speed = parseFloat(item.getAttribute('data-cp-parallax')) || 0;
+            item.style.transform = 'translateY(' + (scrollY * speed) + 'px)';
+          });
+        }, { passive: true });
+      }
+
+      // 4. FAQ Accordion ringan
+      var faqItems = root.querySelectorAll('.cp-faq-item');
+      faqItems.forEach(function(item) {
+        var btn = item.querySelector('.cp-faq-btn');
+        if (!btn) return;
+        btn.addEventListener('click', function() {
+          var isOpen = item.classList.contains('is-open');
+          // Tutup item lain untuk paparan kemas
+          faqItems.forEach(function(other) {
+            other.classList.remove('is-open');
+            var otherBtn = other.querySelector('.cp-faq-btn');
+            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            item.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // ========================================================================
+      // 5. DEMO INTERAKTIF PASAR MINI BIJAK (2 SOALAN + KIRAAN SEBENAR)
+      // ========================================================================
+      var demoQuestions = [
+        {
+          stepLabel: 'Soalan 1 daripada 2',
+          question: 'Jumlah harga barang ialah RM0.80. Pilih wang yang betul.',
+          hint: 'Pilih gabungan wang sehingga jumlahnya tepat RM0.80.',
+          targetCents: 80,
+          artSvg: '<svg width="76" height="76" viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#FEF3C7"/><rect x="26" y="24" width="28" height="36" rx="6" fill="#F97316"/><path d="M40 24L46 14" stroke="#10B981" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="42" r="8" fill="#FDE047"/></svg>'
+        },
+        {
+          stepLabel: 'Soalan 2 daripada 2',
+          question: 'Jumlah harga roti dan susu ialah RM1.30. Pilih wang yang betul.',
+          hint: 'Pilih gabungan wang sehingga jumlahnya tepat RM1.30.',
+          targetCents: 130,
+          artSvg: '<svg width="76" height="76" viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="#DBEAFE"/><rect x="20" y="26" width="22" height="32" rx="4" fill="#3B82F6"/><rect x="24" y="34" width="14" height="10" rx="2" fill="#FFFFFF"/><ellipse cx="52" cy="48" rx="14" ry="10" fill="#F59E0B"/></svg>'
+        }
+      ];
+
+      var currentQuestionIdx = 0;
+      var selectedCoins = []; // Array of { val: number, label: string }
+      var correctCount = 0;
+      var isTransitioning = false;
+
+      var playArea = root.querySelector('#cp-demo-play-area');
+      var resultCard = root.querySelector('#cp-demo-result-card');
+      var stepLabelEl = root.querySelector('#cp-demo-step-label');
+      var questionTextEl = root.querySelector('#cp-demo-question-text');
+      var hintTextEl = root.querySelector('#cp-demo-hint-text');
+      var itemArtEl = root.querySelector('#cp-demo-item-art');
+      var totalDisplayEl = root.querySelector('#cp-demo-current-total');
+      var chipsContainerEl = root.querySelector('#cp-demo-chips');
+      var feedbackEl = root.querySelector('#cp-demo-feedback');
+      var guideTextEl = root.querySelector('#cp-demo-guide-text');
+      var confettiLayer = root.querySelector('#cp-confetti-layer');
+
+      function formatRM(cents) {
+        return 'RM' + (cents / 100).toFixed(2);
+      }
+
+      function getCurrentCents() {
+        return selectedCoins.reduce(function(sum, item) {
+          return sum + item.val;
+        }, 0);
+      }
+
+      function renderTray() {
+        var totalCents = getCurrentCents();
+        totalDisplayEl.textContent = formatRM(totalCents);
+
+        chipsContainerEl.innerHTML = '';
+        if (selectedCoins.length === 0) {
+          var emptyMsg = document.createElement('span');
+          emptyMsg.style.fontSize = '0.82rem';
+          emptyMsg.style.color = '#64748B';
+          emptyMsg.textContent = 'Belum ada wang dipilih';
+          chipsContainerEl.appendChild(emptyMsg);
+          return;
+        }
+
+        selectedCoins.forEach(function(coin, index) {
+          var chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'cp-chip';
+          chip.title = 'Tekan untuk buang ' + coin.label;
+          chip.innerHTML = '<span>' + coin.label + '</span><span aria-hidden="true">&times;</span>';
+          chip.addEventListener('click', function() {
+            if (isTransitioning) return;
+            selectedCoins.splice(index, 1);
+            clearFeedback();
+            renderTray();
+          });
+          chipsContainerEl.appendChild(chip);
+        });
+      }
+
+      function clearFeedback() {
+        feedbackEl.className = 'cp-demo-feedback';
+        feedbackEl.textContent = '';
+      }
+
+      function loadQuestion(idx) {
+        var q = demoQuestions[idx];
+        currentQuestionIdx = idx;
+        selectedCoins = [];
+        isTransitioning = false;
+
+        stepLabelEl.textContent = q.stepLabel;
+        questionTextEl.textContent = q.question;
+        hintTextEl.innerHTML = q.hint;
+        itemArtEl.innerHTML = q.artSvg;
+
+        clearFeedback();
+        renderTray();
+      }
+
+      function triggerLightConfetti() {
+        if (prefersReducedMotion || !confettiLayer) return;
+        confettiLayer.innerHTML = '';
+        var colors = ['#FFB800', '#38BDF8', '#10B981', '#F43F5E', '#8B5CF6'];
+        for (var i = 0; i < 28; i++) {
+          var piece = document.createElement('span');
+          piece.className = 'cp-confetti-piece';
+          piece.style.left = (Math.random() * 100) + '%';
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.animationDelay = (Math.random() * 0.4) + 's';
+          confettiLayer.appendChild(piece);
+        }
+      }
+
+      function showResultScreen() {
+        playArea.style.display = 'none';
+        resultCard.classList.add('is-visible');
+
+        var statAnswered = root.querySelector('#cp-stat-answered');
+        var statCorrect = root.querySelector('#cp-stat-correct');
+        if (statAnswered) statAnswered.textContent = demoQuestions.length + ' / ' + demoQuestions.length;
+        if (statCorrect) statCorrect.textContent = correctCount + ' / ' + demoQuestions.length;
+
+        // Kemaskini panduan jari telunjuk menunjuk ke CTA utama
+        if (guideTextEl) {
+          guideTextEl.textContent = 'Demo selesai! Tekan butang di bawah untuk melihat pakej penuh';
+        }
+
+        // Animasi bintang muncul satu demi satu
+        var stars = root.querySelectorAll('#cp-demo-stars .cp-star-item');
+        stars.forEach(function(star, i) {
+          star.classList.remove('is-earned');
+          setTimeout(function() {
+            star.classList.add('is-earned');
+          }, 220 * (i + 1));
+        });
+
+        triggerLightConfetti();
+      }
+
+      // Event klik pilihan wang
+      var moneyBtns = root.querySelectorAll('#cp-money-options .cp-money-btn');
+      moneyBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          if (isTransitioning) return;
+          if (selectedCoins.length >= 8) return; // Had munasabah
+          var val = parseInt(btn.getAttribute('data-val'), 10);
+          var label = btn.getAttribute('data-label');
+          selectedCoins.push({ val: val, label: label });
+          clearFeedback();
+          renderTray();
+        });
+      });
+
+      // Event butang kosongkan pilihan
+      var resetBtn = root.querySelector('#cp-demo-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          if (isTransitioning) return;
+          selectedCoins = [];
+          clearFeedback();
+          renderTray();
+        });
+      }
+
+      // Event butang semak jawapan
+      var checkBtn = root.querySelector('#cp-demo-check-btn');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', function() {
+          if (isTransitioning) return;
+          var currentCents = getCurrentCents();
+          var targetCents = demoQuestions[currentQuestionIdx].targetCents;
+
+          if (currentCents === targetCents) {
+            isTransitioning = true;
+            correctCount++;
+            feedbackEl.className = 'cp-demo-feedback cp-feedback-success';
+            feedbackEl.textContent = 'Bagus! Anda berjaya membuat pembayaran yang tepat.';
+
+            setTimeout(function() {
+              if (currentQuestionIdx + 1 < demoQuestions.length) {
+                loadQuestion(currentQuestionIdx + 1);
+              } else {
+                showResultScreen();
+              }
+            }, 1300);
+          } else {
+            feedbackEl.className = 'cp-demo-feedback cp-feedback-error';
+            feedbackEl.textContent = 'Cuba lagi. Periksa jumlah wang yang dipilih.';
+          }
+        });
+      }
+
+      // Event main semula demo
+      var replayBtn = root.querySelector('#cp-demo-replay-btn');
+      if (replayBtn) {
+        replayBtn.addEventListener('click', function() {
+          correctCount = 0;
+          resultCard.classList.remove('is-visible');
+          playArea.style.display = 'block';
+          if (confettiLayer) confettiLayer.innerHTML = '';
+          if (guideTextEl) {
+            guideTextEl.textContent = 'Tekan pilihan wang di bawah untuk mencuba demo';
+          }
+          loadQuestion(0);
+        });
+      }
+
+      // Mulakan soalan pertama
+      loadQuestion(0);
+    })();
+  </script>
+</body>
+</html>
