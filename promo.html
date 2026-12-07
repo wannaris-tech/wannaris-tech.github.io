@@ -1755,7 +1755,121 @@
               </a>
             </div>
           </div>
+<!-- Pemutar Video Promo Menegak (9:16) Tema CelikPlay -->
+<style>
+  .cp-video-box {
+    max-width: 380px;
+    margin: 24px auto;
+    background: linear-gradient(135deg, #0f3d6e, #1d70b8);
+    border: 3px solid #ffc107;
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 10px 25px rgba(15, 61, 110, 0.25);
+    font-family: sans-serif;
+  }
+  .cp-video-wrap {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+  }
+  .cp-video-wrap video {
+    width: 100%;
+    display: block;
+    border-radius: 14px;
+  }
+  .cp-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 4px 4px;
+  }
+  .cp-btn-play {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+  .cp-btn-unmute {
+    background: #ffc107;
+    color: #0f3d6e;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 14px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  }
+  .cp-progress {
+    flex: 1;
+    accent-color: #ffc107;
+    cursor: pointer;
+    height: 6px;
+  }
+  .cp-caption-note {
+    text-align: center;
+    color: #0f3d6e;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 10px auto 24px;
+    max-width: 380px;
+  }
+</style>
 
+<div class="cp-video-box">
+  <div class="cp-video-wrap">
+    <video id="cpPromoVid" src="promo-video.mp4" autoplay muted loop playsinline></video>
+  </div>
+  <div class="cp-controls">
+    <button type="button" class="cp-btn-play" id="cpPlayBtn" onclick="togglePlay()">⏸</button>
+    <button type="button" class="cp-btn-unmute" id="cpMuteBtn" onclick="toggleMute()">🔇 Buka bunyi</button>
+    <input type="range" class="cp-progress" id="cpSeekBar" value="0" min="0" max="100" step="0.1">
+  </div>
+</div>
+<p class="cp-caption-note">🎬 Lihat bagaimana anak belajar sambil bermain dalam masa 40 saat. Tekan "Buka bunyi".</p>
+
+<script>
+  const vid = document.getElementById('cpPromoVid');
+  const playBtn = document.getElementById('cpPlayBtn');
+  const muteBtn = document.getElementById('cpMuteBtn');
+  const seekBar = document.getElementById('cpSeekBar');
+
+  function togglePlay() {
+    if (vid.paused) { vid.play(); playBtn.textContent = '⏸'; }
+    else { vid.pause(); playBtn.textContent = '▶️'; }
+  }
+
+  function toggleMute() {
+    if (vid.muted) {
+      vid.muted = false;
+      vid.currentTime = 0;
+      vid.play();
+      muteBtn.innerHTML = '🔊 Bunyi dibuka';
+      muteBtn.style.background = '#25d366';
+      muteBtn.style.color = '#ffffff';
+    } else {
+      vid.muted = true;
+      muteBtn.innerHTML = '🔇 Buka bunyi';
+      muteBtn.style.background = '#ffc107';
+      muteBtn.style.color = '#0f3d6e';
+    }
+  }
+
+  vid.addEventListener('timeupdate', () => {
+    if (vid.duration) seekBar.value = (vid.currentTime / vid.duration) * 100;
+  });
+
+  seekBar.addEventListener('input', () => {
+    if (vid.duration) vid.currentTime = (seekBar.value / 100) * vid.duration;
+  });
+</script>
           <!-- KOMPOSISI MOCKUP 3 PERANTI (DESKTOP, TABLET, PHONE) -->
           <div class="cp-mockup-stage" aria-label="Paparan ilustratif Lobi Permainan CelikPlay merentasi peranti">
             <div class="cp-device-grid">
