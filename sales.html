@@ -40,8 +40,8 @@
   <p class="sub">Pilih permainan pendidikan untuk anak anda</p>
 
   <button type="button" class="btn-combo" onclick="pilihSemuaCombo()">
-    ⭐ PILIH COMBO SEMUA GAME (RM49.90)<br>
-    <span style="font-size:12px; font-weight:normal;">Jimat RM9.80 + PERCUMA Game Misi Angkasa!</span>
+    🔥 PROMO 100 PEMBELI PERTAMA: COMBO SEMUA GAME (RM29.90)<br>
+  <span style="font-size:12px; font-weight:normal;">Harga Asal <del>RM49.90</del> • Jimat RM20.00 + PERCUMA Game Misi Angkasa!</span>
   </button>
 
   <label class="pilihan-game" id="label-tappy">
@@ -50,7 +50,7 @@
       <span style="font-size:13px; color:#64748b;">Membilang, asas nombor & operasi tambah tolak</span>
     </div>
     <div>
-      <span style="font-weight:bold; margin-right:8px;">RM19.90</span>
+      <span style="font-weight:bold; margin-right:8px;"><del style="color:#94a3b8; font-weight:normal; font-size:12px;">RM19.90</del> RM12.90</span>
       <input type="checkbox" value="tappy" class="chk-game" onchange="kemaskiniHarga()">
     </div>
   </label>
@@ -61,7 +61,7 @@
       <span style="font-size:13px; color:#64748b;">Fonik asas, kosa kata, ejaan & perbualan asas Bahasa Inggeris</span>
     </div>
     <div>
-      <span style="font-weight:bold; margin-right:8px;">RM19.90</span>
+     <span style="font-weight:bold; margin-right:8px;"><del style="color:#94a3b8; font-weight:normal; font-size:12px;">RM19.90</del> RM12.90</span>
       <input type="checkbox" value="english" class="chk-game" onchange="kemaskiniHarga()">
     </div>
   </label>
@@ -72,7 +72,7 @@
       <span style="font-size:13px; color:#64748b;">Mengecam wang, padanan logik & kemahiran berfikir</span>
     </div>
     <div>
-      <span style="font-weight:bold; margin-right:8px;">RM19.90</span>
+     <span style="font-weight:bold; margin-right:8px;"><del style="color:#94a3b8; font-weight:normal; font-size:12px;">RM19.90</del> RM12.90</span>
       <input type="checkbox" value="pasar" class="chk-game" onchange="kemaskiniHarga()">
     </div>
   </label>
@@ -140,11 +140,11 @@ if (localStorage.getItem("celikplay_games")) {
 
     let total = 0;
     if (jumlahDipilih === 3) {
-      total = 49.90;
+      total = 29.90;
       kotakBonus.classList.add('terbuka');
       statusBonus.innerText = "Tahniah! Game Misi Angkasa disertakan percuma.";
     } else {
-      total = jumlahDipilih * 19.90;
+      total = jumlahDipilih * 12.90;
       kotakBonus.classList.remove('terbuka');
       statusBonus.innerText = "Percuma dengan Combo, atau apabila cukup 3 game menggunakan e-mel yang sama.";
     }
