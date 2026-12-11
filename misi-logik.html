@@ -386,6 +386,41 @@ const cardsWrap = document.getElementById('cards');
       slotsWrap.appendChild(box);
     }
   }
+  function runPlan() {
+    const fb = document.getElementById('fbLog');
+    fb.classList.remove('hidden');
+    if (chosen.length < 3) {
+      fb.textContent = '⚠️ Sila pilih cukup 3 kad tindakan dahulu!';
+      fb.className = 'fb err';
+      return;
+    }
+    const p = puzzles.at(lIdx);
+    let ok = true;
+    for (let i = 0; i < 3; i++) {
+      if (chosen.at(i).id !== p.sol.at(i)) ok = false;
+    }
+    if (ok) {
+      addStar(3);
+      lvl++;
+      document.getElementById('lvl').textContent = lvl;
+      tone(523.25, 0.15);
+      setTimeout(function() { tone(659.25, 0.15); }, 140);
+      setTimeout(function() { tone(783.99, 0.3); }, 280);
+      document.getElementById('sVis').textContent = p.w;
+      document.getElementById('sHint').textContent = 'Berjaya! Rancangan tepat sekali! 🎉';
+      document.getElementById('banner').textContent = '🌟 Hebat! Adik dapat +3 Bintang & Pelekat!';
+      fb.textContent = '🎉 Tahniah! Susunan langkah tepat! (+3 Bintang)';
+      fb.className = 'fb ok';
+      setTimeout(function() {
+        lIdx = (lIdx + 1) % puzzles.length;
+        loadLog();
+      }, 2200);
+    } else {
+      tone(180, 0.35, 'sawtooth');
+      fb.textContent = '❌ Susunan belum tepat. Fikir langkah mana perlu buat dahulu!';
+      fb.className = 'fb err';
+    }
+  }
   </script>
 </body>
 </html>
