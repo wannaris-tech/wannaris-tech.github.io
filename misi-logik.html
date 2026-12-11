@@ -37,6 +37,88 @@
       color: var(--text-dark);
     }
 
+    /* SPLASH SCREEN (SKRIN UTAMA LOGO & COPYRIGHT) */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(180deg, #dff0ff 0%, #c8e4ff 100%);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 36px 24px 24px;
+      text-align: center;
+    }
+
+    .splash-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .splash-logo {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 50%;
+      box-shadow: 0 12px 28px rgba(44, 42, 74, 0.16);
+      margin-bottom: 22px;
+      background: #fff;
+    }
+
+    .splash-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.3rem;
+      line-height: 1.15;
+      color: #2463d1;
+      margin: 0 0 8px;
+    }
+
+    .splash-subtitle {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: #d94c7a;
+      margin: 0 0 26px;
+    }
+
+    .btn-splash-play {
+      background: #ffd13b;
+      color: #2c2a4a;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 42px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #d9a800, 0 10px 20px rgba(0,0,0,0.12);
+      transition: transform 0.1s;
+    }
+
+    .btn-splash-play:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #d9a800;
+    }
+
+    .splash-hint {
+      font-size: 0.92rem;
+      color: #556275;
+      margin-top: 20px;
+      line-height: 1.45;
+      max-width: 310px;
+    }
+
+    .copyright-footer {
+      font-size: 0.72rem;
+      color: #5e6d82;
+      line-height: 1.45;
+      max-width: 340px;
+    }
+
+    /* GAME CONTAINER */
     .app-container {
       width: 100%;
       max-width: 440px;
@@ -341,74 +423,70 @@
       padding: 14px;
       border: none;
       border-radius: 16px;
-      background: var(--accent-green);
-      color: #fff;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #1e8449;
-    }
 
-    .btn-primary:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #1e8449;
-    }
+    background: var(--accent-green);
+color: #fff;
+font-family: 'Fredoka', sans-serif;
+font-size: 1.1rem;
+font-weight: 700;
+cursor: pointer;
+box-shadow: 0 5px 0 #1e8449;
+}
+.btn-primary:active {
+transform: translateY(3px);
+box-shadow: 0 2px 0 #1e8449;
+}
+.btn-primary:disabled {
+background: #b8b5d4;
+box-shadow: 0 5px 0 #9592b5;
+cursor: not-allowed;
+}
+.hidden {
+display: none !important;
+}
+.feedback-box {
+margin-top: 10px;
+padding: 10px;
+border-radius: 12px;
+text-align: center;
+font-weight: 800;
+font-size: 0.9rem;
+}
+.feedback-ok { background: #d4f8e3; color: #13733e; }
+.feedback-err { background: #ffe2e0; color: #b52b24; }
+.game-footer {
+text-align: center;
+color: rgba(255, 255, 255, 0.75);
+font-size: 0.72rem;
+margin-top: 10px;
+}
 
-    .btn-primary:disabled {
-      background: #b8b5d4;
-      box-shadow: 0 5px 0 #9592b5;
-      cursor: not-allowed;
-    }
 
-    .hidden {
-      display: none !important;
-    }
+Misi Logik
+& Memori
+Cabaran Minda Pintar
+Jom Main! 🚀
+Tekan butang di atas untuk mula bermain dan hidupkan bunyi!
+© 2026 CelikPlay. Hak Cipta Terpelihara.
 
-    .feedback-box {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
+Dikendalikan oleh Nurwan Trading.
 
-    .feedback-ok { background: #d4f8e3; color: #13733e; }
-    .feedback-err { background: #ffe2e0; color: #b52b24; }
-  </style>
-</head>
-<body>
+Untuk kegunaan keluarga pembeli sahaja. Dilarang mengedar atau menjual semula tanpa kebenaran.
 
-<div class="app-container">
-  <div class="top-bar">
-    <a href="index.html" class="btn-lobby">← Lobi</a>
-    <div class="stats-pill">
-      <div class="pill">⭐ <span id="starCount">0</span></div>
-      <div class="pill">Tahap <span id="levelCount">1</span></div>
-    </div>
-  </div>
+← Lobi
 
-  <div class="hook-banner" id="hookBanner">
-    Perhati warna menyala &amp; ulang semula! 🎨
-  </div>
+⭐ 0
+Tahap 1
 
-  <div class="game-card">
-    <div class="mode-switch">
-      <button class="mode-btn active" id="tabMemory" onclick="switchMode('memory')">🎨 Misi Memori</button>
-      <button class="mode-btn" id="tabLogic" onclick="switchMode('logic')">🌉 Misi Logik</button>
-    </div>
+Perhati warna menyala & ulang semula! 🎨
+🎨 Misi Memori
+🌉 Misi Logik
+Misi Memori 1
+🔁 Ulang
 
-    <div id="memorySection">
-      <div class="mission-header">
-        <span class="mission-tag" id="memMissionTag">Misi Memori 1</span>
-        <button class="btn-small" onclick="replaySequence()">🔁 Ulang</button>
-      </div>
-      <h2 class="mission-title">Ingat Susunan Lampu!</h2>
-      <p class="mission-desc">Tekan butang hijau di bawah untuk lihat lampu menyala, kemudian tekan ikut urutan yang sama.</p>
-
-      <div class="memory-grid">
-        🍎Merah
+Ingat Susunan Lampu!
+Tekan butang hijau di bawah untuk lihat lampu menyala, kemudian tekan ikut urutan yang sama.
+🍎Merah
 🐳Biru
 ⭐Kuning
 🐸Hijau
@@ -426,8 +504,17 @@ Kad tindakan:
 🚀 Jalankan Rancangan
 
 
+© 2026 CelikPlay • Nurwan Trading
 
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function startGameApp() {
+if (audioCtx.state === 'suspended') {
+audioCtx.resume();
+}
+playTone(523.25, 0.12);
+setTimeout(() => playTone(659.25, 0.18), 110);
+document.getElementById('splashScreen').classList.add('hidden');
+}
 function playTone(freq, duration = 0.18, type = 'sine') {
 if (audioCtx.state === 'suspended') audioCtx.resume();
 const osc = audioCtx.createOscillator();
