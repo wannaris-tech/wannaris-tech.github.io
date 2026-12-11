@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Misi Logik &amp; Memori – CelikPlay</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #5b46e8;
+      --bg-bottom: #3828a8;
+      --card-bg: #fffdf7;
+      --accent-yellow: #ffd13b;
+      --accent-green: #2ecc71;
+      --accent-red: #ff5e57;
+      --text-dark: #2c2a4a;
+      --text-muted: #6c6a8a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--text-dark);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 500px) {
+      .app-container {
+        min-height: 760px;
+        border-radius: 32px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        border: 4px solid rgba(255, 255, 255, 0.15);
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 10px 14px;
+      border-radius: 20px;
+      color: #fff;
+    }
+
+    .btn-lobby {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    .stats-pill {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 5px 10px;
+      border-radius: 12px;
+    }
+
+    .hook-banner {
+      background: var(--accent-yellow);
+      color: var(--text-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 50px;
+      margin: 12px 0;
+      box-shadow: 0 4px 0 #d4a300;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 10px 0 rgba(24, 15, 82, 0.35);
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #eceaf8;
+      padding: 5px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .mode-btn.active {
+      background: #fff;
+      color: var(--bg-top);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .mission-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .mission-tag {
+      background: #e3f7ec;
+      color: #168045;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 10px;
+    }
+
+    .btn-small {
+      background: #f0effa;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .mission-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      margin: 4px 0 6px;
+    }
+
+    .mission-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      line-height: 1.4;
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 10px 0 16px;
+    }
+
+    .pad-btn {
+      height: 105px;
+      border-radius: 22px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      color: #fff;
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .pad-btn span.emoji {
+      font-size: 2.1rem;
+      margin-bottom: 4px;
+    }
+
+    .pad-red { background: #ff5e57; box-shadow: 0 6px 0 #c0392b; }
+    .pad-blue { background: #3498db; box-shadow: 0 6px 0 #21618c; }
+    .pad-yellow { background: #f1c40f; box-shadow: 0 6px 0 #b7950b; color: #2c2a4a; }
+    .pad-green { background: #2ecc71; box-shadow: 0 6px 0 #1e8449; }
+
+    .pad-btn:active, .pad-btn.lit {
+      transform: translateY(4px) scale(1.03);
+      filter: brightness(1.3);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.2), 0 0 20px rgba(255,255,255,0.85);
+    }
+
+    .sequence-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      min-height: 20px;
+    }
+
+    .seq-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #e0def0;
+      border: 2px solid #c5c2de;
+    }
+
+    .seq-dot.filled-0 { background: #ff5e57; border-color: #c0392b; }
+    .seq-dot.filled-1 { background: #3498db; border-color: #21618c; }
+    .seq-dot.filled-2 { background: #f1c40f; border-color: #b7950b; }
+    .seq-dot.filled-3 { background: #2ecc71; border-color: #1e8449; }
+
+    .scene-box {
+      background: linear-gradient(180deg, #dff4ff 0%, #bfe8ff 65%, #7ed957 65%, #65bd41 100%);
+      border-radius: 18px;
+      padding: 14px 10px;
+      margin-bottom: 14px;
+      border: 2px solid #b5dff7;
+      text-align: center;
+    }
+
+    .scene-visual {
+      font-size: 1.95rem;
+      letter-spacing: 5px;
+      margin: 4px 0 8px;
+    }
+
+    .scene-hint {
+      background: rgba(255, 255, 255, 0.92);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .slots-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .plan-slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .slot-box {
+      height: 68px;
+      border: 2.5px dashed #b8b5d4;
+      border-radius: 14px;
+      background: #f7f6fc;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #9e9bc0;
+      cursor: pointer;
+    }
+
+    .slot-box.filled {
+      border-style: solid;
+      border-color: var(--bg-top);
+      background: #eeebff;
+      color: var(--text-dark);
+      font-size: 0.74rem;
+    }
+
+    .action-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .action-card {
+      background: #fff;
+      border: 2px solid #dcd9f0;
+      border-radius: 14px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #dcd9f0;
+    }
+
+    .action-card:active {
+      transform: translateY(2px);
+    }
+
+    .action-card .icon {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .action-card .label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      line-height: 1.15;
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: var(--accent-green);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #1e8449;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #1e8449;
+    }
+
+    .btn-primary:disabled {
+      background: #b8b5d4;
+      box-shadow: 0 5px 0 #9592b5;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .feedback-ok { background: #d4f8e3; color: #13733e; }
+    .feedback-err { background: #ffe2e0; color: #b52b24; }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="top-bar">
+    <a href="index.html" class="btn-lobby">← Lobi</a>
+    <div class="stats-pill">
+      <div class="pill">⭐ <span id="starCount">0</span></div>
+      <div class="pill">Tahap <span id="levelCount">1</span></div>
+    </div>
+  </div>
+
+  <div class="hook-banner" id="hookBanner">
+    Perhati warna menyala &amp; ulang semula! 🎨
+  </div>
+
+  <div class="game-card">
+    <div class="mode-switch">
+      <button class="mode-btn active" id="tabMemory" onclick="switchMode('memory')">🎨 Misi Memori</button>
+      <button class="mode-btn" id="tabLogic" onclick="switchMode('logic')">🌉 Misi Logik</button>
+    </div>
+
+    <div id="memorySection">
+      <div class="mission-header">
+        <span class="mission-tag" id="memMissionTag">Misi Memori 1</span>
+        <button class="btn-small" onclick="replaySequence()">🔁 Ulang</button>
+      </div>
+      <h2 class="mission-title">Ingat Susunan Lampu!</h2>
+      <p class="mission-desc">Tekan butang hijau di bawah untuk lihat lampu menyala, kemudian tekan ikut urutan yang sama.</p>
+
+      <div class="memory-grid">
+        🍎Merah
+🐳Biru
+⭐Kuning
+🐸Hijau
+▶️ Mula Perhati Corak
+
+Misi Logik 1/8
+🗑️ Padam
+
+Jambatan Angkat Sungai
+Susun 3 langkah untuk turunkan jambatan dan seberang sungai.
+🚗 🚧 🌉 🌊 🏁
+Jambatan masih terangkat di atas sungai!
+Rancangan saya (sentuh kad di bawah):
+Kad tindakan:
+🚀 Jalankan Rancangan
+
+
+
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, duration = 0.18, type = 'sine') {
+if (audioCtx.state === 'suspended') audioCtx.resume();
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = type;
+osc.frequency.value = freq;
+gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start();
+osc.stop(audioCtx.currentTime + duration);
+}
+const padFreqs = [261.63, 329.63, 392.00, 523.25];
+let stars = 0;
+let currentLevel = 1;
+function addStar(amount = 1) {
+stars += amount;
+document.getElementById('starCount').textContent = stars;
+}
+function switchMode(mode) {
+document.getElementById('tabMemory').classList.toggle('active', mode === 'memory');
+document.getElementById('tabLogic').classList.toggle('active', mode === 'logic');
+document.getElementById('memorySection').classList.toggle('hidden', mode !== 'memory');
+document.getElementById('logicSection').classList.toggle('hidden', mode !== 'logic');
+document.getElementById('hookBanner').textContent =
+mode === 'memory' ? 'Perhati warna menyala & ulang semula! 🎨' : 'Eh! Kena RANCANG langkah dulu 🧠';
+if (mode === 'logic') loadLogicPuzzle();
+}
+let memSequence = [];
+let userSequence = [];
+let isShowingSequence = false;
+let canClickPads = false;
+let memLength = 3;
+function startMemoryRound() {
+if (isShowingSequence) return;
+document.getElementById('memFeedback').classList.add('hidden');
+memSequence = [];
+for (let i = 0; i < memLength; i++) {
+memSequence.push(Math.floor(Math.random() * 4));
+}
+userSequence = [];
+renderSeqDots();
+playSequence();
+}
+function replaySequence() {
+if (memSequence.length === 0 || isShowingSequence) return;
+userSequence = [];
+renderSeqDots();
+playSequence();
+}
+function renderSeqDots() {
+const container = document.getElementById('seqDots');
+container.innerHTML = '';
+for (let i = 0; i < memSequence.length; i++) {
+const dot = document.createElement('div');
+dot.className = 'seq-dot' + (userSequence[i] !== undefined ? ' filled-' + userSequence[i] : '');
+container.appendChild(dot);
+}
+}
+function playSequence() {
+isShowingSequence = true;
+canClickPads = false;
+document.getElementById('btnStartMem').disabled = true;
+document.getElementById('hookBanner').textContent = '👀 Perhati elok-elok ya...';
+memSequence.forEach((padIndex, idx) => {
+setTimeout(() => {
+flashPad(padIndex);
+if (idx === memSequence.length - 1) {
+setTimeout(() => {
+isShowingSequence = false;
+canClickPads = true;
+document.getElementById('hookBanner').textContent = '👉 Giliran adik tekan ikut urutan!';
+}, 450);
+}
+}, (idx + 1) * 650);
+});
+}
+function flashPad(index) {
+const pad = document.getElementById('pad-' + index);
+pad.classList.add('lit');
+playTone(padFreqs[index], 0.25, 'triangle');
+setTimeout(() => pad.classList.remove('lit'), 320);
+}
+function handlePadClick(index) {
+if (!canClickPads || isShowingSequence) return;
+flashPad(index);
+userSequence.push(index);
+renderSeqDots();
+const currentStep = userSequence.length - 1;
+const fb = document.getElementById('memFeedback');
+if (userSequence[currentStep] !== memSequence[currentStep]) {
+canClickPads = false;
+playTone(180, 0.35, 'sawtooth');
+fb.textContent = '❌ Ops, urutan kurang tepat! Cuba perhati semula ya.';
+fb.className = 'feedback-box feedback-err';
+fb.classList.remove('hidden');
+document.getElementById('btnStartMem').disabled = false;
+document.getElementById('btnStartMem').textContent = '🔄 Cuba Lagi';
+return;
+}
+if (userSequence.length === memSequence.length) {
+canClickPads = false;
+addStar(2);
+currentLevel++;
+document.getElementById('levelCount').textContent = currentLevel;
+document.getElementById('memMissionTag').textContent = 'Misi Memori ' + currentLevel;
+if (memLength < 6) memLength++;
+playTone(587.33, 0.15);
+setTimeout(() => playTone(783.99, 0.3), 150);
+fb.textContent = '🎉 Syabas! Ingatan adik sangat hebat! (+2 Bintang)';
+fb.className = 'feedback-box feedback-ok';
+fb.classList.remove('hidden');
+document.getElementById('hookBanner').textContent = '🌟 Terus dapat mata!';
+document.getElementById('btnStartMem').disabled = false;
+document.getElementById('btnStartMem').textContent = '➡️ Misi Seterusnya';
+}
+}
+const logicPuzzles = [
+{
+title: 'Jambatan Angkat Sungai',
+desc: 'Susun 3 langkah untuk turunkan jambatan dan seberang sungai.',
+visual: '🚗 🚧 🌉 🌊 🏁',
+hint: 'Jambatan masih terangkat di atas sungai!',
+cards: [
+{ id: 'suis', icon: '🕹️', label: 'Tarik suis' },
+{ id: 'lintas', icon: '🚗', label: 'Lintas sungai' },
+{ id: 'payung', icon: '☂️', label: 'Buka payung' },
+{ id: 'turun', icon: '🌉', label: 'Jambatan turun' }
+],
+solution: ['suis', 'turun', 'lintas'],
+winVisual: '🌊 🌉 🚗💨 🏁'
+},
+{
+title: 'Misi Roket ke Bulan',
+desc: 'Susun 3 langkah untuk lancarkan roket ke angkasa.',
+visual: '🚀 ⛽ 🔥 🌙',
+hint: 'Tangki minyak roket kosong lagi!',
+cards: [
+{ id: 'minyak', icon: '⛽', label: 'Isi minyak' },
+{ id: 'terbang', icon: '🚀', label: 'Terbang tinggi' },
+{ id: 'enjin', icon: '🔥', label: 'Hidupkan enjin' },
+{ id: 'tidur', icon: '🛌', label: 'Tidur dulu' }
+],
+solution: ['minyak', 'enjin', 'terbang'],
+winVisual: '🌍 ✨ 🚀 🌙'
+},
+{
+title: 'Tanam Pokok Bunga',
+desc: 'Susun 3 langkah supaya biji benih tumbuh menjadi bunga.',
+visual: '🌱 💧 ☀️ 🌻',
+hint: 'Tanah masih kering dan belum ditanam benih.',
+cards: [
+{ id: 'siram', icon: '💧', label: 'Siram air' },
+{ id: 'benih', icon: '🌱', label: 'Tanam benih' },
+{ id: 'petik', icon: '✂️', label: 'Gunting daun' },
+{ id: 'cahaya', icon: '☀️', label: 'Jemur cahaya' }
+],
+solution: ['benih', 'siram', 'cahaya'],
+winVisual: '🌱 💧 ☀️ 🌻'
+},
+{
+title: 'Beli Roti di Kedai',
+desc: 'Susun 3 langkah yang betul semasa membeli roti.',
+visual: '👦 🥐 💰 🛍️',
+hint: 'Pilih roti dahulu sebelum bayar di kaunter.',
+cards: [
+{ id: 'bayar', icon: '💵', label: 'Bayar duit' },
+{ id: 'ambil', icon: '🛍️', label: 'Ambil baki' },
+{ id: 'pilih', icon: '🥐', label: 'Pilih roti' },
+{ id: 'lari', icon: '🏃', label: 'Terus balik' }
+],
+solution: ['pilih', 'bayar', 'ambil'],
+winVisual: '👦 🥐 ✅ 😊'
+},
+{
+title: 'Cuci Tangan Sebelum Makan',
+desc: 'Susun 3 langkah membersihkan tangan dengan betul.',
+visual: '👐 🧼 🚰 🧻',
+hint: 'Basahkan tangan dan guna sabun dahulu!',
+cards: [
+{ id: 'lap', icon: '🧻', label: 'Lap kering' },
+{ id: 'sabun', icon: '🧼', label: 'Gosok sabun' },
+{ id: 'bilas', icon: '🚰', label: 'Bilas air' },
+{ id: 'makan', icon: '🍚', label: 'Terus suap' }
+],
+solution: ['sabun', 'bilas', 'lap'],
+winVisual: '✨ 👐 ✨ 😊'
+},
+{
+title: 'Buka Peti Harta Karun',
+desc: 'Susun 3 langkah untuk mencari dan membuka peti emas.',
+visual: '🗺️ 🔑 🔒 💎',
+hint: 'Peti berkunci! Cari kunci berpandukan peta.',
+cards: [
+{ id: 'buka', icon: '💎', label: 'Buka peti' },
+{ id: 'peta', icon: '🗺️', label: 'Lihat peta' },
+{ id: 'kunci', icon: '🔑', label: 'Ambil kunci' },
+{ id: 'tidur', icon: '😴', label: 'Rehat tepi' }
+],
+solution: ['peta', 'kunci', 'buka'],
+winVisual: '🎉 💎👑💰 🎉'
+},
+{
+title: 'Padam Api Unggun',
+desc: 'Susun 3 langkah keselamatan sebelum meninggalkan tapak khemah.',
+visual: '⛺ 🔥 🪣 💧',
+hint: 'Api masih menyala! Ambil baldi air dahulu.',
+cards: [
+{ id: 'siram', icon: '💦', label: 'Siram api' },
+{ id: 'baldi', icon: '🪣', label: 'Isi air baldi' },
+{ id: 'kemas', icon: '🎒', label: 'Kemas beg' },
+{ id: 'kipas', icon: '🪭', label: 'Kipas api' }
+],
+solution: ['baldi', 'siram', 'kemas'],
+winVisual: '⛺ 💨 ✅ 🎒'
+},
+{
+title: 'Melintas Jalan Raya',
+desc: 'Susun 3 langkah selamat semasa melintas lintasan belang.',
+visual: '🚶 🚦 🦓 🏫',
+hint: 'Tunggu lampu pejalan kaki bertukar hijau!',
+cards: [
+{ id: 'lintas', icon: '🚶', label: 'Melintas jalan' },
+{ id: 'tengok', icon: '👀', label: 'Tengok kanan kiri' },
+{ id: 'lampu', icon: '🟢', label: 'Tunggu lampu hijau' },
+{ id: 'main', icon: '⚽', label: 'Main bola' }
+],
+solution: ['lampu', 'tengok', 'lintas'],
+winVisual: '🟢 👀 🚶‍♂️ 🏫'
+}
+];
+let logicIdx = 0;
+let chosenSlots = [];
+function loadLogicPuzzle() {
+const p = logicPuzzles[logicIdx];
+chosenSlots = [];
+document.getElementById('logicFeedback').classList.add('hidden');
+document.getElementById('logicMissionTag').textContent = 'Misi Logik ' + (logicIdx + 1) + '/' + logicPuzzles.length;
+document.getElementById('logicTitle').textContent = p.title;
+document.getElementById('logicDesc').textContent = p.desc;
+document.getElementById('sceneVisual').textContent = p.visual;
+document.getElementById('sceneHint').textContent = p.hint;
+const cardsWrap = document.getElementById('actionCards');
+cardsWrap.innerHTML = '';
+p.cards.forEach(c => {
+const btn = document.createElement('div');
+btn.className = 'action-card';
+btn.innerHTML = '' + c.icon + '' + c.label + '';
+btn.onclick = () => selectActionCard(c);
+cardsWrap.appendChild(btn);
+});
+renderPlanSlots();
+}
+function selectActionCard(card) {
+if (chosenSlots.length >= 3) return;
+playTone(440, 0.1);
+chosenSlots.push(card);
+renderPlanSlots();
+}
+function removeSlot(idx) {
+if (!chosenSlots[idx]) return;
+playTone(300, 0.1);
+chosenSlots.splice(idx, 1);
+renderPlanSlots();
+}
+function clearPlanSlots() {
+chosenSlots = [];
+document.getElementById('logicFeedback').classList.add('hidden');
+renderPlanSlots();
+}
+function renderPlanSlots() {
+const slotsWrap = document.getElementById('planSlots');
+slotsWrap.innerHTML = '';
+for (let i = 0; i < 3; i++) {
+const box = document.createElement('div');
+if (chosenSlots[i]) {
+box.className = 'slot-box filled';
+box.innerHTML = '' + chosenSlots[i].icon + '' + chosenSlots[i].label + '';
+} else {
+box.className = 'slot-box';
+box.textContent = i + 1;
+}
+box.onclick = () => removeSlot(i);
+slotsWrap.appendChild(box);
+}
+}
+function checkLogicPlan() {
+const fb = document.getElementById('logicFeedback');
+if (chosenSlots.length < 3) {
+fb.textContent = '⚠️ Sila pilih cukup 3 kad tindakan dahulu!';
+fb.className = 'feedback-box feedback-err';
+fb.classList.remove('hidden');
+return;
+}
+const p = logicPuzzles[logicIdx];
+const isCorrect = chosenSlots.every((c, idx) => c.id === p.solution[idx]);
+if (isCorrect) {
+addStar(3);
+playTone(523.25, 0.15);
+setTimeout(() => playTone(659.25, 0.15), 140);
+setTimeout(() => playTone(783.99, 0.3), 280);
+document.getElementById('sceneVisual').textContent = p.winVisual;
+document.getElementById('sceneHint').textContent = 'Berjaya! Rancangan tepat sekali! 🎉';
+document.getElementById('hookBanner').textContent = '🌟 Hebat! Adik pandai merancang!';
+fb.textContent = '🎉 Tahniah! Susunan langkah tepat! (+3 Bintang)';
+fb.className = 'feedback-box feedback-ok';
+fb.classList.remove('hidden');
+setTimeout(() => {
+logicIdx = (logicIdx + 1) % logicPuzzles.length;
+loadLogicPuzzle();
+}, 2200);
+} else {
+playTone(180, 0.35, 'sawtooth');
+fb.textContent = '❌ Susunan belum tepat. Fikir langkah mana perlu buat dahulu!';
+fb.className = 'feedback-box feedback-err';
+fb.classList.remove('hidden');
+}
+}
