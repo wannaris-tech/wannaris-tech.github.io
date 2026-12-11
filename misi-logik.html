@@ -114,9 +114,14 @@
       <div class="slots" id="slots"></div>
       <div class="lbl">Kad tindakan:</div>
       <div class="cards" id="cards"></div>
-      <button type="button" class="btn-go" onclick="runPlan()">🚀 Jalankan Rancangan</button>
+     <button type="button" class="btn-go" onclick="runPlan()">🚀 Jalankan Rancangan</button>
+      <div class="fb hidden" id="fbLog"></div>
+    </div>
+  </div>
+  <div class="foot">© 2026 CelikPlay • Nurwan Trading</div>
+</div>
 
-      © 2026 CelikPlay • Nurwan Trading
+<script>
 let ctx = null;
 function tone(f, d, t) {
 d = d || 0.18;
@@ -337,3 +342,6 @@ fb.textContent = '❌ Susunan belum tepat. Fikir langkah mana perlu buat dahulu!
 fb.className = 'fb err';
 }
 }
+</script>
+</body>
+</html>
