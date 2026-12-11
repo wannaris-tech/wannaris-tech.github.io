@@ -9,7 +9,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     body { margin: 0; font-family: 'Nunito', sans-serif; background: linear-gradient(180deg, #5b46e8, #3828a8); min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #2c2a4a; }
     .hidden { display: none !important; }
-    .splash { position: fixed; inset: 0; background: linear-gradient(180deg, #dff0ff, #c8e4ff); z-index: 99; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 32px 20px 20px; text-align: center; }
+    .splash { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #dff0ff, #c8e4ff); z-index: 99; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 32px 20px 20px; text-align: center; }
     .splash-mid { margin: auto 0; display: flex; flex-direction: column; align-items: center; }
     .splash-logo { width: 160px; height: 160px; object-fit: contain; border-radius: 50%; background: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.15); margin-bottom: 18px; }
     .splash-title { font-family: 'Fredoka', sans-serif; font-size: 2.1rem; line-height: 1.15; color: #2463d1; margin: 0 0 6px; }
@@ -67,7 +67,7 @@
     <img src="logo.png" alt="CelikPlay" class="splash-logo" onerror="this.style.display='none'">
     <h1 class="splash-title">Misi Logik<br>&amp; Memori</h1>
     <p class="splash-sub">Cabaran Minda Pintar</p>
-    <button class="btn-play" onclick="startApp()">Jom Main! 🚀</button>
+    <button type="button" class="btn-play" onclick="startApp()">Jom Main! 🚀</button>
     <p class="splash-hint">Tekan butang di atas untuk mula bermain dan hidupkan bunyi!</p>
   </div>
   <div class="copy">
@@ -86,27 +86,27 @@
 
   <div class="card">
     <div class="tabs">
-      <button class="tab active" id="tMem" onclick="setTab('mem')">🎨 Misi Memori</button>
-      <button class="tab" id="tLog" onclick="setTab('log')">🌉 Misi Logik</button>
+      <button type="button" class="tab active" id="tMem" onclick="setTab('mem')">🎨 Misi Memori</button>
+      <button type="button" class="tab" id="tLog" onclick="setTab('log')">🌉 Misi Logik</button>
     </div>
 
     <div id="secMem">
-      <div class="m-head"><span class="m-tag" id="mTag">Misi Memori 1</span><button class="btn-sm" onclick="replayMem()">🔁 Ulang</button></div>
+      <div class="m-head"><span class="m-tag" id="mTag">Misi Memori 1</span><button type="button" class="btn-sm" onclick="replayMem()">🔁 Ulang</button></div>
       <h2>Ingat Susunan Lampu!</h2>
       <p class="desc">Tekan butang hijau untuk lihat lampu menyala, kemudian tekan ikut urutan yang sama.</p>
       <div class="mem-grid">
-        <button class="pad p0" id="p0" onclick="tapPad(0)"><span>🍎</span>Merah</button>
-        <button class="pad p1" id="p1" onclick="tapPad(1)"><span>🐳</span>Biru</button>
-        <button class="pad p2" id="p2" onclick="tapPad(2)"><span>⭐</span>Kuning</button>
-        <button class="pad p3" id="p3" onclick="tapPad(3)"><span>🐸</span>Hijau</button>
+        <button type="button" class="pad p0" id="p0" onclick="tapPad(0)"><span>🍎</span>Merah</button>
+        <button type="button" class="pad p1" id="p1" onclick="tapPad(1)"><span>🐳</span>Biru</button>
+        <button type="button" class="pad p2" id="p2" onclick="tapPad(2)"><span>⭐</span>Kuning</button>
+        <button type="button" class="pad p3" id="p3" onclick="tapPad(3)"><span>🐸</span>Hijau</button>
       </div>
       <div class="dots" id="dots"></div>
-      <button class="btn-go" id="btnMem" onclick="startMem()">▶️ Mula Perhati Corak</button>
+      <button type="button" class="btn-go" id="btnMem" onclick="startMem()">▶️ Mula Perhati Corak</button>
       <div class="fb hidden" id="fbMem"></div>
     </div>
 
     <div id="secLog" class="hidden">
-      <div class="m-head"><span class="m-tag" id="lTag">Misi Logik 1/8</span><button class="btn-sm" onclick="clearSlots()">🗑️ Padam</button></div>
+      <div class="m-head"><span class="m-tag" id="lTag">Misi Logik 1/8</span><button type="button" class="btn-sm" onclick="clearSlots()">🗑️ Padam</button></div>
       <h2 id="lTitle">Jambatan Angkat Sungai</h2>
       <p class="desc" id="lDesc">Susun 3 langkah untuk turunkan jambatan dan seberang sungai.</p>
       <div class="scene"><div class="s-vis" id="sVis">🚗 🚧 🌉 🌊 🏁</div><div class="s-hint" id="sHint">Jambatan masih terangkat!</div></div>
@@ -114,30 +114,43 @@
       <div class="slots" id="slots"></div>
       <div class="lbl">Kad tindakan:</div>
       <div class="cards" id="cards"></div>
-      <button class="btn-go" onclick="runPlan()">🚀 Jalankan Rancangan</button>
-      <div class="fb hidden" id="fbLog"></div>
-    </div>
-  </div>
-  <div class="foot">© 2026 CelikPlay • Nurwan Trading</div>
-</div>
+      <button type="button" class="btn-go" onclick="runPlan()">🚀 Jalankan Rancangan</button>
 
-<script>
-  const AC = window.AudioContext || window.webkitAudioContext;
-const ctx = new AC();
-function tone(f, d = 0.18, t = 'sine') {
+      © 2026 CelikPlay • Nurwan Trading
+let ctx = null;
+function tone(f, d, t) {
+d = d || 0.18;
+t = t || 'sine';
+try {
+if (!ctx) {
+const AC = window.AudioContext || window.webkitAudioContext;
+if (AC) ctx = new AC();
+}
+if (!ctx) return;
 if (ctx.state === 'suspended') ctx.resume();
-const o = ctx.createOscillator(), g = ctx.createGain();
-o.type = t; o.frequency.value = f;
+const o = ctx.createOscillator();
+const g = ctx.createGain();
+o.type = t;
+o.frequency.value = f;
 g.gain.setValueAtTime(0.18, ctx.currentTime);
 g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d);
-o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + d);
+o.connect(g);
+g.connect(ctx.destination);
+o.start();
+o.stop(ctx.currentTime + d);
+} catch (e) {}
 }
 function startApp() {
-tone(523.25, 0.12); setTimeout(() => tone(659.25, 0.18), 110);
 document.getElementById('splash').classList.add('hidden');
+tone(523.25, 0.12);
+setTimeout(function() { tone(659.25, 0.18); }, 110);
 }
-let stars = 0, lvl = 1;
-function addStar(n) { stars += n; document.getElementById('stars').textContent = stars; }
+let stars = 0;
+let lvl = 1;
+function addStar(n) {
+stars += n;
+document.getElementById('stars').textContent = stars;
+}
 function setTab(m) {
 document.getElementById('tMem').classList.toggle('active', m === 'mem');
 document.getElementById('tLog').classList.toggle('active', m === 'log');
@@ -146,92 +159,181 @@ document.getElementById('secLog').classList.toggle('hidden', m !== 'log');
 document.getElementById('banner').textContent = m === 'mem' ? 'Perhati warna menyala & ulang semula! 🎨' : 'Eh! Kena RANCANG langkah dulu 🧠';
 if (m === 'log') loadLog();
 }
-const freqs = [261.63, 329.63, 392.00, 523.25];
-let seq = [], uSeq = [], showing = false, canTap = false, mLen = 3;
+const freqs = new Array(261.63, 329.63, 392.00, 523.25);
+let seq = new Array();
+let uSeq = new Array();
+let showing = false;
+let canTap = false;
+let mLen = 3;
 function startMem() {
 if (showing) return;
 document.getElementById('fbMem').classList.add('hidden');
-seq = Array.from({ length: mLen }, () => Math.floor(Math.random() * 4));
-uSeq = []; drawDots(); playSeq();
+seq = new Array();
+for (let i = 0; i < mLen; i++) {
+seq.push(Math.floor(Math.random() * 4));
 }
-function replayMem() { if (seq.length && !showing) { uSeq = []; drawDots(); playSeq(); } }
+uSeq = new Array();
+drawDots();
+playSeq();
+}
+function replayMem() {
+if (seq.length && !showing) {
+uSeq = new Array();
+drawDots();
+playSeq();
+}
+}
 function drawDots() {
-document.getElementById('dots').innerHTML = seq.map((_, i) => <div class="dot ${uSeq[i] !== undefined ? 'f' + uSeq[i] : ''}"></div>).join('');
+let html = '';
+for (let i = 0; i < seq.length; i++) {
+let cls = uSeq.at(i) !== undefined ? ' f' + uSeq.at(i) : '';
+html += '';
+}
+document.getElementById('dots').innerHTML = html;
 }
 function playSeq() {
-showing = true; canTap = false; document.getElementById('btnMem').disabled = true;
+showing = true;
+canTap = false;
+document.getElementById('btnMem').disabled = true;
 document.getElementById('banner').textContent = '👀 Perhati elok-elok ya...';
-seq.forEach((p, i) => setTimeout(() => {
+seq.forEach(function(p, i) {
+setTimeout(function() {
 flash(p);
-if (i === seq.length - 1) setTimeout(() => { showing = false; canTap = true; document.getElementById('banner').textContent = '👉 Giliran adik tekan ikut urutan!'; }, 450);
-}, (i + 1) * 650));
+if (i === seq.length - 1) {
+setTimeout(function() {
+showing = false;
+canTap = true;
+document.getElementById('banner').textContent = '👉 Giliran adik tekan ikut urutan!';
+}, 450);
+}
+}, (i + 1) * 650);
+});
 }
 function flash(i) {
-const el = document.getElementById('p' + i); el.classList.add('lit'); tone(freqs[i], 0.25, 'triangle');
-setTimeout(() => el.classList.remove('lit'), 320);
+const el = document.getElementById('p' + i);
+el.classList.add('lit');
+tone(freqs.at(i), 0.25, 'triangle');
+setTimeout(function() { el.classList.remove('lit'); }, 320);
 }
 function tapPad(i) {
 if (!canTap || showing) return;
-flash(i); uSeq.push(i); drawDots();
-const s = uSeq.length - 1, fb = document.getElementById('fbMem');
-if (uSeq[s] !== seq[s]) {
-canTap = false; tone(180, 0.35, 'sawtooth');
-fb.textContent = '❌ Ops, urutan kurang tepat! Cuba lagi ya.'; fb.className = 'fb err';
-document.getElementById('btnMem').disabled = false; document.getElementById('btnMem').textContent = '🔄 Cuba Lagi';
+flash(i);
+uSeq.push(i);
+drawDots();
+const s = uSeq.length - 1;
+const fb = document.getElementById('fbMem');
+if (uSeq.at(s) !== seq.at(s)) {
+canTap = false;
+tone(180, 0.35, 'sawtooth');
+fb.textContent = '❌ Ops, urutan kurang tepat! Cuba lagi ya.';
+fb.className = 'fb err';
+document.getElementById('btnMem').disabled = false;
+document.getElementById('btnMem').textContent = '🔄 Cuba Lagi';
 return;
 }
 if (uSeq.length === seq.length) {
-canTap = false; addStar(2); lvl++;
-document.getElementById('lvl').textContent = lvl; document.getElementById('mTag').textContent = 'Misi Memori ' + lvl;
+canTap = false;
+addStar(2);
+lvl++;
+document.getElementById('lvl').textContent = lvl;
+document.getElementById('mTag').textContent = 'Misi Memori ' + lvl;
 if (mLen < 6) mLen++;
-tone(587.33, 0.15); setTimeout(() => tone(783.99, 0.3), 150);
-fb.textContent = '🎉 Syabas! Ingatan adik hebat! (+2 Bintang)'; fb.className = 'fb ok';
+tone(587.33, 0.15);
+setTimeout(function() { tone(783.99, 0.3); }, 150);
+fb.textContent = '🎉 Syabas! Ingatan adik hebat! (+2 Bintang)';
+fb.className = 'fb ok';
 document.getElementById('banner').textContent = '🌟 Terus dapat mata!';
-document.getElementById('btnMem').disabled = false; document.getElementById('btnMem').textContent = '➡️ Misi Seterusnya';
+document.getElementById('btnMem').disabled = false;
+document.getElementById('btnMem').textContent = '➡️ Misi Seterusnya';
 }
 }
-const puzzles = [
-{ t: 'Jambatan Angkat Sungai', d: 'Susun 3 langkah untuk turunkan jambatan dan seberang sungai.', v: '🚗 🚧 🌉 🌊 🏁', h: 'Jambatan masih terangkat di atas sungai!', w: '🌊 🌉 🚗💨 🏁', sol: ['suis','turun','lintas'], c: [['suis','🕹️','Tarik suis'],['lintas','🚗','Lintas sungai'],['payung','☂️','Buka payung'],['turun','🌉','Jambatan turun']] },
-{ t: 'Misi Roket ke Bulan', d: 'Susun 3 langkah untuk lancarkan roket ke angkasa.', v: '🚀 ⛽ 🔥 🌙', h: 'Tangki minyak roket kosong lagi!', w: '🌍 ✨ 🚀 🌙', sol: ['minyak','enjin','terbang'], c: [['minyak','⛽','Isi minyak'],['terbang','🚀','Terbang tinggi'],['enjin','🔥','Hidupkan enjin'],['tidur','🛌','Tidur dulu']] },
-{ t: 'Tanam Pokok Bunga', d: 'Susun 3 langkah supaya biji benih tumbuh menjadi bunga.', v: '🌱 💧 ☀️ 🌻', h: 'Tanah masih kering dan belum ditanam benih.', w: '🌱 💧 ☀️ 🌻', sol: ['benih','siram','cahaya'], c: [['siram','💧','Siram air'],['benih','🌱','Tanam benih'],['petik','✂️','Gunting daun'],['cahaya','☀️','Jemur cahaya']] },
-{ t: 'Beli Roti di Kedai', d: 'Susun 3 langkah yang betul semasa membeli roti.', v: '👦 🥐 💰 🛍️', h: 'Pilih roti dahulu sebelum bayar di kaunter.', w: '👦 🥐 ✅ 😊', sol: ['pilih','bayar','ambil'], c: [['bayar','💵','Bayar duit'],['ambil','🛍️','Ambil baki'],['pilih','🥐','Pilih roti'],['lari','🏃','Terus balik']] },
-{ t: 'Cuci Tangan Sebelum Makan', d: 'Susun 3 langkah membersihkan tangan dengan betul.', v: '👐 🧼 🚰 🧻', h: 'Basahkan tangan dan guna sabun dahulu!', w: '✨ 👐 ✨ 😊', sol: ['sabun','bilas','lap'], c: [['lap','🧻','Lap kering'],['sabun','🧼','Gosok sabun'],['bilas','🚰','Bilas air'],['makan','🍚','Terus suap']] },
-{ t: 'Buka Peti Harta Karun', d: 'Susun 3 langkah untuk mencari dan membuka peti emas.', v: '🗺️ 🔑 🔒 💎', h: 'Peti berkunci! Cari kunci berpandukan peta.', w: '🎉 💎👑💰 🎉', sol: ['peta','kunci','buka'], c: [['buka','💎','Buka peti'],['peta','🗺️','Lihat peta'],['kunci','🔑','Ambil kunci'],['tidur','😴','Rehat tepi']] },
-{ t: 'Padam Api Unggun', d: 'Susun 3 langkah keselamatan sebelum meninggalkan khemah.', v: '⛺ 🔥 🪣 💧', h: 'Api masih menyala! Ambil baldi air dahulu.', w: '⛺ 💨 ✅ 🎒', sol: ['baldi','siram','kemas'], c: [['siram','💦','Siram api'],['baldi','🪣','Isi air baldi'],['kemas','🎒','Kemas beg'],['kipas','🪭','Kipas api']] },
-{ t: 'Melintas Jalan Raya', d: 'Susun 3 langkah selamat semasa melintas lintasan belang.', v: '🚶 🚦 🦓 🏫', h: 'Tunggu lampu pejalan kaki bertukar hijau!', w: '🟢 👀 🚶‍♂️ 🏫', sol: ['lampu','tengok','lintas'], c: [['lintas','🚶','Melintas jalan'],['tengok','👀','Tengok kanan kiri'],['lampu','🟢','Lampu hijau'],['main','⚽','Main bola']] }
-];
-let lIdx = 0, chosen = [];
+const puzzles = new Array(
+{ t: 'Jambatan Angkat Sungai', d: 'Susun 3 langkah untuk turunkan jambatan dan seberang sungai.', v: '🚗 🚧 🌉 🌊 🏁', h: 'Jambatan masih terangkat di atas sungai!', w: '🌊 🌉 🚗💨 🏁', sol: new Array('suis','turun','lintas'), c: new Array({id:'suis',ic:'🕹️',lb:'Tarik suis'},{id:'lintas',ic:'🚗',lb:'Lintas sungai'},{id:'payung',ic:'☂️',lb:'Buka payung'},{id:'turun',ic:'🌉',lb:'Jambatan turun'}) },
+{ t: 'Misi Roket ke Bulan', d: 'Susun 3 langkah untuk lancarkan roket ke angkasa.', v: '🚀 ⛽ 🔥 🌙', h: 'Tangki minyak roket kosong lagi!', w: '🌍 ✨ 🚀 🌙', sol: new Array('minyak','enjin','terbang'), c: new Array({id:'minyak',ic:'⛽',lb:'Isi minyak'},{id:'terbang',ic:'🚀',lb:'Terbang tinggi'},{id:'enjin',ic:'🔥',lb:'Hidupkan enjin'},{id:'tidur',ic:'🛌',lb:'Tidur dulu'}) },
+{ t: 'Tanam Pokok Bunga', d: 'Susun 3 langkah supaya biji benih tumbuh menjadi bunga.', v: '🌱 💧 ☀️ 🌻', h: 'Tanah masih kering dan belum ditanam benih.', w: '🌱 💧 ☀️ 🌻', sol: new Array('benih','siram','cahaya'), c: new Array({id:'siram',ic:'💧',lb:'Siram air'},{id:'benih',ic:'🌱',lb:'Tanam benih'},{id:'petik',ic:'✂️',lb:'Gunting daun'},{id:'cahaya',ic:'☀️',lb:'Jemur cahaya'}) },
+{ t: 'Beli Roti di Kedai', d: 'Susun 3 langkah yang betul semasa membeli roti.', v: '👦 🥐 💰 🛍️', h: 'Pilih roti dahulu sebelum bayar di kaunter.', w: '👦 🥐 ✅ 😊', sol: new Array('pilih','bayar','ambil'), c: new Array({id:'bayar',ic:'💵',lb:'Bayar duit'},{id:'ambil',ic:'🛍️',lb:'Ambil baki'},{id:'pilih',ic:'🥐',lb:'Pilih roti'},{id:'lari',ic:'🏃',lb:'Terus balik'}) },
+{ t: 'Cuci Tangan Sebelum Makan', d: 'Susun 3 langkah membersihkan tangan dengan betul.', v: '👐 🧼 🚰 🧻', h: 'Basahkan tangan dan guna sabun dahulu!', w: '✨ 👐 ✨ 😊', sol: new Array('sabun','bilas','lap'), c: new Array({id:'lap',ic:'🧻',lb:'Lap kering'},{id:'sabun',ic:'🧼',lb:'Gosok sabun'},{id:'bilas',ic:'🚰',lb:'Bilas air'},{id:'makan',ic:'🍚',lb:'Terus suap'}) },
+{ t: 'Buka Peti Harta Karun', d: 'Susun 3 langkah untuk mencari dan membuka peti emas.', v: '🗺️ 🔑 🔒 💎', h: 'Peti berkunci! Cari kunci berpandukan peta.', w: '🎉 💎👑💰 🎉', sol: new Array('peta','kunci','buka'), c: new Array({id:'buka',ic:'💎',lb:'Buka peti'},{id:'peta',ic:'🗺️',lb:'Lihat peta'},{id:'kunci',ic:'🔑',lb:'Ambil kunci'},{id:'tidur',ic:'😴',lb:'Rehat tepi'}) },
+{ t: 'Padam Api Unggun', d: 'Susun 3 langkah keselamatan sebelum meninggalkan khemah.', v: '⛺ 🔥 🪣 💧', h: 'Api masih menyala! Ambil baldi air dahulu.', w: '⛺ 💨 ✅ 🎒', sol: new Array('baldi','siram','kemas'), c: new Array({id:'siram',ic:'💦',lb:'Siram api'},{id:'baldi',ic:'🪣',lb:'Isi air baldi'},{id:'kemas',ic:'🎒',lb:'Kemas beg'},{id:'kipas',ic:'🪭',lb:'Kipas api'}) },
+{ t: 'Melintas Jalan Raya', d: 'Susun 3 langkah selamat semasa melintas lintasan belang.', v: '🚶 🚦 🦓 🏫', h: 'Tunggu lampu pejalan kaki bertukar hijau!', w: '🟢 👀 🚶‍♂️ 🏫', sol: new Array('lampu','tengok','lintas'), c: new Array({id:'lintas',ic:'🚶',lb:'Melintas jalan'},{id:'tengok',ic:'👀',lb:'Tengok kanan kiri'},{id:'lampu',ic:'🟢',lb:'Lampu hijau'},{id:'main',ic:'⚽',lb:'Main bola'}) }
+);
+let lIdx = 0;
+let chosen = new Array();
 function loadLog() {
-const p = puzzles[lIdx]; chosen = [];
+const p = puzzles.at(lIdx);
+chosen = new Array();
 document.getElementById('fbLog').classList.add('hidden');
-document.getElementById('lTag').textContent = Misi Logik ${lIdx + 1}/${puzzles.length};
-document.getElementById('lTitle').textContent = p.t; document.getElementById('lDesc').textContent = p.d;
-document.getElementById('sVis').textContent = p.v; document.getElementById('sHint').textContent = p.h;
-document.getElementById('cards').innerHTML = p.c.map((x, idx) => <div class="acard" onclick="pickCard(${idx})"><b>${x[1]}</b><small>${x[2]}</small></div>).join('');
+document.getElementById('lTag').textContent = 'Misi Logik ' + (lIdx + 1) + '/' + puzzles.length;
+document.getElementById('lTitle').textContent = p.t;
+document.getElementById('lDesc').textContent = p.d;
+document.getElementById('sVis').textContent = p.v;
+document.getElementById('sHint').textContent = p.h;
+let html = '';
+p.c.forEach(function(x, idx) {
+html += '' + x.ic + '' + x.lb + '';
+});
+document.getElementById('cards').innerHTML = html;
 drawSlots();
 }
 function pickCard(idx) {
 if (chosen.length >= 3) return;
-tone(440, 0.1); chosen.push(puzzles[lIdx].c[idx]); drawSlots();
+tone(440, 0.1);
+chosen.push(puzzles.at(lIdx).c.at(idx));
+drawSlots();
 }
-function delSlot(i) { if (chosen[i]) { tone(300, 0.1); chosen.splice(i, 1); drawSlots(); } }
-function clearSlots() { chosen = []; document.getElementById('fbLog').classList.add('hidden'); drawSlots(); }
+function delSlot(i) {
+if (chosen.at(i)) {
+tone(300, 0.1);
+chosen.splice(i, 1);
+drawSlots();
+}
+}
+function clearSlots() {
+chosen = new Array();
+document.getElementById('fbLog').classList.add('hidden');
+drawSlots();
+}
 function drawSlots() {
-document.getElementById('slots').innerHTML = [0, 1, 2].map(i => chosen[i]
-? <div class="slot filled" onclick="delSlot(${i})"><span style="font-size:1.35rem">${chosen[i][1]}</span><span>${chosen[i][2]}</span></div>
-: <div class="slot">${i + 1}</div>).join('');
+let html = '';
+for (let i = 0; i < 3; i++) {
+let item = chosen.at(i);
+if (item) {
+html += '' + item.ic + '' + item.lb + '';
+} else {
+html += '' + (i + 1) + '';
+}
+}
+document.getElementById('slots').innerHTML = html;
 }
 function runPlan() {
 const fb = document.getElementById('fbLog');
-if (chosen.length < 3) { fb.textContent = '⚠️ Sila pilih cukup 3 kad tindakan dahulu!'; fb.className = 'fb err'; return; }
-const p = puzzles[lIdx];
-if (chosen.every((x, i) => x[0] === p.sol[i])) {
-addStar(3); tone(523.25, 0.15); setTimeout(() => tone(659.25, 0.15), 140); setTimeout(() => tone(783.99, 0.3), 280);
-document.getElementById('sVis').textContent = p.w; document.getElementById('sHint').textContent = 'Berjaya! Rancangan tepat sekali! 🎉';
+if (chosen.length < 3) {
+fb.textContent = '⚠️ Sila pilih cukup 3 kad tindakan dahulu!';
+fb.className = 'fb err';
+return;
+}
+const p = puzzles.at(lIdx);
+let ok = true;
+for (let i = 0; i < 3; i++) {
+if (chosen.at(i).id !== p.sol.at(i)) ok = false;
+}
+if (ok) {
+addStar(3);
+tone(523.25, 0.15);
+setTimeout(function() { tone(659.25, 0.15); }, 140);
+setTimeout(function() { tone(783.99, 0.3); }, 280);
+document.getElementById('sVis').textContent = p.w;
+document.getElementById('sHint').textContent = 'Berjaya! Rancangan tepat sekali! 🎉';
 document.getElementById('banner').textContent = '🌟 Hebat! Adik pandai merancang!';
-fb.textContent = '🎉 Tahniah! Susunan langkah tepat! (+3 Bintang)'; fb.className = 'fb ok';
-setTimeout(() => { lIdx = (lIdx + 1) % puzzles.length; loadLog(); }, 2200);
+fb.textContent = '🎉 Tahniah! Susunan langkah tepat! (+3 Bintang)';
+fb.className = 'fb ok';
+setTimeout(function() {
+lIdx = (lIdx + 1) % puzzles.length;
+loadLog();
+}, 2200);
 } else {
-tone(180, 0.35, 'sawtooth'); fb.textContent = '❌ Susunan belum tepat. Fikir langkah mana perlu buat dahulu!'; fb.className = 'fb err';
+tone(180, 0.35, 'sawtooth');
+fb.textContent = '❌ Susunan belum tepat. Fikir langkah mana perlu buat dahulu!';
+fb.className = 'fb err';
 }
 }
