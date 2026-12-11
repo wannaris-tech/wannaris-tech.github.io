@@ -264,9 +264,9 @@
 
     const REWARD_ITEMS = [
       { id: 'hat', name: 'Lencana Tauke', cost: 5, type: 'accessory', icon: '🎖️', desc: 'Lencana emas pada apron juruwang' },
-      { id: 'balloon', name: 'Belon Ceria', cost: 8, type: 'decor', icon: '🎈', desc: 'Animasi belon di menu pilih tahap' },
+      { id: 'balloon', name: 'Belon Ceria', cost: 8, type: 'decor', icon: '🎈', desc: 'Hiasan rak & kaunter kedai' },
       { id: 'apron', name: 'Apron Emas', cost: 10, type: 'accessory', icon: '🦺', desc: 'Aksesori watak juruwang' },
-      { id: 'plant', name: 'Pokok Hiasan', cost: 12, type: 'decor', icon: '🌻', desc: 'Pasu bunga matahari di depan kedai' },
+      { id: 'plant', name: 'Pokok Hiasan', cost: 12, type: 'decor', icon: '🪴', desc: 'Hiasan rak & kaunter kedai' },
       { id: 'glasses', name: 'Cermin Mata', cost: 15, type: 'accessory', icon: '🕶️', desc: 'Aksesori watak juruwang' },
     ];
 
@@ -303,7 +303,7 @@
           <polygon points="20,10 22.3,14.8 27.6,15.5 23.8,19.2 24.7,24.4 20,21.9 15.3,24.4 16.2,19.2 12.4,15.5 17.7,14.8" fill="#d97706"/>
         </svg>` : '';
       const glassesOverlay = eq.includes('glasses') ? `
-        <svg viewBox="0 0 100 35" style="margin-top: -18px;" class="absolute top-[34%] left-1/2 -translate-x-1/2 w-[35%] pointer-events-none z-20 drop-shadow-sm">
+        <svg viewBox="0 0 100 35" class="absolute top-[34%] left-1/2 -translate-x-1/2 w-[44%] pointer-events-none z-20 drop-shadow-sm">
           <rect x="6" y="6" width="36" height="22" rx="8" fill="#0f172a" fill-opacity="0.82" stroke="#facc15" stroke-width="3.5"/>
           <rect x="58" y="6" width="36" height="22" rx="8" fill="#0f172a" fill-opacity="0.82" stroke="#facc15" stroke-width="3.5"/>
           <line x1="42" y1="15" x2="58" y2="15" stroke="#facc15" stroke-width="3.5"/>
@@ -311,7 +311,7 @@
           <line x1="65" y1="12" x2="75" y2="12" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
         </svg>` : '';
       const apronOverlay = eq.includes('apron') ? `
-        <svg viewBox="0 0 100 70" style="margin-bottom: 28px;" class="absolute bottom-[6%] left-1/2 -translate-x-1/2 w-[39%] pointer-events-none z-20 drop-shadow-md">
+        <svg viewBox="0 0 100 70" class="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[52%] pointer-events-none z-20 drop-shadow-md">
           <defs>
             <linearGradient id="goldApron" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#fef08a"/>
@@ -327,9 +327,9 @@
       return `
         <div style="${inlineStyle}" class="relative inline-block animate-invite ${className}">
           <img src="juruwang.png" alt="Pekedai" class="w-full h-full object-contain" />
-          ${apronOverlay}
           ${badgeOverlay}
           ${glassesOverlay}
+          ${apronOverlay}
         </div>`;
     };
 
@@ -604,14 +604,15 @@
 
     let cashierTimerInterval = null;
 
-    /* 5A. MISI HARI INI (DAILY QUEST) */
+    // ==========================================
+    // 5A. MISI HARI INI (DAILY QUEST)
+    // ==========================================
     const DAILY_QUEST_POOL = [
-      { id: 'q_1A', type: 'levelPerfect', level: '1A', target: 1, title: 'Main semula Tahap 1A dan dapat skor penuh' },
-      { id: 'q_1B', type: 'levelPerfect', level: '1B', target: 1, title: 'Main semula Tahap 1B dan dapat skor penuh' },
-      { id: 'q_2A', type: 'levelPerfect', level: '2A', target: 1, title: 'Main semula Tahap 2A dan dapat skor penuh' },
-      { id: 'q_2B', type: 'levelPerfect', level: '2B', target: 1, title: 'Main semula Tahap 2B dan dapat skor penuh' },
-      { id: 'q_relaxed', type: 'relaxedServe', target: 5, title: 'Layan 5 pelanggan dalam Mod Santai' },
-      { id: 'q_timed', type: 'timedPlay', target: 1, title: 'Main Cabaran Masa 2 Minit hingga tamat' }
+      { type: 'levelPerfect', level: '1A', target: 1, title: 'Main semula Tahap 1A dan dapat skor penuh' },
+      { type: 'levelPerfect', level: '2A', target: 1, title: 'Main semula Tahap 2A dan dapat skor penuh' },
+      { type: 'levelPerfect', level: '2B', target: 1, title: 'Main semula Tahap 2B dan dapat skor penuh' },
+      { type: 'relaxedServe', target: 5, title: 'Layan 5 pelanggan dalam Mod Santai' },
+      { type: 'timedPlay', target: 1, title: 'Main Cabaran Masa 2 Minit hingga tamat' }
     ];
 
     const getTodayKey = () => {
@@ -619,52 +620,21 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     };
 
-    const isDailyQuestUnlocked = () => {
-      return !!state.unlockAll || ((state.levelStars['1A'] || 0) > 0 && (state.levelStars['1B'] || 0) > 0);
-    };
-
-    const getEligibleDailyQuests = () => {
-      const isAllUnlocked = state.unlockAll || Object.values(state.levelStars).some(stars => stars === 3);
-      const unlockedMap = {
-        '1A': true,
-        '1B': (state.levelProgress['1A'] || 0) > 0 || isAllUnlocked,
-        '2A': (state.levelProgress['1B'] || 0) > 0 || isAllUnlocked,
-        '2B': (state.levelProgress['2A'] || 0) > 0 || isAllUnlocked,
-        'p4': (state.levelProgress['3C'] || 0) > 0 || isAllUnlocked
-      };
-      const eligible = DAILY_QUEST_POOL.filter(q => {
-        if (q.type === 'levelPerfect') return !!unlockedMap[q.level];
-        return !!unlockedMap['p4'];
-      });
-      return eligible.length > 0 ? eligible : [DAILY_QUEST_POOL[0]];
+    const getTodayQuestDef = () => {
+      const key = getTodayKey();
+      let hash = 0;
+      for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) % 997;
+      return DAILY_QUEST_POOL[hash % DAILY_QUEST_POOL.length];
     };
 
     const syncDailyQuestDate = () => {
       const today = getTodayKey();
       if (!state.dailyQuest || state.dailyQuest.date !== today) {
-        state.dailyQuest = { date: today, questId: null, progress: 0, claimed: false };
+        state.dailyQuest = { date: today, progress: 0, claimed: false };
       }
-      if (isDailyQuestUnlocked()) {
-        const eligible = getEligibleDailyQuests();
-        const currentValid = eligible.some(q => q.id === state.dailyQuest.questId);
-        if (!state.dailyQuest.questId || (!currentValid && !state.dailyQuest.claimed && (state.dailyQuest.progress || 0) === 0)) {
-          const picked = eligible[Math.floor(Math.random() * eligible.length)];
-          state.dailyQuest.questId = picked.id;
-          saveProgress();
-        }
-      }
-    };
-
-    const getTodayQuestDef = () => {
-      syncDailyQuestDate();
-      const found = DAILY_QUEST_POOL.find(q => q.id === state.dailyQuest.questId);
-      if (found) return found;
-      const eligible = getEligibleDailyQuests();
-      return eligible[0];
     };
 
     const updateDailyQuestProgress = (eventType, payload = null) => {
-      if (!isDailyQuestUnlocked()) return;
       syncDailyQuestDate();
       if (state.dailyQuest.claimed) return;
       const q = getTodayQuestDef();
@@ -678,7 +648,6 @@
     };
 
     window.claimDailyQuest = () => {
-      if (!isDailyQuestUnlocked()) return;
       syncDailyQuestDate();
       const q = getTodayQuestDef();
       if (!state.dailyQuest.claimed && state.dailyQuest.progress >= q.target) {
@@ -747,12 +716,7 @@
         if (savedDailyQuest) {
           const dq = JSON.parse(savedDailyQuest);
           if (dq && dq.date === getTodayKey()) {
-            state.dailyQuest = {
-              date: dq.date,
-              questId: dq.questId || null,
-              progress: dq.progress || 0,
-              claimed: !!dq.claimed
-            };
+            state.dailyQuest = { date: dq.date, progress: dq.progress || 0, claimed: !!dq.claimed };
           }
         }
         syncDailyQuestDate();
@@ -837,7 +801,7 @@
       state.equippedRewards = [];
       state.unlockAll = false;
       state.cashierHighScore = 0;
-      state.dailyQuest = { date: getTodayKey(), questId: null, progress: 0, claimed: false };
+      state.dailyQuest = { date: getTodayKey(), progress: 0, claimed: false };
       clearSavedProgress();
       state.showResetConfirm = false;
       state.showResetSuccess = true;
@@ -1465,14 +1429,9 @@
     // 6. VIEW RENDERERS
     // ==========================================
     const renderMenu = () => `
-      <div class="flex flex-col items-center justify-between pt-8 pb-16 sm:pt-10 sm:pb-16 h-full text-center px-4 space-y-2 relative z-10 bg-gradient-to-b from-sky-200 via-sky-100 to-slate-300">
-        <!-- Awning Kedai -->
-        <div class="absolute top-0 left-0 w-full flex h-8 z-0 shadow-md shrink-0">
-          ${Array.from({length: 12}).map((_, i) => `<div class="flex-1 h-full rounded-b-lg ${i % 2 === 0 ? 'bg-red-500' : 'bg-white'}"></div>`).join('')}
-        </div>
-
+      <div class="flex flex-col items-center justify-between pt-14 pb-3 sm:pt-16 sm:pb-4 h-full text-center px-3 sm:px-4 relative z-10 bg-gradient-to-b from-sky-200 via-sky-100 to-slate-300 overflow-y-auto">
         <!-- Kotak Profil Nama -->
-        <div class="absolute top-2 left-2 sm:top-3 sm:left-3 z-50 flex items-center bg-white/95 backdrop-blur-md px-2 py-1 rounded-full shadow-[0_4px_10px_rgba(0,0,0,0.15)] border-2 border-sky-300 focus-within:border-sky-500 transition-colors animate-bounce-slight">
+        <div class="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-50 flex items-center bg-white/95 backdrop-blur-md px-2 py-1 rounded-full shadow-[0_4px_10px_rgba(0,0,0,0.15)] border-2 border-sky-300 focus-within:border-sky-500 transition-colors animate-bounce-slight">
           <div class="bg-gradient-to-br from-sky-400 to-blue-500 p-1.5 rounded-full mr-2 shadow-inner">
             <svg class="w-3.5 h-3.5 text-white drop-shadow-sm" fill="currentColor" viewBox="0 0 20 20">
               <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
@@ -1488,260 +1447,240 @@
           />
         </div>
 
-        <!-- Papan Tanda PASAR MINI BIJAK (Flat Design Warna-Warni) -->
-        <div class="z-20 flex flex-col items-center w-full mt-auto -mb-2 shrink-0">
-          <div class="relative z-30">
-            <div class="absolute -top-3 left-6 sm:left-8 w-1.5 h-5 bg-slate-400 rounded-full"></div>
-            <div class="absolute -top-3 right-6 sm:right-8 w-1.5 h-5 bg-slate-400 rounded-full"></div>
-            <div class="bg-gradient-to-r from-rose-500 via-amber-400 to-sky-500 p-1.5 rounded-2xl shadow-md">
-              <div class="bg-gradient-to-r from-amber-50 via-white to-sky-50 rounded-xl px-5 sm:px-7 py-2 border-2 border-dashed border-amber-400">
-                <h1 style="font-family: 'Fredoka', sans-serif;" class="font-black flex flex-col items-center leading-none">
-                  <span class="text-xl sm:text-3xl tracking-wide bg-gradient-to-r from-rose-600 via-orange-500 to-amber-500 bg-clip-text text-transparent">PASAR MINI</span>
-                  <span id="banner-player-name" class="text-3xl sm:text-5xl mt-1 tracking-wide truncate max-w-[200px] sm:max-w-[260px] bg-gradient-to-r from-purple-600 via-pink-500 to-sky-500 bg-clip-text text-transparent">${state.playerName || 'BIJAK'}</span>
-                </h1>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bahagian Pintu Kedai & Watak Pekedai -->
-        <div class="relative z-10 flex justify-center w-full h-[235px] sm:h-[260px] shrink-0 items-end">
-          <div class="absolute bottom-6 w-[92%] max-w-[320px] h-[88%] border-x-[10px] border-t-[10px] border-slate-700 bg-gradient-to-b from-amber-50 via-orange-50 to-slate-200 rounded-t-xl z-10 flex overflow-hidden shadow-[inset_0_0_25px_rgba(0,0,0,0.3)]">
-            <!-- Lantai Tile Seramik Realistik -->
-            <div class="absolute bottom-0 left-0 w-full h-[32%] z-0 overflow-hidden border-t-2 border-slate-300" style="background-color: #f8fafc; background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px;">
-              <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-white/25 pointer-events-none"></div>
-            </div>
-
-            <!-- KIRI: Rak Belakang Diturunkan Mengikut Kaunter, Pekerja & Meja Kaunter Betul-Betul di Atas Lantai Tile -->
-            <div class="w-[44%] h-full relative z-10 flex flex-col justify-end p-1.5 pb-1.5">
-              <!-- Rak Barangan Belakang Kaunter (Diturunkan Ikut Paras Kaunter) -->
-              <div class="flex flex-col gap-0.5 w-full opacity-95 -mb-2 z-0">
-                <div class="flex flex-col">
-                  <div class="flex justify-around items-end px-0.5">
-                    ${ItemSVG('Keropok', 12)}${ItemSVG('Biskut', 12)}${ItemSVG('Roti', 12)}${ItemSVG('Jam', 12)}
-                  </div>
-                  <div class="w-full h-1 bg-amber-700 rounded-sm shadow-sm"></div>
-                </div>
-                <div class="flex flex-col">
-                  <div class="flex justify-around items-end px-0.5">
-                    ${ItemSVG('Coklat', 12)}${ItemSVG('Keju', 12)}${ItemSVG('Mentega', 12)}${ItemSVG('Biskut', 12)}
-                  </div>
-                  <div class="w-full h-1 bg-amber-700 rounded-sm shadow-sm"></div>
-                </div>
-                <div class="flex flex-col">
-                  <div class="flex justify-around items-end px-0.5">
-                    ${ItemSVG('Susu', 12)}${ItemSVG('Air Kotak', 12)}${ItemSVG('Beras', 12)}${ItemSVG('Telur', 12)}
-                  </div>
-                  <div class="w-full h-1 bg-amber-700 rounded-sm shadow-sm"></div>
+        <!-- Keseluruhan Kedai (Papan Tanda + Atap + Pintu Kaca + Watak) Berada Elok di Tengah Skrin -->
+        <div class="flex-1 flex flex-col items-center justify-center w-full my-auto py-1 z-10">
+          <div class="w-full max-w-[340px] flex flex-col items-center relative">
+            <!-- Papan Tanda PASAR MINI BIJAK (Duduk Rapat di Atas Atap Kedai) -->
+            <div class="relative z-30 -mb-2 flex flex-col items-center">
+              <div class="bg-gradient-to-r from-rose-500 via-amber-400 to-sky-500 p-1.5 rounded-2xl shadow-md">
+                <div class="bg-gradient-to-r from-amber-50 via-white to-sky-50 rounded-xl px-5 sm:px-7 py-1.5 sm:py-2 border-2 border-dashed border-amber-400">
+                  <h1 style="font-family: 'Fredoka', sans-serif;" class="font-black flex flex-col items-center leading-none">
+                    <span class="text-lg sm:text-2xl tracking-wide bg-gradient-to-r from-rose-600 via-orange-500 to-amber-500 bg-clip-text text-transparent">PASAR MINI</span>
+                    <span id="banner-player-name" class="text-2xl sm:text-4xl mt-0.5 tracking-wide truncate max-w-[200px] sm:max-w-[250px] bg-gradient-to-r from-purple-600 via-pink-500 to-sky-500 bg-clip-text text-transparent">${state.playerName || 'BIJAK'}</span>
+                  </h1>
                 </div>
               </div>
+              <!-- Tiang Pendakap Papan Tanda ke Atap -->
+              <div class="flex justify-between w-28 sm:w-32 px-2">
+                <div class="w-1.5 h-2.5 bg-slate-500"></div>
+                <div class="w-1.5 h-2.5 bg-slate-500"></div>
+              </div>
+            </div>
 
-              <!-- Pekerja Realistik & Meja Kaunter Terletak Kemas di Atas Lantai Tile -->
-              <div class="relative w-full flex flex-col items-center justify-end z-10">
-                <!-- Imej Pekerja Juruwang Realistik (Kepala, Leher & Badan Bersambung Kemas) -->
-                <svg width="48" height="46" viewBox="0 0 64 62" class="-mb-2 z-10 drop-shadow-sm">
-                  <!-- Rambut Belakang -->
-                  <path d="M21 20 C20 30, 21 35, 24 36 L40 36 C43 35, 44 30, 43 20 Z" fill="#3b2314"/>
-                  <!-- Bahu & Badan Baju Uniform -->
-                  <path d="M12 62 C12 44, 19 38, 32 38 C45 38, 52 44, 52 62 Z" fill="#0284c7" stroke="#0369a1" stroke-width="1.2"/>
-                  <!-- Leher Bersambung Kemas ke Bahu & Kepala -->
-                  <path d="M27.5 32 L36.5 32 L37.5 41 Q32 44 26.5 41 Z" fill="#f5cfa0"/>
-                  <path d="M27.5 34 Q32 37 36.5 34" fill="none" stroke="#d4a373" stroke-width="1.2" opacity="0.7"/>
-                  <!-- Kolar Baju -->
-                  <path d="M25 38 L32 45 L39 38" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linejoin="round"/>
-                  <!-- Apron Juruwang Bertali -->
-                  <path d="M22 40 L25 40 L26 48 L38 48 L39 40 L42 40 L44 62 L20 62 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
-                  <rect x="27" y="52" width="10" height="5" rx="1.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.8"/>
-                  <!-- Telinga -->
-                  <circle cx="21.5" cy="24.5" r="2.3" fill="#f5cfa0"/>
-                  <circle cx="42.5" cy="24.5" r="2.3" fill="#f5cfa0"/>
-                  <!-- Kepala / Wajah -->
-                  <ellipse cx="32" cy="23.5" rx="10.5" ry="11.5" fill="#fcd9b6" stroke="#d4a373" stroke-width="0.9"/>
-                  <!-- Rambut Depan & Topi Pekerja -->
-                  <path d="M21.5 21 C22 14, 42 14, 42.5 21 C38 17, 26 17, 21.5 21 Z" fill="#3b2314"/>
-                  <path d="M20 17 Q32 6 44 17 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
-                  <path d="M18 17 Q32 14 47 17 Q32 20 18 17 Z" fill="#b91c1c"/>
-                  <!-- Kening, Mata, Hidung & Senyuman -->
-                  <path d="M26 20.5 Q28 19.5 30 20.5" fill="none" stroke="#451a03" stroke-width="1" stroke-linecap="round"/>
-                  <path d="M34 20.5 Q36 19.5 38 20.5" fill="none" stroke="#451a03" stroke-width="1" stroke-linecap="round"/>
-                  <circle cx="28" cy="23.5" r="1.4" fill="#1e293b"/>
-                  <circle cx="36" cy="23.5" r="1.4" fill="#1e293b"/>
-                  <circle cx="28.4" cy="23" r="0.4" fill="#ffffff"/>
-                  <circle cx="36.4" cy="23" r="0.4" fill="#ffffff"/>
-                  <path d="M32 24.5 L31.5 26.8 L32.8 26.8" fill="none" stroke="#c08457" stroke-width="0.9" stroke-linecap="round"/>
-                  <path d="M28.5 29 Q32 31.8 35.5 29" fill="none" stroke="#9a3412" stroke-width="1.3" stroke-linecap="round"/>
+            <!-- Atap Berjalur Merah Putih (Duduk Betul-Betul di Atas Bingkai Pintu Kaca) -->
+            <div class="w-[96%] max-w-[332px] h-8 sm:h-9 flex z-20 relative -mb-1 drop-shadow-md">
+              ${Array.from({length: 12}).map((_, i) => `<div class="flex-1 h-full rounded-b-lg border-b-2 ${i % 2 === 0 ? 'bg-red-500 border-red-700/40' : 'bg-white border-slate-300/60'} ${i === 0 ? 'rounded-tl-xl' : ''} ${i === 11 ? 'rounded-tr-xl' : ''}"></div>`).join('')}
+            </div>
+
+            <!-- Bahagian Pintu Kaca Realistik, Kaki Lima & Watak Pekedai -->
+            <div class="relative w-full flex flex-col items-center z-10">
+              <!-- Bingkai Pintu Kaca (Ketinggian Realistik Tanpa Ruang Kosong Berlebihan) -->
+              <div class="relative w-[92%] max-w-[316px] h-[235px] sm:h-[250px] border-x-[10px] border-t-[10px] border-slate-700 bg-gradient-to-b from-amber-50 via-orange-50 to-slate-200 rounded-t-sm z-10 flex overflow-hidden shadow-[inset_0_0_25px_rgba(0,0,0,0.3)]">
+                <!-- Lantai Tile Seramik Realistik -->
+                <div class="absolute bottom-0 left-0 w-full h-[34%] z-0 overflow-hidden border-t-2 border-slate-300" style="background-color: #f8fafc; background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #e2e8f0 75%), linear-gradient(-45deg, transparent 75%, #e2e8f0 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px;">
+                  <div class="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-white/25 pointer-events-none"></div>
+                </div>
+
+                <!-- KIRI: Rak Belakang Kaunter, Pekerja & Meja Kaunter di Atas Lantai Tile -->
+                <div class="w-[44%] h-full relative z-10 flex flex-col justify-end p-1.5 pb-1.5">
+                  <!-- Rak Barangan Belakang Kaunter -->
+                  <div class="flex flex-col gap-0.5 w-full opacity-95 -mb-2 z-0">
+                    <div class="flex flex-col">
+                      <div class="flex justify-around items-end px-0.5">
+                        ${ItemSVG('Keropok', 12)}${ItemSVG('Biskut', 12)}${ItemSVG('Roti', 12)}${ItemSVG('Jam', 12)}
+                      </div>
+                      <div class="w-full h-1 bg-amber-700 rounded-sm shadow-sm"></div>
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex justify-around items-end px-0.5">
+                        ${ItemSVG('Coklat', 12)}${ItemSVG('Keju', 12)}${ItemSVG('Mentega', 12)}${ItemSVG('Biskut', 12)}
+                      </div>
+                      <div class="w-full h-1 bg-amber-700 rounded-sm shadow-sm"></div>
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex justify-around items-end px-0.5">
+                        ${ItemSVG('Susu', 12)}${ItemSVG('Air Kotak', 12)}${ItemSVG('Beras', 12)}${ItemSVG('Telur', 12)}
+                      </div>
+                      <div class="w-full h-1 bg-amber-700 rounded-sm shadow-sm"></div>
+                    </div>
+                  </div>
+
+                  <!-- Pekerja Realistik & Meja Kaunter Terletak Kemas di Atas Lantai Tile -->
+                  <div class="relative w-full flex flex-col items-center justify-end z-10">
+                    <svg width="48" height="46" viewBox="0 0 64 62" class="-mb-2 z-10 drop-shadow-sm">
+                      <path d="M21 20 C20 30, 21 35, 24 36 L40 36 C43 35, 44 30, 43 20 Z" fill="#3b2314"/>
+                      <path d="M12 62 C12 44, 19 38, 32 38 C45 38, 52 44, 52 62 Z" fill="#0284c7" stroke="#0369a1" stroke-width="1.2"/>
+                      <path d="M27.5 32 L36.5 32 L37.5 41 Q32 44 26.5 41 Z" fill="#f5cfa0"/>
+                      <path d="M27.5 34 Q32 37 36.5 34" fill="none" stroke="#d4a373" stroke-width="1.2" opacity="0.7"/>
+                      <path d="M25 38 L32 45 L39 38" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linejoin="round"/>
+                      <path d="M22 40 L25 40 L26 48 L38 48 L39 40 L42 40 L44 62 L20 62 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+                      <rect x="27" y="52" width="10" height="5" rx="1.5" fill="#fef08a" stroke="#ca8a04" stroke-width="0.8"/>
+                      <circle cx="21.5" cy="24.5" r="2.3" fill="#f5cfa0"/>
+                      <circle cx="42.5" cy="24.5" r="2.3" fill="#f5cfa0"/>
+                      <ellipse cx="32" cy="23.5" rx="10.5" ry="11.5" fill="#fcd9b6" stroke="#d4a373" stroke-width="0.9"/>
+                      <path d="M21.5 21 C22 14, 42 14, 42.5 21 C38 17, 26 17, 21.5 21 Z" fill="#3b2314"/>
+                      <path d="M20 17 Q32 6 44 17 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
+                      <path d="M18 17 Q32 14 47 17 Q32 20 18 17 Z" fill="#b91c1c"/>
+                      <path d="M26 20.5 Q28 19.5 30 20.5" fill="none" stroke="#451a03" stroke-width="1" stroke-linecap="round"/>
+                      <path d="M34 20.5 Q36 19.5 38 20.5" fill="none" stroke="#451a03" stroke-width="1" stroke-linecap="round"/>
+                      <circle cx="28" cy="23.5" r="1.4" fill="#1e293b"/>
+                      <circle cx="36" cy="23.5" r="1.4" fill="#1e293b"/>
+                      <circle cx="28.4" cy="23" r="0.4" fill="#ffffff"/>
+                      <circle cx="36.4" cy="23" r="0.4" fill="#ffffff"/>
+                      <path d="M32 24.5 L31.5 26.8 L32.8 26.8" fill="none" stroke="#c08457" stroke-width="0.9" stroke-linecap="round"/>
+                      <path d="M28.5 29 Q32 31.8 35.5 29" fill="none" stroke="#9a3412" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+
+                    <!-- Mesin Kira Mini di atas Kaunter -->
+                    <div class="w-full flex justify-end pr-1.5 -mb-0.5 z-20">
+                      <div class="w-6 h-4 bg-slate-700 rounded-t border border-slate-500 flex flex-col items-center justify-center shadow">
+                        <div class="w-4 h-1.5 bg-emerald-300 rounded-[1px] text-[4px] font-black text-slate-900 flex items-center justify-center leading-none">RM</div>
+                        <div class="w-4 h-1 bg-slate-400 mt-0.5 rounded-[1px]"></div>
+                      </div>
+                    </div>
+
+                    <!-- Meja Kaunter -->
+                    <div class="w-[96%] h-10 bg-gradient-to-b from-amber-600 to-amber-800 rounded-t-md border-t-[3px] border-amber-300 border-b-[3px] border-amber-950 shadow-md z-20 flex flex-col items-center justify-center relative">
+                      <div class="w-[86%] h-5 border border-amber-400/50 rounded-sm bg-amber-700/60 flex items-center justify-center">
+                        <span class="text-[6.5px] font-black text-amber-100 tracking-widest">KAUNTER</span>
+                      </div>
+                    </div>
+                    <!-- Bayang Tapak Kaunter di Atas Lantai Tile -->
+                    <div class="w-[98%] h-1.5 bg-slate-900/30 rounded-full blur-[1px] -mt-0.5 z-10"></div>
+                  </div>
+                </div>
+
+                <!-- KANAN: Peti Ais, Rak Barangan Runcit Padat & Pelanggan -->
+                <div class="w-[56%] h-full relative z-10 flex items-end gap-1 p-1 pb-1.5">
+                  <!-- Peti Ais (Chiller) Seimbang Dengan Ketinggian Pintu -->
+                  <div class="w-[56%] h-[72%] bg-gradient-to-b from-cyan-50/95 via-sky-100/90 to-cyan-200/90 border-[2px] border-slate-500 rounded-t-lg rounded-b-sm shadow-[inset_0_0_12px_rgba(6,182,212,0.45)] flex flex-col justify-between p-0.5 relative overflow-hidden">
+                    <div class="w-full h-2.5 bg-gradient-to-r from-sky-500 to-cyan-500 rounded-t-sm flex items-center justify-center shadow-sm z-10 shrink-0">
+                      <span class="text-[4.5px] font-black text-white tracking-wider leading-none">MINUMAN SEJUK</span>
+                    </div>
+                    <div class="absolute top-0 right-0 w-[55%] h-full bg-gradient-to-l from-white/35 to-transparent transform -skew-x-12 pointer-events-none z-20"></div>
+                    <div class="absolute right-0.5 top-1/2 -translate-y-1/2 w-1 h-5 bg-slate-600 rounded-full shadow z-30"></div>
+
+                    <div class="flex-1 flex flex-col justify-between py-0.5 z-10 overflow-hidden">
+                      <div class="flex justify-around items-end border-b border-cyan-500/80">
+                        ${ItemSVG('Air Mineral', 11)}${ItemSVG('Air Mineral', 11)}${ItemSVG('Air Kotak', 11)}${ItemSVG('Susu', 11)}${ItemSVG('Air Mineral', 11)}
+                      </div>
+                      <div class="flex justify-around items-end border-b border-cyan-500/80">
+                        ${ItemSVG('Susu', 11)}${ItemSVG('Air Kotak', 11)}${ItemSVG('Susu', 11)}${ItemSVG('Air Mineral', 11)}${ItemSVG('Air Kotak', 11)}
+                      </div>
+                      <div class="flex justify-around items-end border-b border-cyan-500/80">
+                        ${ItemSVG('Air Kotak', 11)}${ItemSVG('Air Mineral', 11)}${ItemSVG('Air Kotak', 11)}${ItemSVG('Susu', 11)}${ItemSVG('Air Mineral', 11)}
+                      </div>
+                      <div class="flex justify-around items-end border-b border-cyan-500/80">
+                        ${ItemSVG('Susu', 11)}${ItemSVG('Air Mineral', 11)}${ItemSVG('Susu', 11)}${ItemSVG('Air Kotak', 11)}${ItemSVG('Susu', 11)}
+                      </div>
+                    </div>
+                    <div class="w-full h-1 bg-slate-600 rounded-b-sm z-10 shrink-0"></div>
+                  </div>
+
+                  <!-- Rak Barangan Runcit Padat di Sebelah Peti Ais -->
+                  <div class="w-[44%] h-[68%] bg-gradient-to-b from-orange-100/95 to-orange-200/95 border-[1.5px] border-orange-400 rounded-md p-0.5 flex flex-col justify-between shadow-inner overflow-hidden">
+                    <div class="flex flex-col">
+                      <div class="flex justify-around items-end">
+                        ${ItemSVG('Keropok', 11)}${ItemSVG('Biskut', 11)}${ItemSVG('Roti', 11)}${ItemSVG('Keropok', 11)}
+                      </div>
+                      <div class="w-full h-[2px] bg-orange-600 rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex justify-around items-end">
+                        ${ItemSVG('Coklat', 11)}${ItemSVG('Jam', 11)}${ItemSVG('Keju', 11)}${ItemSVG('Coklat', 11)}
+                      </div>
+                      <div class="w-full h-[2px] bg-orange-600 rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex justify-around items-end">
+                        ${ItemSVG('Telur', 11)}${ItemSVG('Beras', 11)}${ItemSVG('Mentega', 11)}${ItemSVG('Gula-gula', 11)}
+                      </div>
+                      <div class="w-full h-[2px] bg-orange-600 rounded-full"></div>
+                    </div>
+                    <div class="flex flex-col">
+                      <div class="flex justify-around items-end bg-emerald-200/80 rounded-t">
+                        ${ItemSVG('Epal', 11)}${ItemSVG('Pisang', 11)}${ItemSVG('Oren', 11)}${ItemSVG('Lobak Merah', 11)}
+                      </div>
+                      <div class="w-full h-1 bg-emerald-700 rounded-b-sm"></div>
+                    </div>
+                  </div>
+
+                  <!-- Imej Pelanggan Membawa Bakul di atas Lantai Tile -->
+                  <div class="absolute bottom-0 right-2 z-30 pointer-events-none drop-shadow-md">
+                    <svg width="50" height="82" viewBox="0 0 64 106">
+                      <rect x="23" y="68" width="7" height="30" rx="3.5" fill="#334155"/>
+                      <rect x="34" y="68" width="7" height="30" rx="3.5" fill="#334155"/>
+                      <ellipse cx="26.5" cy="99" rx="5.5" ry="2.8" fill="#0f172a"/>
+                      <ellipse cx="37.5" cy="99" rx="5.5" ry="2.8" fill="#0f172a"/>
+                      <path d="M18 39 C18 34, 46 34, 46 39 L47 71 L17 71 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.4"/>
+                      <rect x="28" y="28" width="8" height="9" rx="3" fill="#fcd9b6"/>
+                      <path d="M21 19 C19 29, 21 34, 24 35 L40 35 C43 34, 45 29, 43 19 Z" fill="#451a03"/>
+                      <circle cx="32" cy="19" r="11" fill="#fcd9b6" stroke="#d4a373" stroke-width="0.9"/>
+                      <path d="M21 17 Q22 6 32 6 Q42 6 43 17 Q37 11 32 12 Q27 11 21 17 Z" fill="#451a03"/>
+                      <circle cx="28" cy="19.5" r="1.4" fill="#1e293b"/>
+                      <circle cx="36" cy="19.5" r="1.4" fill="#1e293b"/>
+                      <path d="M29 24 Q32 26.8 35 24" fill="none" stroke="#9a3412" stroke-width="1.3" stroke-linecap="round"/>
+                      <path d="M19 44 L11 58" stroke="#fcd9b6" stroke-width="4.2" stroke-linecap="round"/>
+                      <path d="M45 44 L49 59" stroke="#fcd9b6" stroke-width="4.2" stroke-linecap="round"/>
+                      <path d="M3 58 L23 58 L20.5 74 L5.5 74 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
+                      <path d="M6.5 58 Q13 49 19.5 58" fill="none" stroke="#7f1d1d" stroke-width="1.5"/>
+                      <circle cx="10.5" cy="56" r="3" fill="#22c55e"/>
+                      <circle cx="16" cy="56" r="3" fill="#facc15"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Bingkai Pintu Kaca -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-white/15 to-transparent pointer-events-none z-20"></div>
+                <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1.5 bg-slate-500/70 z-20 pointer-events-none"></div>
+                <!-- Tanda BUKA Digantung -->
+                <div class="absolute top-[10%] left-3 z-30 flex flex-col items-center pointer-events-none drop-shadow-md">
+                  <svg width="38" height="14" viewBox="0 0 38 15" class="-mb-0.5">
+                    <circle cx="19" cy="3" r="2.5" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+                    <line x1="19" y1="4" x2="6" y2="15" stroke="#f8fafc" stroke-width="1.4"/>
+                    <line x1="19" y1="4" x2="32" y2="15" stroke="#f8fafc" stroke-width="1.4"/>
+                  </svg>
+                  <div class="bg-gradient-to-b from-green-500 to-green-600 text-white font-black text-[10px] tracking-wider px-2.5 py-0.5 rounded border-2 border-green-200 shadow-md">BUKA</div>
+                </div>
+              </div>
+
+              <!-- Laluan Kaki Lima Depan Pintu -->
+              <div class="w-full h-6 bg-slate-400 z-0 flex shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)] border-t border-slate-500 rounded-sm">
+                ${Array.from({length: 20}).map((_, i) => `<div class="flex-1 h-full border-r border-slate-500/30 ${i % 2 === 0 ? 'bg-slate-300' : 'bg-slate-400'}"></div>`).join('')}
+              </div>
+
+              ${state.equippedRewards.includes('plant') ? `
+              <!-- Pokok Hiasan di Lantai Kelabu Kiri Pintu -->
+              <div class="absolute bottom-2 left-2 sm:left-3 z-30 pointer-events-none drop-shadow-lg">
+                <svg width="50" height="62" viewBox="0 0 50 60">
+                  <path d="M25 34 Q10 18 14 8 Q24 14 25 34 Z" fill="#22c55e"/>
+                  <path d="M25 34 Q40 18 36 8 Q26 14 25 34 Z" fill="#16a34a"/>
+                  <path d="M25 34 Q25 10 25 4 Q32 18 25 34 Z" fill="#4ade80"/>
+                  <polygon points="14,34 36,34 32,56 18,56" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+                  <rect x="12" y="31" width="26" height="5" rx="2" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
                 </svg>
+              </div>` : ''}
 
-                <!-- Mesin Kira Mini di atas Kaunter -->
-                <div class="w-full flex justify-end pr-1.5 -mb-0.5 z-20">
-                  <div class="w-6 h-4 bg-slate-700 rounded-t border border-slate-500 flex flex-col items-center justify-center shadow">
-                    <div class="w-4 h-1.5 bg-emerald-300 rounded-[1px] text-[4px] font-black text-slate-900 flex items-center justify-center leading-none">RM</div>
-                    <div class="w-4 h-1 bg-slate-400 mt-0.5 rounded-[1px]"></div>
+              <!-- Watak Pekedai di Hadapan Pintu -->
+              <div class="absolute bottom-1 left-1/2 -translate-x-1/2 z-30 flex items-end justify-center pointer-events-none">
+                <div class="relative inline-block">
+                  ${Shopkeeper(null, 'w-36 h-36 sm:w-44 sm:h-44 drop-shadow-xl')}
+                  <div class="absolute top-1 sm:top-2 left-[76%] sm:left-[78%] z-40 pointer-events-none">
+                    ${SpeechBubble('Mari masuk!', 'min-w-[85px] max-w-[105px] text-[11px] font-bold p-2', 'left')}
                   </div>
-                </div>
-
-                <!-- Meja Kaunter (Duduk Betul-Betul di Atas Lantai Tile) -->
-                <div class="w-[96%] h-10 bg-gradient-to-b from-amber-600 to-amber-800 rounded-t-md border-t-[3px] border-amber-300 border-b-[3px] border-amber-950 shadow-md z-20 flex flex-col items-center justify-center relative">
-                  <div class="w-[86%] h-5 border border-amber-400/50 rounded-sm bg-amber-700/60 flex items-center justify-center">
-                    <span class="text-[6.5px] font-black text-amber-100 tracking-widest">KAUNTER</span>
-                  </div>
-                </div>
-                <!-- Bayang Tapak Kaunter di Atas Lantai Tile -->
-                <div class="w-[98%] h-1.5 bg-slate-900/30 rounded-full blur-[1px] -mt-0.5 z-10"></div>
-              </div>
-            </div>
-
-            <!-- KANAN: Peti Ais Rapat Banyak Rak Minuman, Rak Barangan Runcit Padat & Pelanggan Lebih Tinggi -->
-            <div class="w-[56%] h-full relative z-10 flex items-end gap-1 p-1 pb-1.5">
-              <!-- Peti Ais (Chiller) Paras Rendah (Separuh Saiz Asal) Penuh Pelbagai Minuman -->
-              <div class="w-[56%] h-[48%] bg-gradient-to-b from-cyan-50/95 via-sky-100/90 to-cyan-200/90 border-[2px] border-slate-500 rounded-t-lg rounded-b-sm shadow-[inset_0_0_12px_rgba(6,182,212,0.45)] flex flex-col justify-between p-0.5 relative overflow-hidden">
-                <!-- Papan Lampu Atas Peti Ais -->
-                <div class="w-full h-2 bg-gradient-to-r from-sky-500 to-cyan-500 rounded-t-sm flex items-center justify-center shadow-sm z-10 shrink-0">
-                  <span class="text-[4.5px] font-black text-white tracking-wider leading-none">MINUMAN SEJUK</span>
-                </div>
-                <!-- Pantulan Kaca & Pemegang Pintu Peti Ais -->
-                <div class="absolute top-0 right-0 w-[55%] h-full bg-gradient-to-l from-white/35 to-transparent transform -skew-x-12 pointer-events-none z-20"></div>
-                <div class="absolute right-0.5 top-1/2 -translate-y-1/2 w-1 h-5 bg-slate-600 rounded-full shadow z-30"></div>
-
-                <!-- 4 Tingkat Rak Rapat Minuman -->
-                <div class="flex-1 flex flex-col justify-between py-0 z-10 overflow-hidden">
-                  <div class="flex justify-around items-end border-b border-cyan-500/80">
-                    ${ItemSVG('Air Mineral', 10)}${ItemSVG('Air Mineral', 10)}${ItemSVG('Air Kotak', 10)}${ItemSVG('Susu', 10)}${ItemSVG('Air Mineral', 10)}
-                  </div>
-                  <div class="flex justify-around items-end border-b border-cyan-500/80">
-                    ${ItemSVG('Susu', 10)}${ItemSVG('Air Kotak', 10)}${ItemSVG('Susu', 10)}${ItemSVG('Air Mineral', 10)}${ItemSVG('Air Kotak', 10)}
-                  </div>
-                  <div class="flex justify-around items-end border-b border-cyan-500/80">
-                    ${ItemSVG('Air Kotak', 10)}${ItemSVG('Air Mineral', 10)}${ItemSVG('Air Kotak', 10)}${ItemSVG('Susu', 10)}${ItemSVG('Air Mineral', 10)}
-                  </div>
-                  <div class="flex justify-around items-end border-b border-cyan-500/80">
-                    ${ItemSVG('Susu', 10)}${ItemSVG('Air Mineral', 10)}${ItemSVG('Susu', 10)}${ItemSVG('Air Kotak', 10)}${ItemSVG('Susu', 10)}
-                  </div>
-                </div>
-                <!-- Tapak Bawah Peti Ais -->
-                <div class="w-full h-1 bg-slate-600 rounded-b-sm z-10 shrink-0"></div>
-              </div>
-
-              <!-- Rak Barangan Runcit Paras Rendah (Separuh Saiz Asal) & Padat di Sebelah Peti Ais -->
-              <div class="w-[44%] h-[46%] bg-gradient-to-b from-orange-100/95 to-orange-200/95 border-[1.5px] border-orange-400 rounded-md p-0.5 flex flex-col justify-between shadow-inner overflow-hidden">
-                <div class="flex flex-col">
-                  <div class="flex justify-around items-end">
-                    ${ItemSVG('Keropok', 10)}${ItemSVG('Biskut', 10)}${ItemSVG('Roti', 10)}${ItemSVG('Keropok', 10)}
-                  </div>
-                  <div class="w-full h-[2px] bg-orange-600 rounded-full"></div>
-                </div>
-                <div class="flex flex-col">
-                  <div class="flex justify-around items-end">
-                    ${ItemSVG('Coklat', 10)}${ItemSVG('Jam', 10)}${ItemSVG('Keju', 10)}${ItemSVG('Coklat', 10)}
-                  </div>
-                  <div class="w-full h-[2px] bg-orange-600 rounded-full"></div>
-                </div>
-                <div class="flex flex-col">
-                  <div class="flex justify-around items-end">
-                    ${ItemSVG('Telur', 10)}${ItemSVG('Beras', 10)}${ItemSVG('Mentega', 10)}${ItemSVG('Gula-gula', 10)}
-                  </div>
-                  <div class="w-full h-[2px] bg-orange-600 rounded-full"></div>
-                </div>
-                <div class="flex flex-col">
-                  <div class="flex justify-around items-end bg-emerald-200/80 rounded-t">
-                    ${ItemSVG('Epal', 10)}${ItemSVG('Pisang', 10)}${ItemSVG('Oren', 10)}${ItemSVG('Lobak Merah', 10)}
-                  </div>
-                  <div class="w-full h-1 bg-emerald-700 rounded-b-sm"></div>
                 </div>
               </div>
-
-              <!-- Imej Pelanggan Lebih Tinggi Membawa Bakul di atas Lantai Tile -->
-              <div class="absolute bottom-0 right-2 z-30 pointer-events-none drop-shadow-md">
-                <svg width="52" height="86" viewBox="0 0 64 106">
-                  <!-- Kaki & Seluar Lebih Tinggi -->
-                  <rect x="23" y="68" width="7" height="30" rx="3.5" fill="#334155"/>
-                  <rect x="34" y="68" width="7" height="30" rx="3.5" fill="#334155"/>
-                  <ellipse cx="26.5" cy="99" rx="5.5" ry="2.8" fill="#0f172a"/>
-                  <ellipse cx="37.5" cy="99" rx="5.5" ry="2.8" fill="#0f172a"/>
-                  <!-- Badan / Baju Pelanggan -->
-                  <path d="M18 39 C18 34, 46 34, 46 39 L47 71 L17 71 Z" fill="#ec4899" stroke="#be185d" stroke-width="1.4"/>
-                  <!-- Leher Bersambung Kemas -->
-                  <rect x="28" y="28" width="8" height="9" rx="3" fill="#fcd9b6"/>
-                  <!-- Rambut & Kepala -->
-                  <path d="M21 19 C19 29, 21 34, 24 35 L40 35 C43 34, 45 29, 43 19 Z" fill="#451a03"/>
-                  <circle cx="32" cy="19" r="11" fill="#fcd9b6" stroke="#d4a373" stroke-width="0.9"/>
-                  <path d="M21 17 Q22 6 32 6 Q42 6 43 17 Q37 11 32 12 Q27 11 21 17 Z" fill="#451a03"/>
-                  <!-- Muka Ceria -->
-                  <circle cx="28" cy="19.5" r="1.4" fill="#1e293b"/>
-                  <circle cx="36" cy="19.5" r="1.4" fill="#1e293b"/>
-                  <path d="M29 24 Q32 26.8 35 24" fill="none" stroke="#9a3412" stroke-width="1.3" stroke-linecap="round"/>
-                  <!-- Lengan & Bakul Belian Merah -->
-                  <path d="M19 44 L11 58" stroke="#fcd9b6" stroke-width="4.2" stroke-linecap="round"/>
-                  <path d="M45 44 L49 59" stroke="#fcd9b6" stroke-width="4.2" stroke-linecap="round"/>
-                  <path d="M3 58 L23 58 L20.5 74 L5.5 74 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/>
-                  <path d="M6.5 58 Q13 49 19.5 58" fill="none" stroke="#7f1d1d" stroke-width="1.5"/>
-                  <circle cx="10.5" cy="56" r="3" fill="#22c55e"/>
-                  <circle cx="16" cy="56" r="3" fill="#facc15"/>
-                </svg>
-              </div>
-            </div>
-
-            <!-- Bingkai Pintu Kaca -->
-            <div class="absolute inset-0 bg-gradient-to-tr from-white/15 to-transparent pointer-events-none z-20"></div>
-            <div class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1.5 bg-slate-500/70 z-20 pointer-events-none"></div>
-            <!-- Tanda BUKA Digantung -->
-            <div class="absolute top-[33%] left-3 z-30 flex flex-col items-center pointer-events-none drop-shadow-md">
-              <svg width="38" height="15" viewBox="0 0 38 15" class="-mb-0.5">
-                <circle cx="19" cy="3" r="2.5" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
-                <line x1="19" y1="4" x2="6" y2="15" stroke="#f8fafc" stroke-width="1.4"/>
-                <line x1="19" y1="4" x2="32" y2="15" stroke="#f8fafc" stroke-width="1.4"/>
-              </svg>
-              <div class="bg-gradient-to-b from-green-500 to-green-600 text-white font-black text-[10px] tracking-wider px-2.5 py-0.5 rounded border-2 border-green-200 shadow-md">BUKA</div>
-            </div>
-          </div>
-
-          <!-- Laluan Kaki Lima Depan Pintu -->
-          <div class="absolute bottom-0 w-full h-6 bg-slate-400 z-0 flex shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)] border-t border-slate-500">
-            ${Array.from({length: 20}).map((_, i) => `<div class="flex-1 h-full border-r border-slate-500/30 ${i % 2 === 0 ? 'bg-slate-300' : 'bg-slate-400'}"></div>`).join('')}
-          </div>
-
-          ${state.equippedRewards.includes('plant') ? `
-          <!-- Pasu Bunga Matahari di Lantai Kelabu Kiri Pintu -->
-          <div class="absolute bottom-2 left-2 sm:left-4 z-30 pointer-events-none drop-shadow-lg">
-            <svg width="54" height="72" viewBox="0 0 54 72">
-              <path d="M27 46 L27 22" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
-              <path d="M27 38 Q16 34 15 27 Q23 28 27 36 Z" fill="#22c55e"/>
-              <path d="M27 35 Q38 31 39 24 Q31 25 27 33 Z" fill="#16a34a"/>
-              <g transform="translate(27, 17)">
-                <ellipse cx="0" cy="-11" rx="3.5" ry="6" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
-                <ellipse cx="0" cy="11" rx="3.5" ry="6" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
-                <ellipse cx="-11" cy="0" rx="6" ry="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
-                <ellipse cx="11" cy="0" rx="6" ry="3.5" fill="#facc15" stroke="#eab308" stroke-width="0.8"/>
-                <ellipse cx="-7.8" cy="-7.8" rx="3.5" ry="6" transform="rotate(-45 -7.8 -7.8)" fill="#fde047" stroke="#eab308" stroke-width="0.8"/>
-                <ellipse cx="7.8" cy="-7.8" rx="3.5" ry="6" transform="rotate(45 7.8 -7.8)" fill="#fde047" stroke="#eab308" stroke-width="0.8"/>
-                <ellipse cx="-7.8" cy="7.8" rx="3.5" ry="6" transform="rotate(45 -7.8 7.8)" fill="#fde047" stroke="#eab308" stroke-width="0.8"/>
-                <ellipse cx="7.8" cy="7.8" rx="3.5" ry="6" transform="rotate(-45 7.8 7.8)" fill="#fde047" stroke="#eab308" stroke-width="0.8"/>
-                <circle cx="0" cy="0" r="6.8" fill="#78350f" stroke="#451a03" stroke-width="1.2"/>
-                <circle cx="-2" cy="-2" r="1" fill="#b45309"/>
-                <circle cx="2" cy="-1.5" r="1" fill="#b45309"/>
-                <circle cx="0" cy="2" r="1" fill="#b45309"/>
-              </g>
-              <polygon points="15,46 39,46 35,68 19,68" fill="#d97706" stroke="#92400e" stroke-width="2"/>
-              <rect x="13" y="43" width="28" height="5" rx="2" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
-            </svg>
-          </div>` : ''}
-
-          <!-- Watak Pekedai di Hadapan Pintu -->
-          <div class="relative inline-block z-20 flex justify-center mt-16 sm:mt-20 translate-y-6 sm:translate-y-8">
-            ${Shopkeeper(null, 'w-40 h-40 sm:w-48 sm:h-48 drop-shadow-xl')}
-            <div class="absolute -top-2 sm:top-0 left-[75%] sm:left-[80%] z-30 pointer-events-none">
-              ${SpeechBubble('Mari masuk!', 'min-w-[85px] max-w-[105px] text-[11px] font-bold p-2', 'left')}
             </div>
           </div>
         </div>
 
         <!-- Butang Mula Bermain -->
-        <div class="z-20 w-full flex flex-col items-center shrink-0 mt-6 mb-4">
-          ${Button3D('MULA BERMAIN', "enableAudio(); playCorrect(); setGameState('levels');", 'green', 'w-[85%] max-w-sm text-xl py-3 rounded-full mb-2 shadow-[0_8px_20px_rgba(20,184,166,0.4)]')}
+        <div class="z-20 w-full flex flex-col items-center shrink-0 mt-3 mb-2">
+          ${Button3D('MULA BERMAIN', "enableAudio(); playCorrect(); setGameState('levels');", 'green', 'w-[85%] max-w-sm text-xl py-3 rounded-full shadow-[0_8px_20px_rgba(20,184,166,0.4)]')}
         </div>
 
         <!-- Footer Hak Cipta & Logo CelikPlay -->
-        <div class="absolute bottom-2 left-0 w-full flex items-center justify-center gap-3 px-4 z-50">
+        <div class="w-full flex items-center justify-center gap-3 px-2 pt-1 z-50 shrink-0">
           <div class="w-10 h-10 bg-white rounded-full overflow-hidden flex-shrink-0 shadow-sm border border-slate-200">
             <img src="CP1.jpg" alt="CelikPlay Logo" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/40x40/0ea5e9/ffffff?text=CP'" />
           </div>
@@ -1790,11 +1729,10 @@
       };
 
       const p4Unlocked = state.levelProgress['3C'] > 0 || isAllUnlocked;
-      const dqUnlocked = isDailyQuestUnlocked();
       syncDailyQuestDate();
-      const todayQuest = dqUnlocked ? getTodayQuestDef() : null;
-      const dqProgress = todayQuest ? Math.min(todayQuest.target, state.dailyQuest.progress || 0) : 0;
-      const dqReady = dqUnlocked && !state.dailyQuest.claimed && dqProgress >= todayQuest.target;
+      const todayQuest = getTodayQuestDef();
+      const dqProgress = Math.min(todayQuest.target, state.dailyQuest.progress || 0);
+      const dqReady = !state.dailyQuest.claimed && dqProgress >= todayQuest.target;
 
       return `
         <div class="flex flex-col items-center justify-start pt-12 sm:pt-6 pb-10 h-full px-4 space-y-3 relative z-10 w-full overflow-y-auto overflow-x-hidden bg-gradient-to-br from-yellow-100 via-pink-100 to-sky-200" style="background-image: linear-gradient(rgba(255,255,255,0.6), rgba(253,230,138,0.9)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; background-attachment: fixed;">
@@ -1838,7 +1776,7 @@
               <span class="text-2xl">⭐</span>
               <div class="text-left leading-tight">
                 <div class="text-[10px] font-bold text-slate-500 uppercase">Bintang Anda</div>
-                <div class="text-base font-black text-amber-600">${availStars} Bintang</div>
+                <div class="text-base font-black text-amber-600">${availStars} <span class="text-[10px] font-bold text-slate-400">(Jumlah: ${totalStars})</span></div>
               </div>
             </div>
             ${Button3D('Kedai Ganjaran 🎁', "setGameState('rewards')", 'pink', 'px-3 py-1.5 text-xs !shadow-[0_4px_0_theme(colors.pink.300)]')}
@@ -1851,14 +1789,6 @@
           </div>
 
           <!-- Kad Misi Hari Ini (Daily Quest) -->
-          ${!dqUnlocked ? `
-          <div class="w-full max-w-sm bg-slate-100/95 backdrop-blur border-2 border-slate-300 rounded-2xl px-3 py-2.5 shadow-sm relative z-10 flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-slate-200 flex items-center justify-center text-xl shrink-0">🔒</div>
-            <div class="text-left min-w-0">
-              <div class="text-[10px] font-black text-slate-500 uppercase tracking-wider">Misi Hari Ini</div>
-              <div class="text-[11px] font-extrabold text-slate-600 leading-tight">🔒 Selesaikan Pangkat 1 (1A &amp; 1B) dahulu untuk buka Misi Harian!</div>
-            </div>
-          </div>` : `
           <div class="w-full max-w-sm bg-white/95 backdrop-blur border-2 ${dqReady ? 'border-emerald-400 ring-2 ring-emerald-200' : 'border-purple-200'} rounded-2xl px-3 py-2.5 shadow-sm relative z-10 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 text-left min-w-0">
               <div class="w-9 h-9 rounded-xl bg-purple-100 flex items-center justify-center text-xl shrink-0">🎯</div>
@@ -1873,12 +1803,12 @@
                 ? `<button onclick="claimDailyQuest()" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-amber-400 to-amber-500 text-slate-900 font-black text-xs shadow border-b-2 border-amber-700 active:translate-y-0.5 shrink-0 animate-bounce-slight">Tuntut +3 ⭐</button>`
                 : `<span class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 font-black text-[11px] border border-slate-200 shrink-0">${dqProgress}/${todayQuest.target}</span>`
             }
-          </div>`}
+          </div>
 
           <!-- Panduan Peraturan Permainan -->
-          <div class="w-full max-w-sm bg-amber-50/95 border-2 border-amber-300 rounded-2xl px-3 py-1.5 text-center shadow-sm relative z-10">
+          <div class="w-full max-w-sm bg-amber-50/95 border-2 border-amber-300 rounded-2xl px-3 py-2 text-center shadow-sm relative z-10">
             <p class="text-[11px] font-bold text-amber-900 leading-snug">
-              💡 Dapatkan 3 Bintang di 1A untuk buka tahap seterusnya!
+              💡 Mula dengan <span class="font-black text-pink-600">Tahap 1A</span>, kemudian lengkapkan <span class="font-black text-amber-600">3 Bintang Penuh (⭐⭐⭐)</span> di 1A atau 1B untuk membuka kunci Pangkat 2, 3 & 4!
             </p>
           </div>
 
