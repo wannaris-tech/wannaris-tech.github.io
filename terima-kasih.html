@@ -85,7 +85,10 @@ src="https://www.facebook.com/tr?id=1852598395964459&ev=PageView&noscript=1"
     btnUtama.innerText = "Kembali ke Halaman Jualan";
     btnUtama.className = "btn-semula";
     btnUtama.href = "sales.html";
-  }
+
+    } else if (urlParams.indexOf("paid%5d=true") > -1 || urlParams.indexOf("paid]=true") > -1) {
+        fbq('track', 'Purchase', {value: 29.90, currency: 'MYR'});
+    }
 </script>
 
 </body>
