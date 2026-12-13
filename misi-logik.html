@@ -4,127 +4,136 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Misi Logik &amp; Memori – CelikPlay</title>
-  <title>Misi Logik &amp; Memori – CelikPlay</title>
-  <style>
-    @font-face {
-      font-family: 'Bubblegum Sans';
-      font-style: normal;
-      font-weight: 400;
-      src: url(https://gstatic.com) format('truetype');
-    }
-    @font-face {
-      font-family: 'Fredoka';
-      font-style: normal;
-      font-weight: 400;
-      font-stretch: normal;
-      src: url(https://gstatic.com) format('truetype');
-    }
-    @font-face {
-      font-family: 'Fredoka';
-      font-style: normal;
-      font-weight: 500;
-      font-stretch: normal;
-      src: url(https://gstatic.com) format('truetype');
-    }
-    @font-face {
-      font-family: 'Fredoka';
-      font-style: normal;
-      font-weight: 600;
-      font-stretch: normal;
-      src: url(https://gstatic.com) format('truetype');
-    }
-    @font-face {
-      font-family: 'Fredoka';
-      font-style: normal;
-      font-weight: 700;
-      font-stretch: normal;
-      src: url(https://gstatic.com) format('truetype');
-    }
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-    body { margin: 0; font-family: 'Fredoka', sans-serif; background: linear-gradient(180deg, #5b46e8, #3828a8); min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #2c2a4a; overflow-x: hidden; }
+    body { margin: 0; font-family: 'Fredoka', 'Comic Sans MS', sans-serif; background: linear-gradient(180deg, #5b46e8, #3828a8); min-height: 100vh; display: flex; justify-content: center; align-items: center; color: #2c2a4a; overflow-x: hidden; }
     .hidden { display: none !important; }
-    .splash { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #dff0ff, #c8e4ff); z-index: 99; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 28px 20px 18px; text-align: center; }
-    .splash-mid { margin: auto 0; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 340px; }
-    .splash-logo { width: 135px; height: 135px; object-fit: contain; border-radius: 50%; background: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.15); margin-bottom: 14px; }
-    .splash-title { font-family: 'Bubblegum Sans', cursive; font-size: 2.2rem; line-height: 1.1; color: #2463d1; margin: 0 0 4px; }
-    .splash-sub { font-size: 1rem; font-weight: 600; color: #d94c7a; margin: 0 0 16px; }
-    .name-input { width: 100%; padding: 12px 16px; border-radius: 16px; border: 3px solid #9ec5fe; font-family: 'Fredoka', sans-serif; font-size: 1.1rem; font-weight: 600; text-align: center; color: #2c2a4a; margin-bottom: 14px; outline: none; user-select: text; }
-    .btn-play { width: 100%; background: #ffd13b; color: #2c2a4a; border: none; border-radius: 50px; padding: 14px 24px; font-family: 'Fredoka', sans-serif; font-size: 1.25rem; font-weight: 700; cursor: pointer; box-shadow: 0 5px 0 #d9a800; }
+    .splash { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #dff0ff, #c8e4ff); z-index: 99; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 24px 18px 16px; text-align: center; }
+    .splash-mid { margin: auto 0; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 350px; }
+    .splash-logo { width: 104px; height: 104px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; border-radius: 50%; background: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.15); margin-bottom: 10px; }
+    .splash-title { font-family: 'Bubblegum Sans', 'Fredoka', cursive, sans-serif; font-size: 2rem; line-height: 1.1; color: #2463d1; margin: 0 0 4px; }
+    .splash-sub { font-size: 0.95rem; font-weight: 600; color: #d94c7a; margin: 0 0 12px; }
+    .name-input { width: 100%; padding: 11px 14px; border-radius: 16px; border: 3px solid #9ec5fe; font-family: inherit; font-size: 1.05rem; font-weight: 600; text-align: center; color: #2c2a4a; margin-bottom: 6px; outline: none; user-select: text; background: #fff; }
+    .name-input::placeholder { color: #8fa4c4; opacity: 0.58; font-weight: 500; }
+    .name-input.req-err { border-color: #e74c3c; background: #fff5f5; animation: shake 0.35s ease; }
+    .req-msg { width: 100%; min-height: 18px; font-size: 0.78rem; font-weight: 700; color: #c0392b; margin-bottom: 8px; }
+    .splash-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .btn-play { width: 100%; background: #ffd13b; color: #2c2a4a; border: none; border-radius: 50px; padding: 12px 20px; font-family: inherit; font-size: 1.12rem; font-weight: 700; cursor: pointer; box-shadow: 0 5px 0 #d9a800; }
     .btn-play:active { transform: translateY(3px); box-shadow: 0 2px 0 #d9a800; }
-    .save-badge { background: rgba(255,255,255,0.85); color: #168045; font-size: 0.8rem; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-top: 12px; }
-    .copy { font-size: 0.7rem; color: #5e6d82; line-height: 1.35; max-width: 340px; }
-    .wrap { width: 100%; max-width: 430px; min-height: 100vh; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
-    .top { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.28); padding: 8px 12px; border-radius: 18px; color: #fff; font-weight: 600; font-size: 0.85rem; }
-    .btn-back { background: rgba(255,255,255,0.2); color: #fff; text-decoration: none; padding: 5px 10px; border-radius: 10px; }
-    .rank-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.16); color: #fff; padding: 6px 12px; border-radius: 14px; margin-top: 6px; font-size: 0.8rem; font-weight: 600; }
-    .banner { background: #ffd13b; font-weight: 700; text-align: center; padding: 8px 12px; border-radius: 50px; margin: 8px 0; box-shadow: 0 4px 0 #d4a300; font-size: 0.94rem; }
-    .card { background: #fffdf7; border-radius: 24px; padding: 15px; box-shadow: 0 9px 0 rgba(24,15,82,0.35); flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #eceaf8; padding: 4px; border-radius: 14px; margin-bottom: 10px; }
-    .tab { border: none; padding: 8px; border-radius: 10px; font-family: 'Fredoka', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; background: transparent; color: #6c6a8a; }
+    .btn-secondary-splash { width: 100%; background: #ffffff; color: #2463d1; border: 2.5px solid #9ec5fe; border-radius: 50px; padding: 10px 18px; font-family: inherit; font-size: 0.98rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #b6d4fe; }
+    .btn-secondary-splash:active { transform: translateY(2px); box-shadow: 0 2px 0 #b6d4fe; }
+    .save-badge { background: rgba(255,255,255,0.88); color: #168045; font-size: 0.78rem; font-weight: 600; padding: 5px 12px; border-radius: 20px; margin-top: 10px; }
+    .copy { font-size: 0.68rem; color: #5e6d82; line-height: 1.35; max-width: 350px; }
+    .wrap { width: 100%; max-width: 435px; min-height: 100vh; padding: 11px; display: flex; flex-direction: column; justify-content: space-between; }
+    .top { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.28); padding: 7px 11px; border-radius: 18px; color: #fff; font-weight: 600; font-size: 0.82rem; gap: 6px; }
+    .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn-back { background: rgba(255,255,255,0.2); color: #fff; border: none; padding: 5px 9px; border-radius: 10px; font-family: inherit; font-weight: 600; font-size: 0.78rem; cursor: pointer; }
+    .btn-switch { background: #ffd13b; color: #2c2a4a; border: none; padding: 4px 8px; border-radius: 9px; font-family: inherit; font-weight: 700; font-size: 0.74rem; cursor: pointer; }
+    .rank-bar { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.16); color: #fff; padding: 6px 12px; border-radius: 14px; margin-top: 6px; font-size: 0.78rem; font-weight: 600; }
+    .banner { background: #ffd13b; font-weight: 700; text-align: center; padding: 7px 12px; border-radius: 50px; margin: 7px 0; box-shadow: 0 4px 0 #d4a300; font-size: 0.9rem; }
+    .card { background: #fffdf7; border-radius: 24px; padding: 14px; box-shadow: 0 9px 0 rgba(24,15,82,0.35); flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #eceaf8; padding: 4px; border-radius: 14px; margin-bottom: 9px; }
+    .tab { border: none; padding: 8px; border-radius: 10px; font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; background: transparent; color: #6c6a8a; }
     .tab.active { background: #fff; color: #5b46e8; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 5px; flex-wrap: wrap; }
-    .m-tag { background: #e3f7ec; color: #168045; font-weight: 700; font-size: 0.78rem; padding: 4px 9px; border-radius: 8px; }
-    .btn-sm { background: #f0effa; border: none; border-radius: 8px; padding: 5px 9px; font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.78rem; cursor: pointer; color: #2c2a4a; }
-    h2 { font-size: 1.22rem; margin: 3px 0; }
-    p.desc { font-size: 0.84rem; color: #6c6a8a; margin: 0 0 8px; line-height: 1.35; }
-    .board-box { background: #fff7df; border: 2px solid #ffd13b; border-radius: 14px; padding: 10px; margin-bottom: 10px; }
-    .board-title { font-size: 0.85rem; font-weight: 700; color: #b78500; margin-bottom: 6px; display: flex; justify-content: space-between; }
-    .board-row { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 3px 6px; border-radius: 6px; }
-    .mem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 12px; }
-    .pad { height: 90px; border-radius: 20px; border: none; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: 'Fredoka', sans-serif; font-size: 1.02rem; font-weight: 600; color: #fff; transition: 0.12s; }
-    .pad span { font-size: 1.9rem; margin-bottom: 2px; }
+    .m-tag { background: #e3f7ec; color: #168045; font-weight: 700; font-size: 0.76rem; padding: 4px 9px; border-radius: 8px; }
+    .m-head-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+    .btn-sm { background: #f0effa; border: none; border-radius: 8px; padding: 5px 8px; font-family: inherit; font-weight: 600; font-size: 0.74rem; cursor: pointer; color: #2c2a4a; }
+    .btn-hint { background: #fff0c2; border: 1.5px solid #f1c40f; border-radius: 8px; padding: 5px 8px; font-family: inherit; font-weight: 700; font-size: 0.74rem; cursor: pointer; color: #8a5a00; }
+    .diff-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    .diff-btn { border: 2px solid #e2dff5; background: #f7f6fc; color: #5e5b7d; border-radius: 10px; padding: 6px 3px; font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .diff-btn.active { border-color: #5b46e8; background: #eeebff; color: #3828a8; box-shadow: 0 2px 0 #cfc9fa; }
+    .diff-btn.locked-diff { background: #ecebf3; border-color: #d3d0e6; color: #8c89a6; opacity: 0.85; }
+    .diff-btn small { font-size: 0.6rem; font-weight: 600; opacity: 0.88; }
+    h2 { font-size: 1.15rem; margin: 2px 0; }
+    p.desc { font-size: 0.82rem; color: #6c6a8a; margin: 0 0 7px; line-height: 1.32; }
+    .panel-box { background: #fff7df; border: 2px solid #ffd13b; border-radius: 14px; padding: 10px; margin-bottom: 9px; }
+    .panel-title { font-size: 0.84rem; font-weight: 700; color: #9c6f00; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .board-row { display: flex; justify-content: space-between; font-size: 0.8rem; padding: 4px 6px; border-radius: 6px; background: rgba(255,255,255,0.65); margin-bottom: 3px; }
+    .board-row.me { border: 1.5px solid #5b46e8; background: #eeebff; }
+
+    /* PETA PERJALANAN BERBENTUK JALAN BERLIKU */
+    .road-wrap { position: relative; background: linear-gradient(180deg, #b8f2a6 0%, #8be076 100%); border-radius: 14px; padding: 8px 6px; max-height: 235px; overflow-y: auto; border: 2px solid #5ec248; }
+    .road-canvas { position: relative; width: 100%; height: 630px; }
+    .road-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+    .road-decor { position: absolute; font-size: 1.15rem; pointer-events: none; opacity: 0.9; }
+    .road-stop { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; background: #ffd13b; color: #2c2a4a; font-family: inherit; font-weight: 700; font-size: 0.72rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; box-shadow: 0 4px 0 rgba(0,0,0,0.22); z-index: 4; transition: transform 0.15s; }
+    .road-stop:active:not(:disabled) { transform: translate(-50%, -50%) scale(0.94); }
+    .road-stop.done { background: #2ecc71; color: #fff; box-shadow: 0 4px 0 #1e8449; }
+    .road-stop.current { background: #ff9f1a; color: #fff; box-shadow: 0 0 0 4px rgba(255, 209, 59, 0.75), 0 4px 0 #cc7a00; animation: pulseNode 1.4s infinite; }
+    .road-stop.locked { background: #95a5a6; color: #ecf0f1; border-color: #dcdde1; box-shadow: 0 3px 0 #718093; cursor: not-allowed; }
+    .road-flag { position: absolute; transform: translate(-50%, -100%); font-size: 1.25rem; z-index: 5; pointer-events: none; }
+    @keyframes pulseNode { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.1); } }
+
+    .mem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 5px 0 10px; }
+    .pad { height: 84px; border-radius: 20px; border: none; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: inherit; font-size: 0.98rem; font-weight: 600; color: #fff; transition: 0.12s; }
+    .pad span { font-size: 1.8rem; margin-bottom: 2px; }
     .pad:active, .pad.lit { transform: translateY(3px) scale(1.04); filter: brightness(1.32); }
-    .dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; min-height: 16px; }
-    .dot { width: 14px; height: 14px; border-radius: 50%; background: #e0def0; }
+    .dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; min-height: 15px; }
+    .dot { width: 13px; height: 13px; border-radius: 50%; background: #e0def0; }
 
     /* PENTAS ANIMASI MISI LOGIK */
-    .stage { position: relative; height: 118px; border-radius: 18px; overflow: hidden; border: 2.5px solid #b5dff7; margin-bottom: 10px; background: linear-gradient(180deg, #cbeeff 0%, #e6f7ff 66%, #68c947 66%, #52b033 100%); }
+    .stage { position: relative; height: 108px; border-radius: 18px; overflow: hidden; border: 2.5px solid #b5dff7; margin-bottom: 8px; background: linear-gradient(180deg, #cbeeff 0%, #e6f7ff 66%, #68c947 66%, #52b033 100%); }
     .stage.space { background: linear-gradient(180deg, #12183b 0%, #273475 72%, #596275 72%, #3d4454 100%); border-color: #4b5bb5; }
-    .stage-actor { position: absolute; bottom: 26px; left: 22px; font-size: 2.25rem; z-index: 5; transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1); }
-    .stage-mid { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 2.1rem; z-index: 4; transition: all 0.7s ease; }
-    .stage-goal { position: absolute; bottom: 26px; right: 22px; font-size: 2.15rem; z-index: 4; transition: transform 0.5s ease; }
-    .stage-bridge { position: absolute; bottom: 18px; left: 50%; width: 78px; height: 10px; background: #d35400; border-radius: 4px; transform-origin: left center; transform: translateX(-50%) rotate(-48deg); transition: transform 0.65s ease; z-index: 3; }
+    .stage-actor { position: absolute; bottom: 24px; left: 20px; font-size: 2.15rem; z-index: 5; display: inline-block; transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1); }
+    .stage-actor.face-right { transform: scaleX(-1); }
+    .stage-mid { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 2rem; z-index: 4; transition: all 0.7s ease; }
+    .stage-goal { position: absolute; bottom: 24px; right: 20px; font-size: 2.05rem; z-index: 4; transition: transform 0.5s ease; }
+    .stage-bridge { position: absolute; bottom: 16px; left: 50%; width: 78px; height: 10px; background: #d35400; border-radius: 4px; transform-origin: left center; transform: translateX(-50%) rotate(-48deg); transition: transform 0.65s ease; z-index: 3; }
     .stage-bridge.down { transform: translateX(-50%) rotate(0deg); }
-    .stage-river { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 84px; height: 24px; background: #2980b9; z-index: 2; }
-    .stage-hint { position: absolute; top: 7px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.92); padding: 3px 10px; border-radius: 10px; font-size: 0.76rem; font-weight: 600; white-space: nowrap; z-index: 10; color: #2c2a4a; }
+    .stage-river { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 84px; height: 22px; background: #2980b9; z-index: 2; }
+    .stage-hint { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.92); padding: 3px 10px; border-radius: 10px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; z-index: 10; color: #2c2a4a; }
 
     /* KELAS PERGERAKAN ANIMASI */
     .anim-cross { transform: translateX(225px) !important; }
-    .anim-fly { transform: translateY(-95px) scale(1.15) !important; }
+    .stage-actor.face-right.anim-cross { transform: translateX(225px) scaleX(-1) !important; }
+    .anim-fly { transform: translateY(-90px) scale(1.15) !important; }
     .anim-grow { transform: translateX(-50%) scale(1.45) translateY(-6px) !important; }
-    .anim-bounce { animation: hop 0.45s ease 3; }
     .anim-shake { animation: shake 0.4s ease; }
-    @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
     @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
 
-    .lbl { font-size: 0.8rem; font-weight: 600; color: #6c6a8a; margin-bottom: 5px; }
-    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
-    .slot { height: 64px; border: 2.5px dashed #b8b5d4; border-radius: 14px; background: #f7f6fc; display: flex; flex-direction: column; justify-content: center; align-items: center; font-weight: 600; color: #9e9bc0; cursor: pointer; font-size: 0.82rem; padding: 3px; text-align: center; }
-    .slot.filled { border-style: solid; border-color: #5b46e8; background: #eeebff; color: #2c2a4a; font-size: 0.72rem; box-shadow: 0 3px 0 #cfc9fa; }
-    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
-    .acard { background: #fff; border: 2px solid #dcd9f0; border-radius: 14px; padding: 8px 6px; cursor: pointer; box-shadow: 0 4px 0 #dcd9f0; display: flex; align-items: center; justify-content: center; gap: 7px; font-family: 'Fredoka', sans-serif; }
+    .lbl { font-size: 0.78rem; font-weight: 600; color: #6c6a8a; margin-bottom: 4px; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .slots.slots-4 { grid-template-columns: repeat(4, 1fr); }
+    .slots.slots-5 { grid-template-columns: repeat(5, 1fr); }
+    .slot { height: 56px; border: 2.5px dashed #b8b5d4; border-radius: 13px; background: #f7f6fc; display: flex; flex-direction: column; justify-content: center; align-items: center; font-weight: 600; color: #9e9bc0; cursor: pointer; font-size: 0.74rem; padding: 2px; text-align: center; }
+    .slot.filled { border-style: solid; border-color: #5b46e8; background: #eeebff; color: #2c2a4a; font-size: 0.66rem; box-shadow: 0 3px 0 #cfc9fa; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 9px; }
+    .acard { background: #fff; border: 2px solid #dcd9f0; border-radius: 14px; padding: 7px 6px; cursor: pointer; box-shadow: 0 4px 0 #dcd9f0; display: flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; }
     .acard:active { transform: translateY(2px); box-shadow: 0 1px 0 #dcd9f0; }
-    .acard b { font-size: 1.45rem; font-weight: normal; }
-    .acard small { font-size: 0.8rem; font-weight: 600; text-align: left; line-height: 1.2; color: #2c2a4a; }
-    .btn-go { width: 100%; padding: 12px; border: none; border-radius: 14px; background: #2ecc71; color: #fff; font-family: 'Fredoka', sans-serif; font-size: 1.05rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #1e8449; }
+    .acard b { font-size: 1.35rem; font-weight: normal; }
+    .acard small { font-size: 0.76rem; font-weight: 600; text-align: left; line-height: 1.15; color: #2c2a4a; }
+    .btn-go { width: 100%; padding: 11px; border: none; border-radius: 14px; background: #2ecc71; color: #fff; font-family: inherit; font-size: 1.02rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #1e8449; }
     .btn-go:disabled { background: #b8b5d4; box-shadow: 0 4px 0 #9592b5; }
-    .fb { margin-top: 8px; padding: 8px; border-radius: 10px; text-align: center; font-weight: 600; font-size: 0.84rem; }
+    .fb { margin-top: 7px; padding: 7px; border-radius: 10px; text-align: center; font-weight: 600; font-size: 0.8rem; }
     .ok { background: #d4f8e3; color: #13733e; } .err { background: #ffe2e0; color: #b52b24; }
     .foot { text-align: center; color: rgba(255,255,255,0.75); font-size: 0.68rem; margin-top: 6px; }
+
+    /* BUNGA API & KONFETI */
     .confetti { position: fixed; top: -12px; width: 10px; height: 10px; border-radius: 2px; z-index: 150; pointer-events: none; animation: fall 1.8s linear forwards; }
     @keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: 0; } }
-</style>
+    .firework-spark { position: fixed; width: 10px; height: 10px; border-radius: 50%; z-index: 160; pointer-events: none; box-shadow: 0 0 10px currentColor, 0 0 18px currentColor; animation: sparkBurst 1.25s ease-out forwards; }
+    @keyframes sparkBurst {
+      0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25); opacity: 0; }
+    }
+  </style>
 </head>
 <body>
 
 <div class="splash" id="splash">
   <div class="splash-mid">
-    <img src="logo.png" alt="CelikPlay" class="splash-logo" onerror="this.style.display='none'">
+    <div class="splash-logo" aria-hidden="true">🧠</div>
     <h1 class="splash-title">Misi Logik<br>&amp; Memori</h1>
     <p class="splash-sub">Cabaran Minda Anak &amp; Keluarga</p>
-    <input type="text" id="playerNameInput" class="name-input" placeholder="Taip nama pemain (cth: Aisyah)" maxlength="16" />
-    <button type="button" class="btn-play" id="btnStartMain" onclick="startApp()">Jom Main! 🚀</button>
+    <input type="text" id="playerNameInput" class="name-input" placeholder="Sila letak nama...." maxlength="16" autocomplete="off" />
+    <div class="req-msg" id="reqMsg"></div>
+    <div class="splash-actions">
+      <button type="button" class="btn-play" id="btnStartMain">Jom Main! 🚀</button>
+      <button type="button" class="btn-secondary-splash hidden" id="btnContinueOld">▶️ Sambung Nama Lama</button>
+      <button type="button" class="btn-secondary-splash" id="btnNewUser">➕ Nama User Baharu</button>
+    </div>
     <div class="save-badge" id="saveInfo">💾 Nama &amp; poin disimpan automatik</div>
   </div>
   <div class="copy">
@@ -136,8 +145,12 @@
 <div class="wrap">
   <div>
     <div class="top">
-      <a href="promo.html" class="btn-back">← Utama</a>
-      <div>👤 <span id="playerBadge">Pemain</span> &nbsp;|&nbsp; 🏆 <span id="pts">0</span> Poin</div>
+      <button type="button" class="btn-back" id="btnBackSplash">← Utama</button>
+      <div class="top-right">
+        <span>👤 <span id="playerBadge">-</span></span>
+        <span>🏆 <span id="pts">0</span></span>
+        <button type="button" class="btn-switch" id="btnSwitchUser">Tukar User</button>
+      </div>
     </div>
     <div class="rank-bar">
       <span id="rankTitle">🏅 Tunas Pintar</span>
@@ -148,45 +161,76 @@
 
   <div class="card">
     <div class="tabs">
-      <button type="button" class="tab active" id="tMem" onclick="setTab('mem')">🎨 Misi Memori</button>
-      <button type="button" class="tab" id="tLog" onclick="setTab('log')">🌉 Misi Logik</button>
+      <button type="button" class="tab active" id="tMem">🎨 Misi Memori</button>
+      <button type="button" class="tab" id="tLog">🌉 Misi Logik</button>
     </div>
 
+    <!-- MODUL MEMORI -->
     <div id="secMem">
       <div class="m-head">
-        <span class="m-tag" id="mTag">Level 1 • Tema Buah</span>
-        <div>
-          <button type="button" class="btn-sm" onclick="toggleBoard()">🏆 Top 5</button>
-          <button type="button" class="btn-sm" onclick="replayMem()">🔁 Ulang</button>
+        <span class="m-tag" id="mTag">Level 1/15 • Mudah • Tema Buah</span>
+        <div class="m-head-actions">
+          <button type="button" class="btn-sm" id="btnToggleMap">🛣️ Peta Jalan</button>
+          <button type="button" class="btn-sm" id="btnToggleBoard">🏆 Top 5</button>
+          <button type="button" class="btn-sm" id="btnReplayMem">🔁 Ulang</button>
         </div>
       </div>
 
-      <div class="board-box hidden" id="boardBox">
-        <div class="board-title"><span>🏆 Rekod Poin Tertinggi</span><span onclick="toggleBoard()" style="cursor:pointer">✖</span></div>
+      <div class="diff-bar" id="memDiffBar">
+        <button type="button" class="diff-btn active" id="mDiff-easy">🌱 Mudah<small>15 Level</small></button>
+        <button type="button" class="diff-btn" id="mDiff-medium">⚡ Sederhana<small id="mSub-medium">🔒 15 Level</small></button>
+        <button type="button" class="diff-btn" id="mDiff-hard">🔥 Susah<small id="mSub-hard">🔒 15 Level</small></button>
+        <button type="button" class="diff-btn" id="mDiff-time">⏱️ Masa<small>Tanpa Level</small></button>
+      </div>
+
+      <div class="panel-box hidden" id="mapBox">
+        <div class="panel-title"><span id="mapBoxTitle">🛣️ Peta Perjalanan • Mudah</span><span id="closeMap" style="cursor:pointer">✖</span></div>
+        <div class="road-wrap" id="roadWrap">
+          <div class="road-canvas" id="roadCanvas"></div>
+        </div>
+      </div>
+
+      <div class="panel-box hidden" id="boardBox">
+        <div class="panel-title"><span>🏆 Rekod Poin Tertinggi</span><span id="closeBoard" style="cursor:pointer">✖</span></div>
         <div id="boardList">Belum ada rekod.</div>
       </div>
 
       <h2>Ingat Susunan Corak!</h2>
-      <p class="desc">Warna &amp; ikon bertukar mengikut tahap. Tekan butang hijau untuk mula!</p>
+      <p class="desc" id="memDesc">Selesaikan 15 Level Mudah untuk membuka Sederhana, dan tamatkan Sederhana untuk membuka Susah!</p>
       <div class="mem-grid">
-        <button type="button" class="pad" id="p0" onclick="tapPad(0)"><span id="ic0">🍎</span><b id="lb0">Epal</b></button>
-        <button type="button" class="pad" id="p1" onclick="tapPad(1)"><span id="ic1">🫐</span><b id="lb1">Beri</b></button>
-        <button type="button" class="pad" id="p2" onclick="tapPad(2)"><span id="ic2">🍌</span><b id="lb2">Pisang</b></button>
-        <button type="button" class="pad" id="p3" onclick="tapPad(3)"><span id="ic3">🥝</span><b id="lb3">Kiwi</b></button>
+        <button type="button" class="pad" id="p0"><span id="ic0">🍎</span><b id="lb0">Epal</b></button>
+        <button type="button" class="pad" id="p1"><span id="ic1">🫐</span><b id="lb1">Beri</b></button>
+        <button type="button" class="pad" id="p2"><span id="ic2">🍌</span><b id="lb2">Pisang</b></button>
+        <button type="button" class="pad" id="p3"><span id="ic3">🥝</span><b id="lb3">Kiwi</b></button>
       </div>
       <div class="dots" id="dots"></div>
-      <button type="button" class="btn-go" id="btnMem" onclick="startMem()">▶️ Mula Level 1</button>
+      <button type="button" class="btn-go" id="btnMem">▶️ Mula Level 1 (Mudah)</button>
       <div class="fb hidden" id="fbMem"></div>
     </div>
 
+    <!-- MODUL LOGIK -->
     <div id="secLog" class="hidden">
-      <div class="m-head"><span class="m-tag" id="lTag">Misi Logik 1/16</span><button type="button" class="btn-sm" onclick="clearSlots()">🗑️ Padam</button></div>
+      <div class="m-head">
+        <span class="m-tag" id="lTag">Misi Logik 1/16 • Mudah</span>
+        <div class="m-head-actions">
+          <button type="button" class="btn-hint" id="btnUseHint">💡 Hint (-25)</button>
+          <button type="button" class="btn-sm" id="btnClearSlots">🗑️ Padam</button>
+        </div>
+      </div>
+
+      <div class="diff-bar" id="logDiffBar">
+        <button type="button" class="diff-btn active" id="lDiff-easy">🌱 Mudah<small>3 langkah</small></button>
+        <button type="button" class="diff-btn" id="lDiff-medium">⚡ Sederhana<small id="lSub-medium">🔒 4 langkah</small></button>
+        <button type="button" class="diff-btn" id="lDiff-hard">🔥 Susah<small id="lSub-hard">🔒 5 langkah</small></button>
+        <button type="button" class="diff-btn" id="lDiff-time">⏱️ Masa<small id="lSub-time">🔒 +50 Poin</small></button>
+      </div>
+
       <h2 id="lTitle">Jambatan Angkat Sungai</h2>
-      <p class="desc" id="lDesc">Susun 3 langkah untuk turunkan jambatan dan seberang sungai.</p>
+      <p class="desc" id="lDesc">Susun langkah dengan betul untuk selesaikan misi.</p>
 
       <div class="stage" id="animStage">
-        <div class="stage-hint" id="sHint">Jambatan masih terangkat!</div>
-        <div class="stage-actor" id="stActor">🚗</div>
+        <div class="stage-hint" id="sHint">Misi 1 • Fikir susunan langkah!</div>
+        <div class="stage-actor face-right" id="stActor">🚗</div>
         <div class="stage-mid" id="stMid">🚧</div>
         <div class="stage-bridge" id="stBridge"></div>
         <div class="stage-river" id="stRiver"></div>
@@ -195,9 +239,9 @@
 
       <div class="lbl">Rancangan saya (tekan kotak untuk buang):</div>
       <div class="slots" id="slots"></div>
-      <div class="lbl">Pilih 3 kad tindakan di bawah:</div>
+      <div class="lbl" id="cardsLbl">Pilih kad tindakan di bawah:</div>
       <div class="cards" id="cards"></div>
-      <button type="button" class="btn-go" id="btnRun" onclick="runPlan()">🚀 Jalankan Rancangan</button>
+      <button type="button" class="btn-go" id="btnRun">🚀 Jalankan Rancangan</button>
       <div class="fb hidden" id="fbLog"></div>
     </div>
   </div>
@@ -205,381 +249,1179 @@
 </div>
 
 <script>
+const STORAGE_KEY = 'celikplay_pro_v9';
+const LEVELS_PER_TIER = 15;
+const LOG_TIME_SECONDS = 30;
+const MEM_TIME_SECONDS = 35;
+const HINT_PENALTY = 25;
 let ctx = null;
+let logTimeInterval = null;
+let logTimeLeft = LOG_TIME_SECONDS;
+let memTimeInterval = null;
+let memTimeLeft = MEM_TIME_SECONDS;
+let memTimeThemeIdx = 0;
+
 function tone(f, d, t) {
-d = d || 0.18; t = t || 'sine';
-try {
-if (!ctx) {
-const AC = window.AudioContext || window.webkitAudioContext;
-if (AC) ctx = new AC();
+  d = d || 0.18; t = t || 'sine';
+  try {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
+    }
+    if (!ctx) return;
+    if (ctx.state === 'suspended') ctx.resume();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = t; o.frequency.value = f;
+    g.gain.setValueAtTime(0.18, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d);
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + d);
+  } catch (e) {}
 }
-if (!ctx) return;
-if (ctx.state === 'suspended') ctx.resume();
-const o = ctx.createOscillator(), g = ctx.createGain();
-o.type = t; o.frequency.value = f;
-g.gain.setValueAtTime(0.18, ctx.currentTime);
-g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d);
-o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + d);
-} catch (e) {}
-}
+
 function burstConfetti() {
-const colors = new Array('#ff5e57', '#ffd13b', '#2ecc71', '#3498db', '#ff9ff3');
-for (let i = 0; i < 28; i++) {
-const el = document.createElement('div');
-el.className = 'confetti';
-el.style.left = Math.floor(Math.random() * 100) + 'vw';
-el.style.background = colors.at(i % colors.length);
-el.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
-document.body.appendChild(el);
-setTimeout(function() { el.remove(); }, 2100);
+  const colors = ['#ff5e57', '#ffd13b', '#2ecc71', '#3498db', '#ff9ff3'];
+  for (let i = 0; i < 28; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.floor(Math.random() * 100) + 'vw';
+    el.style.background = colors[i % colors.length];
+    el.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
+    document.body.appendChild(el);
+    setTimeout(function() { el.remove(); }, 2100);
+  }
 }
+
+function launchFireworks() {
+  burstConfetti();
+  const centers = [
+    { x: 24, y: 28 }, { x: 76, y: 25 }, { x: 50, y: 36 },
+    { x: 32, y: 52 }, { x: 68, y: 48 }
+  ];
+  const palette = ['#ff3838', '#ffd13b', '#2ecc71', '#18dcff', '#ff9ff3', '#ffa502'];
+  centers.forEach(function(c, bIdx) {
+    setTimeout(function() {
+      for (let k = 0; k < 18; k++) {
+        const angle = (Math.PI * 2 * k) / 18;
+        const dist = 65 + Math.random() * 65;
+        const dx = Math.cos(angle) * dist + 'px';
+        const dy = Math.sin(angle) * dist + 'px';
+        const sp = document.createElement('div');
+        sp.className = 'firework-spark';
+        sp.style.left = c.x + 'vw';
+        sp.style.top = c.y + 'vh';
+        sp.style.color = palette[(bIdx + k) % palette.length];
+        sp.style.background = palette[(bIdx + k) % palette.length];
+        sp.style.setProperty('--dx', dx);
+        sp.style.setProperty('--dy', dy);
+        document.body.appendChild(sp);
+        setTimeout(function() { sp.remove(); }, 1300);
+      }
+      tone(659.25 + bIdx * 65, 0.14, 'triangle');
+    }, bIdx * 220);
+  });
 }
-let playerName = 'Adik Pintar';
-let points = 0;
-let memLevel = 1;
-let lIdx = 0;
-let leaderboard = new Array();
-const themes = new Array(
-{ name: 'Tema Buah', items: new Array({ic:'🍎',lb:'Epal',bg:'#ff5e57',sh:'#c0392b',tc:'#fff'},{ic:'🫐',lb:'Beri',bg:'#3498db',sh:'#21618c',tc:'#fff'},{ic:'🍌',lb:'Pisang',bg:'#f1c40f',sh:'#b7950b',tc:'#2c2a4a'},{ic:'🥝',lb:'Kiwi',bg:'#2ecc71',sh:'#1e8449',tc:'#fff'}) },
-{ name: 'Tema Haiwan', items: new Array({ic:'🦊',lb:'Musang',bg:'#ff793f',sh:'#cd6133',tc:'#fff'},{ic:'🐳',lb:'Paus',bg:'#22a6b3',sh:'#130f40',tc:'#fff'},{ic:'🐤',lb:'Anak Ayam',bg:'#f9ca24',sh:'#f0932b',tc:'#2c2a4a'},{ic:'🐸',lb:'Katak',bg:'#6ab04c',sh:'#487eb0',tc:'#fff'}) },
-{ name: 'Tema Angkasa', items: new Array({ic:'🚀',lb:'Roket',bg:'#eb4d4b',sh:'#b33939',tc:'#fff'},{ic:'🛸',lb:'UFO',bg:'#686de0',sh:'#4834d4',tc:'#fff'},{ic:'🌟',lb:'Bintang',bg:'#f6e58d',sh:'#f0932b',tc:'#2c2a4a'},{ic:'👽',lb:'Alien',bg:'#20bf6b',sh:'#0fb9b1',tc:'#fff'}) },
-{ name: 'Tema Kenderaan', items: new Array({ic:'🚒',lb:'Bomba',bg:'#e55039',sh:'#b71540',tc:'#fff'},{ic:'🚓',lb:'Polis',bg:'#1e3799',sh:'#0c2461',tc:'#fff'},{ic:'🚕',lb:'Teksi',bg:'#fad390',sh:'#e58e26',tc:'#2c2a4a'},{ic:'🚜',lb:'Traktor',bg:'#38ada9',sh:'#079992',tc:'#fff'}) },
-{ name: 'Tema Permata', items: new Array({ic:'❤️',lb:'Delima',bg:'#fc5c65',sh:'#eb3b5a',tc:'#fff'},{ic:'💎',lb:'Berlian',bg:'#45aaf2',sh:'#2d98da',tc:'#fff'},{ic:'👑',lb:'Mahkota',bg:'#fed330',sh:'#f7b731',tc:'#2c2a4a'},{ic:'🍀',lb:'Zamrud',bg:'#26de81',sh:'#20bf6b',tc:'#fff'}) }
-);
+
+let currentUser = '';
+let lastSavedUser = '';
+let usersData = {};
+let memDiff = 'easy';
+let logDiff = 'easy';
+
+const themes = [
+  { name: 'Tema Buah', items: [{ic:'🍎',lb:'Epal',bg:'#ff5e57',sh:'#c0392b',tc:'#fff'},{ic:'🫐',lb:'Beri',bg:'#3498db',sh:'#21618c',tc:'#fff'},{ic:'🍌',lb:'Pisang',bg:'#f1c40f',sh:'#b7950b',tc:'#2c2a4a'},{ic:'🥝',lb:'Kiwi',bg:'#2ecc71',sh:'#1e8449',tc:'#fff'}] },
+  { name: 'Tema Haiwan', items: [{ic:'🦊',lb:'Musang',bg:'#ff793f',sh:'#cd6133',tc:'#fff'},{ic:'🐳',lb:'Paus',bg:'#22a6b3',sh:'#130f40',tc:'#fff'},{ic:'🐤',lb:'Anak Ayam',bg:'#f9ca24',sh:'#f0932b',tc:'#2c2a4a'},{ic:'🐸',lb:'Katak',bg:'#6ab04c',sh:'#487eb0',tc:'#fff'}] },
+  { name: 'Tema Angkasa', items: [{ic:'🚀',lb:'Roket',bg:'#eb4d4b',sh:'#b33939',tc:'#fff'},{ic:'🛸',lb:'UFO',bg:'#686de0',sh:'#4834d4',tc:'#fff'},{ic:'🌟',lb:'Bintang',bg:'#f6e58d',sh:'#f0932b',tc:'#2c2a4a'},{ic:'👽',lb:'Alien',bg:'#20bf6b',sh:'#0fb9b1',tc:'#fff'}] },
+  { name: 'Tema Kenderaan', items: [{ic:'🚒',lb:'Bomba',bg:'#e55039',sh:'#b71540',tc:'#fff'},{ic:'🚓',lb:'Polis',bg:'#1e3799',sh:'#0c2461',tc:'#fff'},{ic:'🚕',lb:'Teksi',bg:'#fad390',sh:'#e58e26',tc:'#2c2a4a'},{ic:'🚜',lb:'Traktor',bg:'#38ada9',sh:'#079992',tc:'#fff'}] },
+  { name: 'Tema Permata', items: [{ic:'❤️',lb:'Delima',bg:'#fc5c65',sh:'#eb3b5a',tc:'#fff'},{ic:'💎',lb:'Berlian',bg:'#45aaf2',sh:'#2d98da',tc:'#fff'},{ic:'👑',lb:'Mahkota',bg:'#fed330',sh:'#f7b731',tc:'#2c2a4a'},{ic:'🍀',lb:'Zamrud',bg:'#26de81',sh:'#20bf6b',tc:'#fff'}] }
+];
+
+const puzzles = [
+  { t: 'Jambatan Angkat Sungai', d: 'Susun langkah dengan betul untuk menyeberangi sungai.', actor: '🚗', faceRight: true, mid: '🚧', goal: '🏁', bridge: true, space: false, anim: 'cross', winMid: '✅', sol: ['suis','turun','lintas','hon','selesai'], c: [{id:'suis',ic:'🕹️',lb:'Tarik suis'},{id:'turun',ic:'🌉',lb:'Jambatan turun'},{id:'lintas',ic:'🚗',lb:'Lintas sungai'},{id:'hon',ic:'📣',lb:'Bunyi hon'},{id:'selesai',ic:'🏁',lb:'Tiba penamat'},{id:'payung',ic:'☂️',lb:'Buka payung'}] },
+  { t: 'Misi Roket ke Bulan', d: 'Susun langkah dengan betul untuk melancarkan roket.', actor: '⛽', faceRight: false, mid: '🚀', goal: '🌙', bridge: false, space: true, anim: 'fly', winMid: '🚀🔥', sol: ['minyak','enjin','terbang','orbit','mendarat'], c: [{id:'minyak',ic:'⛽',lb:'Isi minyak'},{id:'enjin',ic:'🔥',lb:'Hidup enjin'},{id:'terbang',ic:'🚀',lb:'Terbang tinggi'},{id:'orbit',ic:'🛸',lb:'Keliling orbit'},{id:'mendarat',ic:'🌙',lb:'Tiba di bulan'},{id:'tidur',ic:'🛌',lb:'Tidur dulu'}] },
+  { t: 'Tanam Pokok Bunga', d: 'Susun langkah supaya biji benih tumbuh menjadi bunga.', actor: '💧', faceRight: false, mid: '🌱', goal: '☀️', bridge: false, space: false, anim: 'grow', winMid: '🌻', sol: ['benih','siram','cahaya','baja','mekar'], c: [{id:'benih',ic:'🌱',lb:'Tanam benih'},{id:'siram',ic:'💧',lb:'Siram air'},{id:'cahaya',ic:'☀️',lb:'Jemur cahaya'},{id:'baja',ic:'🌿',lb:'Beri baja'},{id:'mekar',ic:'🌻',lb:'Bunga mekar'},{id:'petik',ic:'✂️',lb:'Gunting daun'}] },
+  { t: 'Beli Roti di Kedai', d: 'Susun langkah betul semasa membeli roti di kedai.', actor: '👦', faceRight: false, mid: '🥐', goal: '🏪', bridge: false, space: false, anim: 'cross', winMid: '💵', sol: ['pilih','bayar','ambil','resit','pulang'], c: [{id:'pilih',ic:'🥐',lb:'Pilih roti'},{id:'bayar',ic:'💵',lb:'Bayar duit'},{id:'ambil',ic:'🛍️',lb:'Ambil roti'},{id:'resit',ic:'🧾',lb:'Ambil resit'},{id:'pulang',ic:'🏠',lb:'Pulang rumah'},{id:'lari',ic:'🏃',lb:'Terus balik'}] },
+  { t: 'Cuci Tangan Bersih', d: 'Susun langkah membersihkan tangan sebelum makan.', actor: '🧼', faceRight: false, mid: '👐', goal: '🚰', bridge: false, space: false, anim: 'grow', winMid: '✨👐✨', sol: ['basah','sabun','gosok','bilas','lap'], c: [{id:'basah',ic:'💦',lb:'Basahkan tangan'},{id:'sabun',ic:'🧼',lb:'Tuang sabun'},{id:'gosok',ic:'🫧',lb:'Gosok celah jari'},{id:'bilas',ic:'🚰',lb:'Bilas air'},{id:'lap',ic:'🧻',lb:'Lap kering'},{id:'makan',ic:'🍚',lb:'Terus suap'}] },
+  { t: 'Buka Peti Harta Karun', d: 'Susun langkah mencari dan membuka peti emas.', actor: '🗺️', faceRight: false, mid: '🔒', goal: '💎', bridge: false, space: false, anim: 'grow', winMid: '👑💰', sol: ['peta','jalan','kunci','buka','simpan'], c: [{id:'peta',ic:'🗺️',lb:'Lihat peta'},{id:'jalan',ic:'🧭',lb:'Ikut arah'},{id:'kunci',ic:'🔑',lb:'Ambil kunci'},{id:'buka',ic:'💎',lb:'Buka peti'},{id:'simpan',ic:'👑',lb:'Simpan permata'},{id:'tidur',ic:'😴',lb:'Rehat tepi'}] },
+  { t: 'Padam Api Unggun', d: 'Susun langkah keselamatan sebelum tinggalkan khemah.', actor: '🪣', faceRight: false, mid: '🔥', goal: '⛺', bridge: false, space: false, anim: 'grow', winMid: '💨✅', sol: ['baldi','siram','kacau','siram2','kemas'], c: [{id:'baldi',ic:'🪣',lb:'Isi air baldi'},{id:'siram',ic:'💦',lb:'Siram api'},{id:'kacau',ic:'🪵',lb:'Kacau abu'},{id:'siram2',ic:'🚿',lb:'Siram sekali lagi'},{id:'kemas',ic:'🎒',lb:'Kemas beg'},{id:'kipas',ic:'🪭',lb:'Kipas api'}] },
+  { t: 'Melintas Jalan Raya', d: 'Susun langkah selamat melintas lintasan belang.', actor: '🚶', faceRight: true, mid: '🚦', goal: '🏫', bridge: false, space: false, anim: 'cross', winMid: '🟢', sol: ['berhenti','lampu','tengok','lintas','selamat'], c: [{id:'berhenti',ic:'🛑',lb:'Berhenti tepi'},{id:'lampu',ic:'🟢',lb:'Lampu hijau'},{id:'tengok',ic:'👀',lb:'Tengok kanan kiri'},{id:'lintas',ic:'🚶',lb:'Melintas jalan'},{id:'selamat',ic:'🏫',lb:'Tiba sekolah'},{id:'main',ic:'⚽',lb:'Main bola'}] },
+  { t: 'Gosok Gigi Pagi', d: 'Susun langkah menjaga kebersihan gigi.', actor: '🧴', faceRight: false, mid: '🪥', goal: '🚰', bridge: false, space: false, anim: 'grow', winMid: '😁✨', sol: ['ambilberus','ubat','gosok','kumur','bersih'], c: [{id:'ambilberus',ic:'🖐️',lb:'Ambil berus'},{id:'ubat',ic:'🧴',lb:'Letak ubat gigi'},{id:'gosok',ic:'🪥',lb:'Gosok gigi'},{id:'kumur',ic:'🚰',lb:'Kumur air'},{id:'bersih',ic:'😁',lb:'Senyum bersih'},{id:'gula',ic:'🍭',lb:'Makan gula'}] },
+  { t: 'Kitar Semula Tin', d: 'Susun langkah menguruskan tin minuman kosong.', actor: '🥫', faceRight: false, mid: '🚿', goal: '♻️', bridge: false, space: false, anim: 'cross', winMid: '👊', sol: ['kosong','bilas','kering','kemik','tong'], c: [{id:'kosong',ic:'🥤',lb:'Pastikan kosong'},{id:'bilas',ic:'🚿',lb:'Bilas tin'},{id:'kering',ic:'🌬️',lb:'Keringkan tin'},{id:'kemik',ic:'👊',lb:'Kemikkan tin'},{id:'tong',ic:'♻️',lb:'Tong kitar semula'},{id:'sepah',ic:'🗑️',lb:'Buang merata'}] },
+  { t: 'Buat Kek Hari Jadi', d: 'Susun langkah membakar kek yang sedap.', actor: '🥣', faceRight: false, mid: '🔥', goal: '🍓', bridge: false, space: false, anim: 'grow', winMid: '🎂🎉', sol: ['bancuh','tuang','bakar','sejuk','hias'], c: [{id:'bancuh',ic:'🥣',lb:'Bancuh tepung'},{id:'tuang',ic:'🍰',lb:'Tuang acuan'},{id:'bakar',ic:'🔥',lb:'Bakar ketuhar'},{id:'sejuk',ic:'❄️',lb:'Sejukkan kek'},{id:'hias',ic:'🍓',lb:'Hias strawberi'},{id:'pecah',ic:'💥',lb:'Jatuh pinggan'}] },
+  { t: 'Mandikan Kucing Comel', d: 'Susun langkah membersihkan si comel.', actor: '🧼', faceRight: false, mid: '🐱', goal: '💨', bridge: false, space: false, anim: 'grow', winMid: '😻🎀', sol: ['pujuk','basah','syampu','bilas','kering'], c: [{id:'pujuk',ic:'🐾',lb:'Pujuk kucing'},{id:'basah',ic:'💧',lb:'Basahkan bulu'},{id:'syampu',ic:'🧼',lb:'Sabun syampu'},{id:'bilas',ic:'🚿',lb:'Bilas bersih'},{id:'kering',ic:'💨',lb:'Keringkan bulu'},{id:'lumpur',ic:'💩',lb:'Main lumpur'}] },
+  { t: 'Persediaan Ke Sekolah', d: 'Susun langkah sebelum menaiki bas sekolah.', actor: '👦', faceRight: false, mid: '🎒', goal: '🏫', bridge: false, space: false, anim: 'cross', winMid: '🚌', sol: ['seragam','beg','kasut','kunci','bas'], c: [{id:'seragam',ic:'👕',lb:'Pakai seragam'},{id:'beg',ic:'🎒',lb:'Kemas beg'},{id:'kasut',ic:'👟',lb:'Pakai kasut'},{id:'kunci',ic:'🚪',lb:'Kunci pintu'},{id:'bas',ic:'🚌',lb:'Naik bas'},{id:'bantal',ic:'🛌',lb:'Sambung tidur'}] },
+  { t: 'Hantar Surat Pos', d: 'Susun langkah mengepos surat kepada nenek.', actor: '✉️', faceRight: false, mid: '📮', goal: '👵', bridge: false, space: false, anim: 'cross', winMid: '🚚', sol: ['tulis','lipat','sampul','setem','peti'], c: [{id:'tulis',ic:'✍️',lb:'Tulis surat'},{id:'lipat',ic:'📃',lb:'Lipat surat'},{id:'sampul',ic:'✉️',lb:'Masukkan sampul'},{id:'setem',ic:'🏷️',lb:'Tampal setem'},{id:'peti',ic:'📮',lb:'Masuk peti pos'},{id:'koyak',ic:'📄',lb:'Koyak kertas'}] },
+  { t: 'Pinjam Buku Perpustakaan', d: 'Susun langkah meminjam buku cerita.', actor: '📚', faceRight: false, mid: '💻', goal: '📖', bridge: false, space: false, anim: 'cross', winMid: '🪪', sol: ['pilih','kad','imbas','baca','pulang'], c: [{id:'pilih',ic:'📚',lb:'Pilih buku'},{id:'kad',ic:'🪪',lb:'Bawa kad ahli'},{id:'imbas',ic:'💻',lb:'Imbas di kaunter'},{id:'baca',ic:'📖',lb:'Baca di rumah'},{id:'pulang',ic:'🔄',lb:'Pulang tepat masa'},{id:'bising',ic:'📢',lb:'Jerit kuat'}] },
+  { t: 'Selamatkan Anak Pokok', d: 'Susun langkah menjaga pokok layu di pasu.', actor: '💧', faceRight: false, mid: '🥀', goal: '☀️', bridge: false, space: false, anim: 'grow', winMid: '🌳🦋', sol: ['pasu','tanah','letak','siram','cahaya'], c: [{id:'pasu',ic:'🪴',lb:'Tukar pasu besar'},{id:'tanah',ic:'🌱',lb:'Tambah tanah'},{id:'letak',ic:'📍',lb:'Letak di sudut'},{id:'siram',ic:'💧',lb:'Siram air'},{id:'cahaya',ic:'☀️',lb:'Beri cahaya pagi'},{id:'cabut',ic:'🪓',lb:'Cabut akar'}] }
+];
+
+function createDefaultProfile(name) {
+  return {
+    name: name,
+    points: 0,
+    mem: {
+      easy: { level: 1, unlocked: 1, completed: [] },
+      medium: { level: 1, unlocked: 1, completed: [] },
+      hard: { level: 1, unlocked: 1, completed: [] }
+    },
+    log: {
+      easy: { idx: 0, completed: [] },
+      medium: { idx: 0, completed: [] },
+      hard: { idx: 0, completed: [] },
+      time: { idx: 0, completed: [] }
+    }
+  };
+}
+
+function getProfile() {
+  if (!currentUser) return createDefaultProfile('Pemain');
+  if (!usersData[currentUser]) {
+    usersData[currentUser] = createDefaultProfile(currentUser);
+  }
+  const p = usersData[currentUser];
+  if (!p.mem) p.mem = createDefaultProfile(currentUser).mem;
+  if (!p.log) p.log = createDefaultProfile(currentUser).log;
+  if (!p.log.time) p.log.time = { idx: 0, completed: [] };
+  return p;
+}
+
+function isMemTierUnlocked(diff) {
+  const prof = getProfile();
+  if (diff === 'easy' || diff === 'time') return true;
+  if (diff === 'medium') return prof.mem.easy.completed.length >= LEVELS_PER_TIER;
+  if (diff === 'hard') return prof.mem.medium.completed.length >= LEVELS_PER_TIER;
+  return false;
+}
+
+function isLogTierUnlocked(diff) {
+  const prof = getProfile();
+  if (diff === 'easy') return true;
+  if (diff === 'medium') return prof.log.easy.completed.length >= puzzles.length;
+  if (diff === 'hard') return prof.log.medium.completed.length >= puzzles.length;
+  if (diff === 'time') return prof.log.easy.completed.length >= puzzles.length;
+  return false;
+}
+
+function clearNameError() {
+  const inp = document.getElementById('playerNameInput');
+  const msg = document.getElementById('reqMsg');
+  inp.classList.remove('req-err');
+  msg.textContent = '';
+}
+
+function showNameError(text) {
+  const inp = document.getElementById('playerNameInput');
+  const msg = document.getElementById('reqMsg');
+  msg.textContent = text || '⚠️ Sila letak nama dahulu sebelum mula main!';
+  inp.classList.remove('req-err');
+  void inp.offsetWidth;
+  inp.classList.add('req-err');
+  inp.focus();
+  tone(180, 0.25, 'sawtooth');
+}
+
 function loadSave() {
-try {
-const raw = localStorage.getItem('celikplay_pro_v3');
-if (raw) {
-const d = JSON.parse(raw);
-playerName = d.playerName || 'Adik Pintar';
-points = d.points || 0;
-memLevel = d.memLevel || 1;
-lIdx = d.lIdx || 0;
-leaderboard = d.leaderboard || new Array();
-document.getElementById('playerNameInput').value = playerName;
-if (points > 0 || memLevel > 1) {
-document.getElementById('btnStartMain').textContent = 'Sambung (' + playerName + ') 🚀';
-document.getElementById('saveInfo').textContent = '💾 Rekod: Level ' + memLevel + ' • 🏆 ' + points + ' Poin';
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      usersData = d.usersData || {};
+      lastSavedUser = d.lastSavedUser || '';
+      memDiff = d.memDiff || 'easy';
+      logDiff = d.logDiff || 'easy';
+    }
+  } catch (e) {}
+
+  const inp = document.getElementById('playerNameInput');
+  const contBtn = document.getElementById('btnContinueOld');
+  inp.value = '';
+  inp.placeholder = 'Sila letak nama....';
+
+  if (lastSavedUser && usersData[lastSavedUser]) {
+    const prof = usersData[lastSavedUser];
+    const safeDiff = (memDiff === 'time') ? 'easy' : memDiff;
+    const activeTier = prof.mem && prof.mem[safeDiff] ? prof.mem[safeDiff] : { level: 1 };
+    contBtn.textContent = '▶️ Sambung Nama Lama (' + lastSavedUser + ')';
+    contBtn.classList.remove('hidden');
+    document.getElementById('saveInfo').textContent = '💾 Rekod Terakhir: ' + lastSavedUser + ' • Level ' + activeTier.level + ' • 🏆 ' + prof.points + ' Poin';
+  } else {
+    contBtn.classList.add('hidden');
+  }
+
+  syncDiffButtons();
+  syncUI();
 }
-}
-} catch (e) {}
-applyTheme();
-syncUI();
-}
+
 function saveAll() {
-try {
-let found = false;
-for (let i = 0; i < leaderboard.length; i++) {
-if (leaderboard.at(i).name.toLowerCase() === playerName.toLowerCase()) {
-if (points > leaderboard.at(i).pts) leaderboard.at(i).pts = points;
-found = true;
+  if (!currentUser) return;
+  try {
+    getProfile();
+    lastSavedUser = currentUser;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      usersData: usersData,
+      lastSavedUser: lastSavedUser,
+      memDiff: memDiff,
+      logDiff: logDiff
+    }));
+  } catch (e) {}
+  renderBoard();
+  renderMap();
 }
-}
-if (!found && points > 0) leaderboard.push({ name: playerName, pts: points });
-leaderboard.sort(function(a, b) { return b.pts - a.pts; });
-if (leaderboard.length > 5) leaderboard = leaderboard.slice(0, 5);
-localStorage.setItem('celikplay_pro_v3', JSON.stringify({
-playerName: playerName, points: points, memLevel: memLevel, lIdx: lIdx, leaderboard: leaderboard
-}));
-} catch (e) {}
-renderBoard();
-}
+
 function renderBoard() {
-const box = document.getElementById('boardList');
-box.innerHTML = '';
-if (leaderboard.length === 0) {
-box.textContent = 'Belum ada rekod. Mula main sekarang!';
-return;
+  const box = document.getElementById('boardList');
+  box.innerHTML = '';
+  const list = Object.values(usersData).sort(function(a, b) {
+    if (b.points !== a.points) return b.points - a.points;
+    const aLv = (a.mem && a.mem.easy) ? a.mem.easy.level : 1;
+    const bLv = (b.mem && b.mem.easy) ? b.mem.easy.level : 1;
+    return bLv - aLv;
+  }).slice(0, 5);
+
+  if (list.length === 0) {
+    box.textContent = 'Belum ada rekod. Mula main sekarang!';
+    return;
+  }
+
+  const safeDiff = (memDiff === 'time') ? 'easy' : memDiff;
+  list.forEach(function(item, idx) {
+    const row = document.createElement('div');
+    row.className = 'board-row' + (item.name === currentUser ? ' me' : '');
+    const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : '🏅'));
+    const lvNow = (item.mem && item.mem[safeDiff]) ? item.mem[safeDiff].level : 1;
+    const left = document.createElement('span');
+    left.textContent = medal + ' ' + item.name + (item.name === currentUser ? ' (Anda)' : '');
+    const right = document.createElement('b');
+    right.textContent = item.points + ' Poin • Lv.' + lvNow;
+    row.appendChild(left);
+    row.appendChild(right);
+    box.appendChild(row);
+  });
 }
-leaderboard.forEach(function(item, idx) {
-const row = document.createElement('div');
-row.className = 'board-row';
-const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : '🏅'));
-const left = document.createElement('span');
-left.textContent = medal + ' ' + item.name;
-const right = document.createElement('b');
-right.textContent = item.pts + ' Poin';
-row.appendChild(left);
-row.appendChild(right);
-box.appendChild(row);
-});
-}
+
 function toggleBoard() {
-renderBoard();
-document.getElementById('boardBox').classList.toggle('hidden');
+  renderBoard();
+  document.getElementById('boardBox').classList.toggle('hidden');
+  if (!document.getElementById('boardBox').classList.contains('hidden')) {
+    document.getElementById('mapBox').classList.add('hidden');
+  }
 }
-function startApp() {
-const inp = document.getElementById('playerNameInput').value.trim();
-if (inp) playerName = inp;
-document.getElementById('playerBadge').textContent = playerName;
-document.getElementById('splash').classList.add('hidden');
-saveAll();
-syncUI();
-tone(523.25, 0.12);
-setTimeout(function() { tone(659.25, 0.18); }, 110);
+
+function toggleMap() {
+  if (memDiff === 'time') return;
+  renderMap();
+  const mapBox = document.getElementById('mapBox');
+  mapBox.classList.toggle('hidden');
+  if (!mapBox.classList.contains('hidden')) {
+    document.getElementById('boardBox').classList.add('hidden');
+    const tier = getProfile().mem[memDiff];
+    const wrap = document.getElementById('roadWrap');
+    wrap.scrollTop = Math.max(0, (LEVELS_PER_TIER - tier.level) * 38 - 60);
+  }
 }
+
+function renderMap() {
+  const prof = getProfile();
+  const safeDiff = (memDiff === 'time') ? 'easy' : memDiff;
+  const tier = prof.mem[safeDiff];
+  document.getElementById('mapBoxTitle').textContent = '🛣️ Peta Perjalanan • ' + getDiffLabel(safeDiff) + ' (1–15)';
+  const canvas = document.getElementById('roadCanvas');
+  canvas.innerHTML = '';
+
+  const coords = [];
+  const xPattern = [50, 74, 50, 26];
+  for (let lv = 1; lv <= LEVELS_PER_TIER; lv++) {
+    const idx = lv - 1;
+    const xPct = xPattern[idx % xPattern.length];
+    const yPx = 595 - idx * 38;
+    coords.push({ lv: lv, x: xPct, y: yPx });
+  }
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('class', 'road-svg');
+  svg.setAttribute('viewBox', '0 0 100 630');
+  svg.setAttribute('preserveAspectRatio', 'none');
+
+  let dPath = 'M ' + coords[0].x + ' ' + coords[0].y;
+  for (let i = 1; i < coords.length; i++) {
+    const prev = coords[i - 1];
+    const curr = coords[i];
+    const midY = (prev.y + curr.y) / 2;
+    dPath += ' C ' + prev.x + ' ' + midY + ', ' + curr.x + ' ' + midY + ', ' + curr.x + ' ' + curr.y;
+  }
+
+  const roadEdge = document.createElementNS(svgNS, 'path');
+  roadEdge.setAttribute('d', dPath);
+  roadEdge.setAttribute('fill', 'none');
+  roadEdge.setAttribute('stroke', '#ffffff');
+  roadEdge.setAttribute('stroke-width', '12');
+  roadEdge.setAttribute('stroke-linecap', 'round');
+  svg.appendChild(roadEdge);
+
+  const roadBody = document.createElementNS(svgNS, 'path');
+  roadBody.setAttribute('d', dPath);
+  roadBody.setAttribute('fill', 'none');
+  roadBody.setAttribute('stroke', '#3d4454');
+  roadBody.setAttribute('stroke-width', '9.5');
+  roadBody.setAttribute('stroke-linecap', 'round');
+  svg.appendChild(roadBody);
+
+  const roadDash = document.createElementNS(svgNS, 'path');
+  roadDash.setAttribute('d', dPath);
+  roadDash.setAttribute('fill', 'none');
+  roadDash.setAttribute('stroke', '#ffd13b');
+  roadDash.setAttribute('stroke-width', '1.2');
+  roadDash.setAttribute('stroke-dasharray', '4 4');
+  roadDash.setAttribute('stroke-linecap', 'round');
+  svg.appendChild(roadDash);
+
+  canvas.appendChild(svg);
+
+  const decors = [
+    { ic: '🌲', x: 14, y: 585 }, { ic: '🏡', x: 84, y: 560 }, { ic: '🌳', x: 16, y: 490 },
+    { ic: '🌻', x: 85, y: 440 }, { ic: '⛺', x: 15, y: 370 }, { ic: '🌲', x: 86, y: 315 },
+    { ic: '🌈', x: 18, y: 245 }, { ic: '🌴', x: 84, y: 190 }, { ic: '🏰', x: 18, y: 110 },
+    { ic: '🏆', x: 76, y: 45 }
+  ];
+  decors.forEach(function(dc) {
+    const span = document.createElement('span');
+    span.className = 'road-decor';
+    span.textContent = dc.ic;
+    span.style.left = dc.x + '%';
+    span.style.top = dc.y + 'px';
+    canvas.appendChild(span);
+  });
+
+  coords.forEach(function(pt) {
+    const isDone = tier.completed.indexOf(pt.lv) !== -1;
+    const isCurrent = tier.level === pt.lv;
+    const isUnlocked = pt.lv <= tier.unlocked;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'road-stop ' + (isDone ? 'done' : (isCurrent ? 'current' : (isUnlocked ? '' : 'locked')));
+    btn.style.left = pt.x + '%';
+    btn.style.top = pt.y + 'px';
+    btn.disabled = !isUnlocked;
+
+    const badge = isDone ? '✅' : (isCurrent ? '🚗' : (isUnlocked ? '⭐' : '🔒'));
+    btn.innerHTML = '<span>' + badge + '</span><span>' + pt.lv + '</span>';
+
+    if (isCurrent) {
+      const flag = document.createElement('div');
+      flag.className = 'road-flag';
+      flag.textContent = '🚩';
+      flag.style.left = pt.x + '%';
+      flag.style.top = (pt.y - 22) + 'px';
+      canvas.appendChild(flag);
+    }
+
+    if (isUnlocked) {
+      btn.onclick = (function(targetLv) {
+        return function() {
+          tier.level = targetLv;
+          saveAll();
+          syncUI();
+          document.getElementById('mapBox').classList.add('hidden');
+          document.getElementById('banner').textContent = '🛣️ Memandu ke Level ' + targetLv + ' (' + getDiffLabel(safeDiff) + ') untuk ' + currentUser + '!';
+        };
+      })(pt.lv);
+    }
+    canvas.appendChild(btn);
+  });
+}
+
+function prepareNewUser() {
+  const inp = document.getElementById('playerNameInput');
+  inp.value = '';
+  inp.placeholder = 'Sila letak nama....';
+  clearNameError();
+  inp.focus();
+  document.getElementById('btnStartMain').textContent = 'Jom Main! 🚀';
+}
+
+function continueSavedPlayer() {
+  if (!lastSavedUser || !usersData[lastSavedUser]) return;
+  currentUser = lastSavedUser;
+  getProfile();
+  clearNameError();
+  document.getElementById('splash').classList.add('hidden');
+  saveAll();
+  syncUI();
+  if (!document.getElementById('secLog').classList.contains('hidden')) loadLog();
+  if (!document.getElementById('secMem').classList.contains('hidden') && memDiff === 'time') startMemTimeMode();
+  playStartTone();
+}
+
+function startWithInput() {
+  const rawName = document.getElementById('playerNameInput').value.trim();
+  if (!rawName) {
+    showNameError('⚠️ Sila letak nama.... dahulu sebelum mula main!');
+    return;
+  }
+  clearNameError();
+  currentUser = rawName;
+  if (!usersData[currentUser]) {
+    usersData[currentUser] = createDefaultProfile(currentUser);
+  }
+  document.getElementById('splash').classList.add('hidden');
+  saveAll();
+  syncUI();
+  if (!document.getElementById('secLog').classList.contains('hidden')) loadLog();
+  if (!document.getElementById('secMem').classList.contains('hidden') && memDiff === 'time') startMemTimeMode();
+  playStartTone();
+}
+
+function openUserSwitcher() {
+  stopLogTimeModeTimer();
+  stopMemTimeModeTimer();
+  const inp = document.getElementById('playerNameInput');
+  const contBtn = document.getElementById('btnContinueOld');
+  inp.value = '';
+  inp.placeholder = 'Sila letak nama....';
+  clearNameError();
+  document.getElementById('btnStartMain').textContent = 'Jom Main! 🚀';
+  if (lastSavedUser && usersData[lastSavedUser]) {
+    const prof = usersData[lastSavedUser];
+    const safeDiff = (memDiff === 'time') ? 'easy' : memDiff;
+    const activeTier = prof.mem && prof.mem[safeDiff] ? prof.mem[safeDiff] : { level: 1 };
+    contBtn.textContent = '▶️ Sambung Nama Lama (' + lastSavedUser + ')';
+    contBtn.classList.remove('hidden');
+    document.getElementById('saveInfo').textContent = '💾 Rekod Terakhir: ' + lastSavedUser + ' • Level ' + activeTier.level + ' • 🏆 ' + prof.points + ' Poin';
+  }
+  document.getElementById('splash').classList.remove('hidden');
+  inp.focus();
+}
+
+function playStartTone() {
+  tone(523.25, 0.12);
+  setTimeout(function() { tone(659.25, 0.18); }, 110);
+}
+
 function addPoints(n) {
-points += n;
-syncUI();
-burstConfetti();
-saveAll();
+  const prof = getProfile();
+  prof.points += n;
+  syncUI();
+  burstConfetti();
+  saveAll();
 }
-function getMemConfig(lv) {
-if (lv <= 3) return { len: 3, speed: 660 };
-if (lv <= 6) return { len: 4, speed: 600 };
-if (lv <= 10) return { len: 5, speed: 540 };
-if (lv <= 14) return { len: 6, speed: 480 };
-if (lv <= 18) return { len: 7, speed: 420 };
-return { len: 8, speed: 370 };
+
+function getDiffLabel(d) {
+  if (d === 'medium') return 'Sederhana';
+  if (d === 'hard') return 'Susah';
+  if (d === 'time') return 'Masa';
+  return 'Mudah';
 }
+
+function stopMemTimeModeTimer() {
+  if (memTimeInterval) {
+    clearInterval(memTimeInterval);
+    memTimeInterval = null;
+  }
+}
+
+function resetMemPlayState() {
+  showing = false;
+  canTap = false;
+  const btnMem = document.getElementById('btnMem');
+  if (btnMem) btnMem.disabled = false;
+}
+
+function startMemTimeMode() {
+  stopMemTimeModeTimer();
+  resetMemPlayState();
+  seq = [];
+  uSeq = [];
+  memTimeThemeIdx = Math.floor(Math.random() * themes.length);
+  applyTheme();
+  drawDots();
+  memTimeLeft = MEM_TIME_SECONDS;
+  document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Tanpa Level (+50 Poin)';
+  memTimeInterval = setInterval(function() {
+    memTimeLeft--;
+    if (memTimeLeft > 0) {
+      if (!showing) {
+        document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Tanpa Level (+50 Poin)';
+      }
+    } else {
+      stopMemTimeModeTimer();
+      resetMemPlayState();
+      seq = [];
+      uSeq = [];
+      drawDots();
+      tone(180, 0.3, 'sawtooth');
+      document.getElementById('banner').textContent = '⏰ Masa tamat! Tekan Mula untuk main lagi.';
+      const fb = document.getElementById('fbMem');
+      fb.classList.remove('hidden');
+      fb.className = 'fb err';
+      fb.textContent = '⏰ Masa tamat! Tekan butang Mula Susunan Masa untuk main semula.';
+    }
+  }, 1000);
+}
+
+function setMemDiff(d) {
+  if (!isMemTierUnlocked(d)) {
+    tone(180, 0.25, 'sawtooth');
+    const fb = document.getElementById('fbMem');
+    fb.classList.remove('hidden');
+    fb.className = 'fb err';
+    fb.textContent = d === 'medium'
+      ? '🔒 Peringkat Sederhana dikunci sehingga semua 15 Level Mudah selesai!'
+      : '🔒 Peringkat Susah dikunci sehingga semua 15 Level Sederhana selesai!';
+    return;
+  }
+  stopMemTimeModeTimer();
+  resetMemPlayState();
+  memDiff = d;
+  document.getElementById('fbMem').classList.add('hidden');
+  seq = [];
+  uSeq = [];
+  drawDots();
+
+  if (memDiff === 'time') {
+    document.getElementById('mapBox').classList.add('hidden');
+    startMemTimeMode();
+  } else {
+    const prof = getProfile();
+    const tier = prof.mem[memDiff];
+    document.getElementById('banner').textContent = 'Jom cabar Level ' + tier.level + ' (' + getDiffLabel(memDiff) + '), ' + currentUser + '! 🎨';
+  }
+  syncDiffButtons();
+  saveAll();
+  syncUI();
+}
+
+function setLogDiff(d) {
+  if (!isLogTierUnlocked(d)) {
+    tone(180, 0.25, 'sawtooth');
+    const fb = document.getElementById('fbLog');
+    fb.classList.remove('hidden');
+    fb.className = 'fb err';
+    if (d === 'medium') {
+      fb.textContent = '🔒 Peringkat Sederhana dikunci sehingga semua misi Mudah selesai!';
+    } else if (d === 'hard') {
+      fb.textContent = '🔒 Peringkat Susah dikunci sehingga semua misi Sederhana selesai!';
+    } else {
+      fb.textContent = '🔒 Peringkat Masa dikunci sehingga semua misi Mudah selesai!';
+    }
+    return;
+  }
+  logDiff = d;
+  syncDiffButtons();
+  saveAll();
+  loadLog();
+}
+
+function syncDiffButtons() {
+  const prof = getProfile();
+  const medMemOpen = isMemTierUnlocked('medium');
+  const hardMemOpen = isMemTierUnlocked('hard');
+  const medLogOpen = isLogTierUnlocked('medium');
+  const hardLogOpen = isLogTierUnlocked('hard');
+  const timeLogOpen = isLogTierUnlocked('time');
+
+  ['easy', 'medium', 'hard', 'time'].forEach(function(d) {
+    const mBtn = document.getElementById('mDiff-' + d);
+    mBtn.classList.toggle('active', memDiff === d);
+    const mLocked = (d === 'medium' && !medMemOpen) || (d === 'hard' && !hardMemOpen);
+    mBtn.classList.toggle('locked-diff', mLocked);
+  });
+
+  ['easy', 'medium', 'hard', 'time'].forEach(function(d) {
+    const lBtn = document.getElementById('lDiff-' + d);
+    lBtn.classList.toggle('active', logDiff === d);
+    const lLocked = (d === 'medium' && !medLogOpen) || (d === 'hard' && !hardLogOpen) || (d === 'time' && !timeLogOpen);
+    lBtn.classList.toggle('locked-diff', lLocked);
+  });
+
+  const mDone = prof.mem.easy.completed.length;
+  const sDone = prof.mem.medium.completed.length;
+  document.getElementById('mSub-medium').textContent = medMemOpen
+    ? '15 Level • +30%'
+    : '🔒 Mudah ' + mDone + '/' + LEVELS_PER_TIER;
+  document.getElementById('mSub-hard').textContent = hardMemOpen
+    ? '15 Level • +60%'
+    : '🔒 Sederhana ' + sDone + '/' + LEVELS_PER_TIER;
+
+  const lMudahDone = prof.log.easy.completed.length;
+  const lSedDone = prof.log.medium.completed.length;
+  document.getElementById('lSub-medium').textContent = medLogOpen
+    ? '4 langkah'
+    : '🔒 Mudah ' + lMudahDone + '/' + puzzles.length;
+  document.getElementById('lSub-hard').textContent = hardLogOpen
+    ? '5 langkah'
+    : '🔒 Sederhana ' + lSedDone + '/' + puzzles.length;
+  document.getElementById('lSub-time').textContent = timeLogOpen
+    ? '30s • +50 Poin'
+    : '🔒 Mudah ' + lMudahDone + '/' + puzzles.length;
+}
+
+function getMemConfig(lv, diff) {
+  if (diff === 'time') {
+    return { len: 4, speed: 520, mult: 0 };
+  }
+  let baseLen = 3;
+  let speed = 650;
+  let mult = 1;
+
+  if (diff === 'easy') {
+    baseLen = lv <= 5 ? 3 : (lv <= 10 ? 4 : 5);
+    speed = Math.max(460, 680 - lv * 12);
+    mult = 1;
+  } else if (diff === 'medium') {
+    baseLen = lv <= 5 ? 4 : (lv <= 10 ? 5 : 6);
+    speed = Math.max(390, 580 - lv * 12);
+    mult = 1.3;
+  } else {
+    baseLen = lv <= 5 ? 5 : (lv <= 10 ? 6 : 7);
+    speed = Math.max(330, 490 - lv * 10);
+    mult = 1.6;
+  }
+  return { len: baseLen, speed: speed, mult: mult };
+}
+
 function applyTheme() {
-const tIdx = Math.floor((memLevel - 1) / 3) % themes.length;
-const th = themes.at(tIdx);
-for (let i = 0; i < 4; i++) {
-const pad = document.getElementById('p' + i);
-const item = th.items.at(i);
-pad.style.background = item.bg;
-pad.style.boxShadow = '0 5px 0 ' + item.sh;
-pad.style.color = item.tc;
-document.getElementById('ic' + i).textContent = item.ic;
-document.getElementById('lb' + i).textContent = item.lb;
+  const prof = getProfile();
+  let tIdx = memTimeThemeIdx % themes.length;
+  if (memDiff !== 'time') {
+    const tier = prof.mem[memDiff];
+    tIdx = Math.floor((tier.level - 1) / 3) % themes.length;
+  }
+  const th = themes[tIdx];
+  for (let i = 0; i < 4; i++) {
+    const pad = document.getElementById('p' + i);
+    const item = th.items[i];
+    pad.style.background = item.bg;
+    pad.style.boxShadow = '0 5px 0 ' + item.sh;
+    pad.style.color = item.tc;
+    document.getElementById('ic' + i).textContent = item.ic;
+    document.getElementById('lb' + i).textContent = item.lb;
+  }
+  if (memDiff === 'time') {
+    document.getElementById('mTag').textContent = 'Mod Masa • Tanpa Level • ' + th.name;
+  } else {
+    const tier = prof.mem[memDiff];
+    document.getElementById('mTag').textContent = 'Level ' + tier.level + '/' + LEVELS_PER_TIER + ' • ' + getDiffLabel(memDiff) + ' • ' + th.name;
+  }
 }
-document.getElementById('mTag').textContent = 'Level ' + memLevel + ' • ' + th.name;
-}
+
 function syncUI() {
-document.getElementById('playerBadge').textContent = playerName;
-document.getElementById('pts').textContent = points;
-document.getElementById('btnMem').textContent = '▶️ Mula Level ' + memLevel;
-applyTheme();
-let rank = '🏅 Tunas Pintar', st = '🥚';
-if (points >= 2500) { rank = '👑 Legenda Pintar'; st = '🐣 🦊 🦁 🚀 🏆 👑'; }
-else if (points >= 1500) { rank = '🧠 Profesor Minda'; st = '🐣 🦊 🦁 🚀 🏆'; }
-else if (points >= 800) { rank = '🚀 Kapten Logik'; st = '🐣 🦊 🦁 🚀'; }
-else if (points >= 350) { rank = '🕵️ Detektif Cilik'; st = '🐣 🦊 🦁'; }
-else if (points >= 100) { rank = '🐣 Penjelajah Muda'; st = '🐣 🦊'; }
-document.getElementById('rankTitle').textContent = rank;
-document.getElementById('stickerBox').textContent = st;
+  const prof = getProfile();
+  document.getElementById('playerBadge').textContent = currentUser || '-';
+  document.getElementById('pts').textContent = prof.points;
+  document.getElementById('btnToggleMap').disabled = (memDiff === 'time');
+  const btnMem = document.getElementById('btnMem');
+  if (!showing) btnMem.disabled = false;
+  if (memDiff === 'time') {
+    btnMem.textContent = '▶️ Mula Susunan Masa';
+  } else {
+    const tier = prof.mem[memDiff];
+    btnMem.textContent = '▶️ Mula Level ' + tier.level + ' (' + getDiffLabel(memDiff) + ')';
+  }
+  syncDiffButtons();
+  applyTheme();
+  renderMap();
+  renderBoard();
+
+  let rank = '🏅 Tunas Pintar', st = '🥚';
+  if (prof.points >= 2500) { rank = '👑 Legenda Pintar'; st = '🐣 🦊 🦁 🚀 🏆 👑'; }
+  else if (prof.points >= 1500) { rank = '🧠 Profesor Minda'; st = '🐣 🦊 🦁 🚀 🏆'; }
+  else if (prof.points >= 800) { rank = '🚀 Kapten Logik'; st = '🐣 🦊 🦁 🚀'; }
+  else if (prof.points >= 350) { rank = '🕵️ Detektif Cilik'; st = '🐣 🦊 🦁'; }
+  else if (prof.points >= 100) { rank = '🐣 Penjelajah Muda'; st = '🐣 🦊'; }
+  document.getElementById('rankTitle').textContent = rank;
+  document.getElementById('stickerBox').textContent = st;
 }
+
 function setTab(m) {
-document.getElementById('tMem').classList.toggle('active', m === 'mem');
-document.getElementById('tLog').classList.toggle('active', m === 'log');
-document.getElementById('secMem').classList.toggle('hidden', m !== 'mem');
-document.getElementById('secLog').classList.toggle('hidden', m !== 'log');
-if (m === 'mem') {
-document.getElementById('banner').textContent = 'Tahniah ' + playerName + '! Jom cabar Level ' + memLevel + ' 🎨';
-} else {
-document.getElementById('banner').textContent = 'Susun langkah terbaik anda, ' + playerName + '! 🧠';
-loadLog();
+  document.getElementById('tMem').classList.toggle('active', m === 'mem');
+  document.getElementById('tLog').classList.toggle('active', m === 'log');
+  document.getElementById('secMem').classList.toggle('hidden', m !== 'mem');
+  document.getElementById('secLog').classList.toggle('hidden', m !== 'log');
+  const prof = getProfile();
+  if (m === 'mem') {
+    stopLogTimeModeTimer();
+    resetMemPlayState();
+    if (memDiff === 'time') {
+      startMemTimeMode();
+    } else {
+      const tier = prof.mem[memDiff];
+      document.getElementById('banner').textContent = 'Jom cabar Level ' + tier.level + ' (' + getDiffLabel(memDiff) + '), ' + currentUser + '! 🎨';
+    }
+  } else {
+    stopMemTimeModeTimer();
+    document.getElementById('banner').textContent = 'Susun langkah terbaik (' + getDiffLabel(logDiff) + '), ' + currentUser + '! 🧠';
+    loadLog();
+  }
 }
-}
-const freqs = new Array(261.63, 329.63, 392.00, 523.25);
-let seq = new Array(), uSeq = new Array(), showing = false, canTap = false;
+
+const freqs = [261.63, 329.63, 392.00, 523.25];
+let seq = [], uSeq = [], showing = false, canTap = false;
+
 function startMem() {
-if (showing) return;
-document.getElementById('fbMem').classList.add('hidden');
-const cfg = getMemConfig(memLevel);
-seq = new Array();
-for (let i = 0; i < cfg.len; i++) seq.push(Math.floor(Math.random() * 4));
-uSeq = new Array();
-drawDots();
-playSeq();
+  if (showing) return;
+  const prof = getProfile();
+  if (memDiff === 'time' && !memTimeInterval) {
+    startMemTimeMode();
+  }
+  const lvRef = (memDiff === 'time') ? 1 : prof.mem[memDiff].level;
+  document.getElementById('fbMem').classList.add('hidden');
+  const cfg = getMemConfig(lvRef, memDiff);
+  seq = [];
+  for (let i = 0; i < cfg.len; i++) seq.push(Math.floor(Math.random() * 4));
+  uSeq = [];
+  drawDots();
+  playSeq();
 }
+
 function replayMem() {
-if (seq.length && !showing) { uSeq = new Array(); drawDots(); playSeq(); }
+  if (seq.length && !showing) { uSeq = []; drawDots(); playSeq(); }
 }
+
 function drawDots() {
-const tIdx = Math.floor((memLevel - 1) / 3) % themes.length;
-const th = themes.at(tIdx);
-const box = document.getElementById('dots');
-box.innerHTML = '';
-for (let i = 0; i < seq.length; i++) {
-const dot = document.createElement('div');
-dot.className = 'dot';
-if (uSeq.at(i) !== undefined) dot.style.background = th.items.at(uSeq.at(i)).bg;
-box.appendChild(dot);
+  let tIdx = memTimeThemeIdx % themes.length;
+  if (memDiff !== 'time') {
+    const tier = getProfile().mem[memDiff];
+    tIdx = Math.floor((tier.level - 1) / 3) % themes.length;
+  }
+  const th = themes[tIdx];
+  const box = document.getElementById('dots');
+  box.innerHTML = '';
+  for (let i = 0; i < seq.length; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot';
+    if (uSeq[i] !== undefined) dot.style.background = th.items[uSeq[i]].bg;
+    box.appendChild(dot);
+  }
 }
-}
+
 function playSeq() {
-const cfg = getMemConfig(memLevel);
-showing = true; canTap = false;
-document.getElementById('btnMem').disabled = true;
-document.getElementById('banner').textContent = '👀 Perhati ' + cfg.len + ' susunan menyala...';
-seq.forEach(function(p, i) {
-setTimeout(function() {
-flash(p);
-if (i === seq.length - 1) {
-setTimeout(function() {
-showing = false; canTap = true;
-document.getElementById('banner').textContent = '👉 Giliran ' + playerName + ' tekan!';
-}, 400);
+  const prof = getProfile();
+  const lvRef = (memDiff === 'time') ? 1 : prof.mem[memDiff].level;
+  const cfg = getMemConfig(lvRef, memDiff);
+  showing = true; canTap = false;
+  document.getElementById('btnMem').disabled = true;
+  document.getElementById('banner').textContent = '👀 Perhati ' + cfg.len + ' susunan (' + getDiffLabel(memDiff) + ')...';
+  seq.forEach(function(p, i) {
+    setTimeout(function() {
+      flash(p);
+      if (i === seq.length - 1) {
+        setTimeout(function() {
+          showing = false; canTap = true;
+          document.getElementById('btnMem').disabled = false;
+          document.getElementById('banner').textContent = memDiff === 'time'
+            ? '⏱️ Masa: ' + memTimeLeft + 's • Giliran ' + currentUser + '!'
+            : '👉 Giliran ' + currentUser + ' tekan!';
+        }, 380);
+      }
+    }, (i + 1) * cfg.speed);
+  });
 }
-}, (i + 1) * cfg.speed);
-});
-}
+
 function flash(i) {
-const el = document.getElementById('p' + i);
-el.classList.add('lit');
-tone(freqs.at(i), 0.22, 'triangle');
-setTimeout(function() { el.classList.remove('lit'); }, 280);
+  const el = document.getElementById('p' + i);
+  el.classList.add('lit');
+  tone(freqs[i], 0.22, 'triangle');
+  setTimeout(function() { el.classList.remove('lit'); }, 260);
 }
+
 function tapPad(i) {
-if (!canTap || showing) return;
-flash(i); uSeq.push(i); drawDots();
-const s = uSeq.length - 1, fb = document.getElementById('fbMem');
-fb.classList.remove('hidden');
-if (uSeq.at(s) !== seq.at(s)) {
-canTap = false; tone(180, 0.35, 'sawtooth');
-fb.textContent = '❌ Ops, tersilap langkah ke-' + (s + 1) + '! Cuba lagi ya.';
-fb.className = 'fb err';
-document.getElementById('btnMem').disabled = false;
-document.getElementById('btnMem').textContent = '🔄 Cuba Semula Level ' + memLevel;
-return;
+  if (!canTap || showing) return;
+  flash(i); uSeq.push(i); drawDots();
+  const s = uSeq.length - 1, fb = document.getElementById('fbMem');
+  const prof = getProfile();
+  fb.classList.remove('hidden');
+
+  if (uSeq[s] !== seq[s]) {
+    canTap = false; tone(180, 0.35, 'sawtooth');
+    fb.textContent = '❌ Ops, tersilap langkah ke-' + (s + 1) + '! Cuba lagi ya.';
+    fb.className = 'fb err';
+    document.getElementById('btnMem').disabled = false;
+    document.getElementById('btnMem').textContent = memDiff === 'time'
+      ? '🔄 Cuba Susunan Semula'
+      : '🔄 Cuba Semula Level ' + prof.mem[memDiff].level;
+    return;
+  }
+
+  if (uSeq.length === seq.length) {
+    canTap = false;
+    if (memDiff === 'time') {
+      const earnedTime = 50;
+      prof.points += earnedTime;
+      saveAll();
+      syncUI();
+      burstConfetti();
+      tone(587.33, 0.15); setTimeout(function() { tone(783.99, 0.3); }, 150);
+      fb.textContent = '🎉 Tepat! +' + earnedTime + ' Poin (Mod Masa)!';
+      fb.className = 'fb ok';
+      document.getElementById('btnMem').disabled = false;
+      document.getElementById('btnMem').textContent = '▶️ Susunan Seterusnya';
+      return;
+    }
+
+    const tier = prof.mem[memDiff];
+    const cfg = getMemConfig(tier.level, memDiff);
+    const earned = Math.round((100 + tier.level * 20) * cfg.mult);
+    if (tier.completed.indexOf(tier.level) === -1) {
+      tier.completed.push(tier.level);
+    }
+    const completedLv = tier.level;
+    const finishedAllInTier = tier.completed.length >= LEVELS_PER_TIER;
+
+    if (tier.level < LEVELS_PER_TIER) {
+      tier.level++;
+      if (tier.level > tier.unlocked) {
+        tier.unlocked = tier.level;
+      }
+    }
+
+    prof.points += earned;
+    saveAll();
+    syncUI();
+
+    if (finishedAllInTier) {
+      launchFireworks();
+      let nextTierName = '';
+      if (memDiff === 'easy') {
+        memDiff = 'medium';
+        nextTierName = 'Sederhana';
+      } else if (memDiff === 'medium') {
+        memDiff = 'hard';
+        nextTierName = 'Susah';
+      }
+      saveAll();
+      syncUI();
+      const msg = nextTierName
+        ? '🎆 Tahniah! Anda ke peringkat seterusnya (' + nextTierName + ')! +' + earned + ' Poin!'
+        : '🎆 Tahniah! Semua peringkat Memori berjaya ditamatkan! +' + earned + ' Poin!';
+      document.getElementById('banner').textContent = msg;
+      fb.textContent = msg;
+      fb.className = 'fb ok';
+      document.getElementById('btnMem').disabled = false;
+      document.getElementById('btnMem').textContent = '▶️ Mula Level ' + prof.mem[memDiff].level + ' (' + getDiffLabel(memDiff) + ')';
+    } else {
+      burstConfetti();
+      tone(587.33, 0.15); setTimeout(function() { tone(783.99, 0.3); }, 150);
+      fb.textContent = '🎉 Hebat ' + currentUser + '! Level ' + completedLv + ' (' + getDiffLabel(memDiff) + ') tamat! +' + earned + ' Poin!';
+      fb.className = 'fb ok';
+      document.getElementById('banner').textContent = '🌟 +' + earned + ' Poin untuk ' + currentUser + '!';
+      document.getElementById('btnMem').disabled = false;
+      document.getElementById('btnMem').textContent = '➡️ Terus ke Level ' + tier.level + ' (' + getDiffLabel(memDiff) + ')';
+    }
+  } else {
+    fb.classList.add('hidden');
+  }
 }
-if (uSeq.length === seq.length) {
-canTap = false;
-const earned = 100 + (memLevel * 20);
-memLevel++;
-addPoints(earned);
-tone(587.33, 0.15); setTimeout(function() { tone(783.99, 0.3); }, 150);
-fb.textContent = '🎉 Hebat ' + playerName + '! +' + earned + ' Poin! Buka Level ' + memLevel + '!';
-fb.className = 'fb ok';
-document.getElementById('banner').textContent = '🌟 Rekod baharu! +' + earned + ' Poin!';
-document.getElementById('btnMem').disabled = false;
-document.getElementById('btnMem').textContent = '➡️ Terus ke Level ' + memLevel;
-} else {
-fb.classList.add('hidden');
+
+function getRequiredSteps(diff) {
+  if (diff === 'hard') return 5;
+  if (diff === 'medium') return 4;
+  return 3;
 }
+
+function stopLogTimeModeTimer() {
+  if (logTimeInterval) {
+    clearInterval(logTimeInterval);
+    logTimeInterval = null;
+  }
 }
-/* 16 MISI LOGIK DENGAN KONFIGURASI PENTAS ANIMASI */
-const puzzles = new Array(
-{ t: 'Jambatan Angkat Sungai', d: 'Susun 3 langkah turunkan jambatan dan seberang sungai.', actor: '🚗', mid: '🚧', goal: '🏁', bridge: true, space: false, anim: 'cross', winMid: '✅', h: 'Jambatan masih terangkat!', sol: new Array('suis','turun','lintas'), c: new Array({id:'suis',ic:'🕹️',lb:'Tarik suis'},{id:'lintas',ic:'🚗',lb:'Lintas sungai'},{id:'payung',ic:'☂️',lb:'Buka payung'},{id:'turun',ic:'🌉',lb:'Jambatan turun'}) },
-{ t: 'Misi Roket ke Bulan', d: 'Susun 3 langkah lancarkan roket ke angkasa.', actor: '⛽', mid: '🚀', goal: '🌙', bridge: false, space: true, anim: 'fly', winMid: '🚀🔥', h: 'Tangki minyak roket kosong!', sol: new Array('minyak','enjin','terbang'), c: new Array({id:'minyak',ic:'⛽',lb:'Isi minyak'},{id:'terbang',ic:'🚀',lb:'Terbang tinggi'},{id:'enjin',ic:'🔥',lb:'Hidup enjin'},{id:'tidur',ic:'🛌',lb:'Tidur dulu'}) },
-{ t: 'Tanam Pokok Bunga', d: 'Susun 3 langkah biji benih tumbuh menjadi bunga.', actor: '💧', mid: '🌱', goal: '☀️', bridge: false, space: false, anim: 'grow', winMid: '🌻', h: 'Tanah belum disiram air.', sol: new Array('benih','siram','cahaya'), c: new Array({id:'siram',ic:'💧',lb:'Siram air'},{id:'benih',ic:'🌱',lb:'Tanam benih'},{id:'petik',ic:'✂️',lb:'Gunting daun'},{id:'cahaya',ic:'☀️',lb:'Jemur cahaya'}) },
-{ t: 'Beli Roti di Kedai', d: 'Susun 3 langkah betul semasa membeli roti.', actor: '👦', mid: '🥐', goal: '🏪', bridge: false, space: false, anim: 'cross', winMid: '💵', h: 'Pilih roti sebelum bayar.', sol: new Array('pilih','bayar','ambil'), c: new Array({id:'bayar',ic:'💵',lb:'Bayar duit'},{id:'ambil',ic:'🛍️',lb:'Ambil baki'},{id:'pilih',ic:'🥐',lb:'Pilih roti'},{id:'lari',ic:'🏃',lb:'Terus balik'}) },
-{ t: 'Cuci Tangan Bersih', d: 'Susun 3 langkah membersihkan tangan sebelum makan.', actor: '🧼', mid: '👐', goal: '🚰', bridge: false, space: false, anim: 'grow', winMid: '✨👐✨', h: 'Guna sabun dahulu!', sol: new Array('sabun','bilas','lap'), c: new Array({id:'lap',ic:'🧻',lb:'Lap kering'},{id:'sabun',ic:'🧼',lb:'Gosok sabun'},{id:'bilas',ic:'🚰',lb:'Bilas air'},{id:'makan',ic:'🍚',lb:'Terus suap'}) },
-{ t: 'Buka Peti Harta Karun', d: 'Susun 3 langkah mencari dan membuka peti emas.', actor: '🗺️', mid: '🔒', goal: '💎', bridge: false, space: false, anim: 'grow', winMid: '👑💰', h: 'Cari kunci berpandukan peta.', sol: new Array('peta','kunci','buka'), c: new Array({id:'buka',ic:'💎',lb:'Buka peti'},{id:'peta',ic:'🗺️',lb:'Lihat peta'},{id:'kunci',ic:'🔑',lb:'Ambil kunci'},{id:'tidur',ic:'😴',lb:'Rehat tepi'}) },
-{ t: 'Padam Api Unggun', d: 'Susun 3 langkah keselamatan sebelum tinggalkan khemah.', actor: '🪣', mid: '🔥', goal: '⛺', bridge: false, space: false, anim: 'grow', winMid: '💨✅', h: 'Ambil baldi air dahulu.', sol: new Array('baldi','siram','kemas'), c: new Array({id:'siram',ic:'💦',lb:'Siram api'},{id:'baldi',ic:'🪣',lb:'Isi air baldi'},{id:'kemas',ic:'🎒',lb:'Kemas beg'},{id:'kipas',ic:'🪭',lb:'Kipas api'}) },
-{ t: 'Melintas Jalan Raya', d: 'Susun 3 langkah selamat melintas lintasan belang.', actor: '🚶', mid: '🚦', goal: '🏫', bridge: false, space: false, anim: 'cross', winMid: '🟢', h: 'Tunggu lampu hijau!', sol: new Array('lampu','tengok','lintas'), c: new Array({id:'lintas',ic:'🚶',lb:'Melintas jalan'},{id:'tengok',ic:'👀',lb:'Tengok kanan kiri'},{id:'lampu',ic:'🟢',lb:'Lampu hijau'},{id:'main',ic:'⚽',lb:'Main bola'}) },
-{ t: 'Gosok Gigi Pagi', d: 'Susun 3 langkah menjaga kebersihan gigi.', actor: '🧴', mid: '🪥', goal: '🚰', bridge: false, space: false, anim: 'grow', winMid: '😁✨', h: 'Letak ubat gigi pada berus.', sol: new Array('ubat','gosok','kumur'), c: new Array({id:'gosok',ic:'🪥',lb:'Gosok gigi'},{id:'kumur',ic:'🚰',lb:'Kumur air'},{id:'ubat',ic:'🧴',lb:'Letak ubat gigi'},{id:'gula',ic:'🍭',lb:'Makan gula'}) },
-{ t: 'Kitar Semula Tin', d: 'Susun 3 langkah menguruskan tin minuman kosong.', actor: '🥫', mid: '🚿', goal: '♻️', bridge: false, space: false, anim: 'cross', winMid: '👊', h: 'Bilas tin sebelum masuk tong!', sol: new Array('bilas','kemik','tong'), c: new Array({id:'tong',ic:'♻️',lb:'Tong kitar semula'},{id:'bilas',ic:'🚿',lb:'Bilas tin'},{id:'sepah',ic:'🗑️',lb:'Buang merata'},{id:'kemik',ic:'👊',lb:'Kemikkan tin'}) },
-{ t: 'Buat Kek Hari Jadi', d: 'Susun 3 langkah membakar kek yang sedap.', actor: '🥣', mid: '🔥', goal: '🍓', bridge: false, space: false, anim: 'grow', winMid: '🎂🎉', h: 'Bancuh adunan dahulu.', sol: new Array('bancuh','bakar','hias'), c: new Array({id:'bakar',ic:'🔥',lb:'Bakar ketuhar'},{id:'hias',ic:'🍓',lb:'Hias strawberi'},{id:'bancuh',ic:'🥣',lb:'Bancuh tepung'},{id:'pecah',ic:'💥',lb:'Jatuh pinggan'}) },
-{ t: 'Mandikan Kucing Comel', d: 'Susun 3 langkah membersihkan si comel.', actor: '🧼', mid: '🐱', goal: '💨', bridge: false, space: false, anim: 'grow', winMid: '😻🎀', h: 'Basahkan bulu dengan syampu.', sol: new Array('syampu','bilas','kering'), c: new Array({id:'kering',ic:'💨',lb:'Keringkan bulu'},{id:'syampu',ic:'🧼',lb:'Sabun syampu'},{id:'bilas',ic:'🚿',lb:'Bilas bersih'},{id:'lumpur',ic:'💩',lb:'Main lumpur'}) },
-{ t: 'Persediaan Ke Sekolah', d: 'Susun 3 langkah sebelum menaiki bas sekolah.', actor: '👦', mid: '🎒', goal: '🏫', bridge: false, space: false, anim: 'cross', winMid: '🚌', h: 'Kemas buku ke dalam beg.', sol: new Array('beg','kasut','bas'), c: new Array({id:'bas',ic:'🚌',lb:'Naik bas'},{id:'beg',ic:'🎒',lb:'Kemas beg'},{id:'kasut',ic:'👟',lb:'Pakai kasut'},{id:'bantal',ic:'🛌',lb:'Sambung tidur'}) },
-{ t: 'Hantar Surat Pos', d: 'Susun 3 langkah mengepos surat kepada nenek.', actor: '✉️', mid: '📮', goal: '👵', bridge: false, space: false, anim: 'cross', winMid: '🚚', h: 'Tampal setem pada sampul.', sol: new Array('tulis','setem','peti'), c: new Array({id:'peti',ic:'📮',lb:'Masuk peti pos'},{id:'setem',ic:'🏷️',lb:'Tampal setem'},{id:'tulis',ic:'✍️',lb:'Tulis surat'},{id:'koyak',ic:'📄',lb:'Koyak kertas'}) },
-{ t: 'Pinjam Buku Perpustakaan', d: 'Susun 3 langkah meminjam buku cerita.', actor: '📚', mid: '💻', goal: '📖', bridge: false, space: false, anim: 'cross', winMid: '🪪', h: 'Pilih buku dan bawa kad ahli.', sol: new Array('pilih','imbas','baca'), c: new Array({id:'baca',ic:'📖',lb:'Bawa pulang baca'},{id:'imbas',ic:'💻',lb:'Imbas di kaunter'},{id:'pilih',ic:'📚',lb:'Pilih buku'},{id:'bising',ic:'📢',lb:'Jerit kuat'}) },
-{ t: 'Selamatkan Anak Pokok', d: 'Susun 3 langkah menjaga pokok layu di pasu.', actor: '💧', mid: '🥀', goal: '☀️', bridge: false, space: false, anim: 'grow', winMid: '🌳🦋', h: 'Pindahkan ke pasu lebih besar.', sol: new Array('pasu','tanah','siram'), c: new Array({id:'siram',ic:'💧',lb:'Siram air'},{id:'pasu',ic:'🪴',lb:'Tukar pasu besar'},{id:'tanah',ic:'🌱',lb:'Tambah tanah'},{id:'cabut',ic:'🪓',lb:'Cabut akar'}) }
-);
-let chosen = new Array();
+
+function startLogTimeModeTimer() {
+  stopLogTimeModeTimer();
+  if (logDiff !== 'time') return;
+  logTimeLeft = LOG_TIME_SECONDS;
+  document.getElementById('sHint').textContent = '⏱️ Masa: ' + logTimeLeft + 's • +50 Poin';
+  logTimeInterval = setInterval(function() {
+    logTimeLeft--;
+    if (logTimeLeft > 0) {
+      document.getElementById('sHint').textContent = '⏱️ Masa: ' + logTimeLeft + 's • +50 Poin';
+    } else {
+      stopLogTimeModeTimer();
+      tone(180, 0.3, 'sawtooth');
+      const prof = getProfile();
+      prof.log.time.idx = (prof.log.time.idx + 1) % puzzles.length;
+      saveAll();
+      const fb = document.getElementById('fbLog');
+      fb.classList.remove('hidden');
+      fb.className = 'fb err';
+      fb.textContent = '⏰ Masa tamat! Misi seterusnya dimuatkan...';
+      setTimeout(function() {
+        loadLog();
+      }, 1100);
+    }
+  }, 1000);
+}
+
+let chosen = [];
+let hintStepShown = 0;
+
+function getCardLabelById(p, id) {
+  for (let i = 0; i < p.c.length; i++) {
+    if (p.c[i].id === id) return p.c[i].ic + ' ' + p.c[i].lb;
+  }
+  return id;
+}
+
+function useHint() {
+  const prof = getProfile();
+  const tier = prof.log[logDiff];
+  const lIdx = tier.idx % puzzles.length;
+  const p = puzzles[lIdx];
+  const reqSteps = getRequiredSteps(logDiff);
+
+  if (hintStepShown >= reqSteps) {
+    tone(180, 0.2, 'sawtooth');
+    const fb = document.getElementById('fbLog');
+    fb.classList.remove('hidden');
+    fb.className = 'fb err';
+    fb.textContent = '💡 Semua petunjuk langkah untuk misi ini sudah dipaparkan.';
+    return;
+  }
+
+  prof.points = Math.max(0, prof.points - HINT_PENALTY);
+  hintStepShown++;
+  saveAll();
+  syncUI();
+  tone(392, 0.14, 'triangle');
+
+  const stepNo = hintStepShown;
+  const cardText = getCardLabelById(p, p.sol[stepNo - 1]);
+  const fb = document.getElementById('fbLog');
+  fb.classList.remove('hidden');
+  fb.className = 'fb err';
+  fb.textContent = '💡 Hint #' + stepNo + ' (-' + HINT_PENALTY + ' Poin): Langkah ' + stepNo + ' ialah "' + cardText + '".';
+}
+
 function loadLog() {
-const p = puzzles.at(lIdx);
-chosen = new Array();
-document.getElementById('fbLog').classList.add('hidden');
-document.getElementById('btnRun').disabled = false;
-document.getElementById('lTag').textContent = 'Misi Logik ' + (lIdx + 1) + '/' + puzzles.length;
-document.getElementById('lTitle').textContent = p.t;
-document.getElementById('lDesc').textContent = p.d;
-document.getElementById('sHint').textContent = p.h;
-const stage = document.getElementById('animStage');
-stage.className = 'stage' + (p.space ? ' space' : '');
-const actor = document.getElementById('stActor');
-const mid = document.getElementById('stMid');
-const goal = document.getElementById('stGoal');
-const bridge = document.getElementById('stBridge');
-const river = document.getElementById('stRiver');
-actor.className = 'stage-actor';
-mid.className = 'stage-mid';
-goal.className = 'stage-goal';
-actor.textContent = p.actor;
-mid.textContent = p.mid;
-goal.textContent = p.goal;
-if (p.bridge) {
-bridge.className = 'stage-bridge';
-river.classList.remove('hidden');
-} else {
-bridge.className = 'stage-bridge hidden';
-river.classList.add('hidden');
+  stopLogTimeModeTimer();
+  const prof = getProfile();
+  const tier = prof.log[logDiff];
+  const lIdx = tier.idx % puzzles.length;
+  const p = puzzles[lIdx];
+  const reqSteps = getRequiredSteps(logDiff);
+  chosen = [];
+  hintStepShown = 0;
+
+  document.getElementById('fbLog').classList.add('hidden');
+  document.getElementById('btnRun').disabled = false;
+  document.getElementById('lTag').textContent = logDiff === 'time'
+    ? 'Mod Masa • +50 Poin/Misi'
+    : 'Misi Logik ' + (lIdx + 1) + '/' + puzzles.length + ' • ' + getDiffLabel(logDiff);
+  document.getElementById('lTitle').textContent = p.t;
+  document.getElementById('lDesc').textContent = 'Susun ' + reqSteps + ' langkah mengikut urutan betul untuk selesaikan misi.';
+  document.getElementById('sHint').textContent = logDiff === 'time'
+    ? '⏱️ Masa: ' + LOG_TIME_SECONDS + 's • +50 Poin'
+    : 'Misi ' + (lIdx + 1) + ' • ' + reqSteps + ' Langkah';
+
+  const stage = document.getElementById('animStage');
+  stage.className = 'stage' + (p.space ? ' space' : '');
+  const actor = document.getElementById('stActor');
+  const mid = document.getElementById('stMid');
+  const goal = document.getElementById('stGoal');
+  const bridge = document.getElementById('stBridge');
+  const river = document.getElementById('stRiver');
+  actor.className = 'stage-actor' + (p.faceRight ? ' face-right' : '');
+  mid.className = 'stage-mid';
+  goal.className = 'stage-goal';
+  actor.textContent = p.actor;
+  mid.textContent = p.mid;
+  goal.textContent = p.goal;
+
+  if (p.bridge) {
+    bridge.className = 'stage-bridge';
+    river.classList.remove('hidden');
+  } else {
+    bridge.className = 'stage-bridge hidden';
+    river.classList.add('hidden');
+  }
+
+  const poolCount = logDiff === 'hard' ? 6 : (logDiff === 'medium' ? 5 : 4);
+  const pool = p.c.slice(0, Math.min(poolCount, p.c.length));
+  document.getElementById('cardsLbl').textContent = 'Pilih ' + reqSteps + ' kad mengikut susunan betul (' + pool.length + ' kad):';
+
+  const cardsWrap = document.getElementById('cards');
+  cardsWrap.innerHTML = '';
+  pool.forEach(function(x) {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'acard';
+    const bEl = document.createElement('b'); bEl.textContent = x.ic;
+    const sEl = document.createElement('small'); sEl.textContent = x.lb;
+    btn.appendChild(bEl); btn.appendChild(sEl);
+    btn.onclick = function() { pickCard(x); };
+    cardsWrap.appendChild(btn);
+  });
+  drawSlots();
+  if (logDiff === 'time') {
+    startLogTimeModeTimer();
+  }
 }
-const cardsWrap = document.getElementById('cards');
-cardsWrap.innerHTML = '';
-p.c.forEach(function(x, idx) {
-const btn = document.createElement('button');
-btn.type = 'button'; btn.className = 'acard';
-const bEl = document.createElement('b'); bEl.textContent = x.ic;
-const sEl = document.createElement('small'); sEl.textContent = x.lb;
-btn.appendChild(bEl); btn.appendChild(sEl);
-btn.onclick = function() { pickCard(idx); };
-cardsWrap.appendChild(btn);
-});
-drawSlots();
+
+function pickCard(cardObj) {
+  const reqSteps = getRequiredSteps(logDiff);
+  if (chosen.length >= reqSteps) return;
+  tone(440, 0.1);
+  chosen.push(cardObj);
+  drawSlots();
 }
-function pickCard(idx) {
-if (chosen.length >= 3) return;
-tone(440, 0.1); chosen.push(puzzles.at(lIdx).c.at(idx)); drawSlots();
-}
+
 function delSlot(i) {
-if (chosen.at(i)) { tone(300, 0.1); chosen.splice(i, 1); drawSlots(); }
+  if (chosen[i]) {
+    tone(300, 0.1);
+    chosen.splice(i, 1);
+    drawSlots();
+  }
 }
+
 function clearSlots() {
-chosen = new Array(); document.getElementById('fbLog').classList.add('hidden'); drawSlots();
+  chosen = [];
+  document.getElementById('fbLog').classList.add('hidden');
+  drawSlots();
 }
+
 function drawSlots() {
-const slotsWrap = document.getElementById('slots');
-slotsWrap.innerHTML = '';
-for (let i = 0; i < 3; i++) {
-const item = chosen.at(i);
-const box = document.createElement('div');
-if (item) {
-box.className = 'slot filled';
-const icSpan = document.createElement('span'); icSpan.style.fontSize = '1.35rem'; icSpan.textContent = item.ic;
-const lbSpan = document.createElement('span'); lbSpan.textContent = item.lb;
-box.appendChild(icSpan); box.appendChild(lbSpan);
-box.onclick = (function(index) { return function() { delSlot(index); }; })(i);
-} else {
-box.className = 'slot'; box.textContent = 'Langkah ' + (i + 1);
+  const reqSteps = getRequiredSteps(logDiff);
+  const slotsWrap = document.getElementById('slots');
+  slotsWrap.className = 'slots' + (reqSteps === 5 ? ' slots-5' : (reqSteps === 4 ? ' slots-4' : ''));
+  slotsWrap.innerHTML = '';
+  for (let i = 0; i < reqSteps; i++) {
+    const item = chosen[i];
+    const box = document.createElement('div');
+    if (item) {
+      box.className = 'slot filled';
+      const icSpan = document.createElement('span'); icSpan.style.fontSize = '1.15rem'; icSpan.textContent = item.ic;
+      const lbSpan = document.createElement('span'); lbSpan.textContent = item.lb;
+      box.appendChild(icSpan); box.appendChild(lbSpan);
+      box.onclick = (function(index) { return function() { delSlot(index); }; })(i);
+    } else {
+      box.className = 'slot'; box.textContent = (i + 1);
+    }
+    slotsWrap.appendChild(box);
+  }
 }
-slotsWrap.appendChild(box);
-}
-}
+
 function runPlan() {
-const fb = document.getElementById('fbLog');
-fb.classList.remove('hidden');
-if (chosen.length < 3) {
-fb.textContent = '⚠️ Sila pilih cukup 3 kad tindakan dahulu!'; fb.className = 'fb err'; return;
+  const reqSteps = getRequiredSteps(logDiff);
+  const fb = document.getElementById('fbLog');
+  fb.classList.remove('hidden');
+  if (chosen.length < reqSteps) {
+    fb.textContent = '⚠️ Sila pilih cukup ' + reqSteps + ' langkah dahulu!';
+    fb.className = 'fb err';
+    return;
+  }
+
+  const prof = getProfile();
+  const tier = prof.log[logDiff];
+  const lIdx = tier.idx % puzzles.length;
+  const p = puzzles[lIdx];
+  let ok = true;
+  for (let i = 0; i < reqSteps; i++) {
+    if (!chosen[i] || chosen[i].id !== p.sol[i]) ok = false;
+  }
+
+  const actor = document.getElementById('stActor');
+  const mid = document.getElementById('stMid');
+  const bridge = document.getElementById('stBridge');
+  const reward = logDiff === 'time' ? 50 : (logDiff === 'hard' ? 250 : (logDiff === 'medium' ? 200 : 150));
+
+  if (ok) {
+    stopLogTimeModeTimer();
+    document.getElementById('btnRun').disabled = true;
+    if (tier.completed.indexOf(lIdx) === -1) {
+      tier.completed.push(lIdx);
+    }
+    const finishedAllLogInTier = logDiff !== 'time' && tier.completed.length >= puzzles.length;
+    tier.idx = (lIdx + 1) % puzzles.length;
+    prof.points += reward;
+    saveAll();
+    syncUI();
+
+    if (p.bridge) bridge.classList.add('down');
+    setTimeout(function() {
+      mid.textContent = p.winMid;
+      if (p.anim === 'cross') actor.classList.add('anim-cross');
+      if (p.anim === 'fly') mid.classList.add('anim-fly');
+      if (p.anim === 'grow') mid.classList.add('anim-grow');
+    }, p.bridge ? 550 : 150);
+
+    if (finishedAllLogInTier) {
+      launchFireworks();
+      let nextLogName = '';
+      if (logDiff === 'easy') {
+        logDiff = 'medium';
+        nextLogName = 'Sederhana';
+      } else if (logDiff === 'medium') {
+        logDiff = 'hard';
+        nextLogName = 'Susah';
+      }
+      saveAll();
+      syncUI();
+      const msg = nextLogName
+        ? '🎆 Tahniah! Anda ke peringkat seterusnya (' + nextLogName + ')! +' + reward + ' Poin!'
+        : '🎆 Tahniah! Semua peringkat Misi Logik berjaya ditamatkan! +' + reward + ' Poin!';
+      document.getElementById('sHint').textContent = 'Tahniah! Anda ke peringkat seterusnya!';
+      document.getElementById('banner').textContent = msg;
+      fb.textContent = msg;
+      fb.className = 'fb ok';
+    } else {
+      burstConfetti();
+      tone(523.25, 0.15); setTimeout(function() { tone(659.25, 0.15); }, 140); setTimeout(function() { tone(783.99, 0.3); }, 280);
+      document.getElementById('sHint').textContent = 'Berjaya! +' + reward + ' Poin';
+      document.getElementById('banner').textContent = '🌟 Hebat ' + currentUser + '! +' + reward + ' Poin!';
+      fb.textContent = '🎉 Tahniah ' + currentUser + '! Susunan tepat! (+' + reward + ' Poin)';
+      fb.className = 'fb ok';
+    }
+
+    setTimeout(function() {
+      loadLog();
+    }, 2200);
+  } else {
+    tone(180, 0.35, 'sawtooth');
+    actor.classList.remove('anim-shake');
+    void actor.offsetWidth;
+    actor.classList.add('anim-shake');
+    fb.textContent = '❌ Susunan belum tepat. Semua langkah mesti ikut urutan betul!';
+    fb.className = 'fb err';
+  }
 }
-const p = puzzles.at(lIdx);
-let ok = true;
-for (let i = 0; i < 3; i++) if (chosen.at(i).id !== p.sol.at(i)) ok = false;
-const actor = document.getElementById('stActor');
-const mid = document.getElementById('stMid');
-const bridge = document.getElementById('stBridge');
-if (ok) {
-document.getElementById('btnRun').disabled = true;
-addPoints(150);
-tone(523.25, 0.15); setTimeout(function() { tone(659.25, 0.15); }, 140); setTimeout(function() { tone(783.99, 0.3); }, 280);
-if (p.bridge) bridge.classList.add('down');
-setTimeout(function() {
-mid.textContent = p.winMid;
-if (p.anim === 'cross') actor.classList.add('anim-cross');
-if (p.anim === 'fly') mid.classList.add('anim-fly');
-if (p.anim === 'grow') mid.classList.add('anim-grow');
-}, p.bridge ? 550 : 150);
-document.getElementById('sHint').textContent = 'Berjaya! Rancangan tepat sekali! 🎉';
-document.getElementById('banner').textContent = '🌟 Hebat ' + playerName + '! +150 Poin!';
-fb.textContent = '🎉 Tahniah ' + playerName + '! Susunan tepat! (+150 Poin)'; fb.className = 'fb ok';
-setTimeout(function() {
-lIdx = (lIdx + 1) % puzzles.length;
-saveAll();
-loadLog();
-}, 2600);
-} else {
-tone(180, 0.35, 'sawtooth');
-actor.classList.remove('anim-shake');
-void actor.offsetWidth;
-actor.classList.add('anim-shake');
-fb.textContent = '❌ Susunan belum tepat. Fikir langkah mana perlu buat dahulu!'; fb.className = 'fb err';
-}
- }
-loadSave();
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('playerNameInput').addEventListener('input', clearNameError);
+  document.getElementById('btnStartMain').addEventListener('click', startWithInput);
+  document.getElementById('btnContinueOld').addEventListener('click', continueSavedPlayer);
+  document.getElementById('btnNewUser').addEventListener('click', prepareNewUser);
+  document.getElementById('btnBackSplash').addEventListener('click', openUserSwitcher);
+  document.getElementById('btnSwitchUser').addEventListener('click', openUserSwitcher);
+  document.getElementById('tMem').addEventListener('click', function() { setTab('mem'); });
+  document.getElementById('tLog').addEventListener('click', function() { setTab('log'); });
+  document.getElementById('btnToggleMap').addEventListener('click', toggleMap);
+  document.getElementById('btnToggleBoard').addEventListener('click', toggleBoard);
+  document.getElementById('btnReplayMem').addEventListener('click', replayMem);
+  document.getElementById('closeMap').addEventListener('click', toggleMap);
+  document.getElementById('closeBoard').addEventListener('click', toggleBoard);
+  document.getElementById('mDiff-easy').addEventListener('click', function() { setMemDiff('easy'); });
+  document.getElementById('mDiff-medium').addEventListener('click', function() { setMemDiff('medium'); });
+  document.getElementById('mDiff-hard').addEventListener('click', function() { setMemDiff('hard'); });
+  document.getElementById('mDiff-time').addEventListener('click', function() { setMemDiff('time'); });
+  document.getElementById('lDiff-easy').addEventListener('click', function() { setLogDiff('easy'); });
+  document.getElementById('lDiff-medium').addEventListener('click', function() { setLogDiff('medium'); });
+  document.getElementById('lDiff-hard').addEventListener('click', function() { setLogDiff('hard'); });
+  document.getElementById('lDiff-time').addEventListener('click', function() { setLogDiff('time'); });
+  document.getElementById('p0').addEventListener('click', function() { tapPad(0); });
+  document.getElementById('p1').addEventListener('click', function() { tapPad(1); });
+  document.getElementById('p2').addEventListener('click', function() { tapPad(2); });
+  document.getElementById('p3').addEventListener('click', function() { tapPad(3); });
+  document.getElementById('btnMem').addEventListener('click', startMem);
+  document.getElementById('btnUseHint').addEventListener('click', useHint);
+  document.getElementById('btnClearSlots').addEventListener('click', clearSlots);
+  document.getElementById('btnRun').addEventListener('click', runPlan);
+  document.getElementById('playerNameInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      startWithInput();
+    }
+  });
+  loadSave();
+});
 </script>
 </body>
 </html>
