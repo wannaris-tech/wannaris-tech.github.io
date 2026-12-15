@@ -72,6 +72,15 @@
     .dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; min-height: 15px; }
     .dot { width: 13px; height: 13px; border-radius: 50%; background: #e0def0; }
 
+    /* PERMAINAN KAD INGATAN (MEMORY CARD MATCH) */
+    .card-match-wrap { margin: 4px 0 8px; }
+    .bonus-badge { background: linear-gradient(90deg, #ff9f1a, #ffd13b); color: #2c2a4a; font-weight: 700; font-size: 0.78rem; padding: 5px 10px; border-radius: 12px; text-align: center; margin-bottom: 8px; box-shadow: 0 3px 0 #d9a800; }
+    .match-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 8px; }
+    .mcard { height: 64px; border-radius: 14px; border: 2.5px solid #c7c2eb; background: linear-gradient(135deg, #5b46e8, #3828a8); color: #fff; font-family: inherit; font-size: 1.55rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #241975; transition: transform 0.15s, background 0.2s; }
+    .mcard:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #241975; }
+    .mcard.flipped { background: #ffffff; color: #2c2a4a; border-color: #ffd13b; box-shadow: 0 4px 0 #d4a300; }
+    .mcard.matched { background: #d4f8e3; color: #13733e; border-color: #2ecc71; box-shadow: 0 3px 0 #1e8449; cursor: default; }
+
     /* PENTAS ANIMASI MISI LOGIK */
     .stage { position: relative; height: 108px; border-radius: 18px; overflow: hidden; border: 2.5px solid #b5dff7; margin-bottom: 8px; background: linear-gradient(180deg, #cbeeff 0%, #e6f7ff 66%, #68c947 66%, #52b033 100%); }
     .stage.space { background: linear-gradient(180deg, #12183b 0%, #273475 72%, #596275 72%, #3d4454 100%); border-color: #4b5bb5; }
@@ -123,9 +132,9 @@
 <body>
 
 <div class="splash" id="splash">
- <div class="splash-mid">
-   <div style="width: 125px; height: 125px; border-radius: 50%; background: #0a1128; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.18); margin-bottom: 14px; overflow: hidden; border: 4px solid #fff;">
-      <img src="Brain.png" alt="Misi Logik &amp; Memori" style="width: 100%; height: 100%; object-fit: cover;">
+  <div class="splash-mid">
+    <div style="width: 125px; height: 125px; border-radius: 50%; background: #0a1128; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(0,0,0,0.18); margin-bottom: 14px; overflow: hidden; border: 4px solid #fff; font-size: 3.4rem;">
+      <img src="Brain.png" alt="Misi Logik &amp; Memori" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentNode.textContent='🧠';">
     </div>
     <h1 class="splash-title">Misi Logik<br>&amp; Memori</h1>
     <p class="splash-sub">Cabaran Minda Anak &amp; Keluarga</p>
@@ -139,7 +148,7 @@
     <div class="save-badge" id="saveInfo">💾 Nama &amp; poin disimpan automatik</div>
   </div>
   <div class="copy">
-   <img src="logo.png" alt="Logo CelikPlay" style="width: 96px; height: 96px; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); border: 3px solid #fff;" onerror="this.style.display='none'">
+    <img src="logo.png" alt="Logo CelikPlay" style="width: 96px; height: 96px; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); border: 3px solid #fff;" onerror="this.style.display='none'">
     © 2026 CelikPlay. Hak Cipta Terpelihara. Dikendalikan oleh Nurwan Trading.<br>
     Untuk kegunaan keluarga pembeli sahaja. Dilarang mengedar atau menjual semula tanpa kebenaran.
   </div>
@@ -200,14 +209,22 @@
 
       <h2>Ingat Susunan Corak!</h2>
       <p class="desc" id="memDesc">Selesaikan 15 Level Mudah untuk membuka Sederhana, dan tamatkan Sederhana untuk membuka Susah!</p>
-      <div class="mem-grid">
-        <button type="button" class="pad" id="p0"><span id="ic0">🍎</span><b id="lb0">Epal</b></button>
-        <button type="button" class="pad" id="p1"><span id="ic1">🫐</span><b id="lb1">Beri</b></button>
-        <button type="button" class="pad" id="p2"><span id="ic2">🍌</span><b id="lb2">Pisang</b></button>
-        <button type="button" class="pad" id="p3"><span id="ic3">🥝</span><b id="lb3">Kiwi</b></button>
+      <div id="patternPlayArea">
+        <div class="mem-grid">
+          <button type="button" class="pad" id="p0"><span id="ic0">🍎</span><b id="lb0">Epal</b></button>
+          <button type="button" class="pad" id="p1"><span id="ic1">🫐</span><b id="lb1">Beri</b></button>
+          <button type="button" class="pad" id="p2"><span id="ic2">🍌</span><b id="lb2">Pisang</b></button>
+          <button type="button" class="pad" id="p3"><span id="ic3">🥝</span><b id="lb3">Kiwi</b></button>
+        </div>
+        <div class="dots" id="dots"></div>
+        <button type="button" class="btn-go" id="btnMem">▶️ Mula Level 1 (Mudah)</button>
       </div>
-      <div class="dots" id="dots"></div>
-      <button type="button" class="btn-go" id="btnMem">▶️ Mula Level 1 (Mudah)</button>
+
+      <div class="card-match-wrap hidden" id="cardMatchArea">
+        <div class="bonus-badge" id="cardMatchHeader">🎴 Pusingan Bonus Kad Ingatan 1/2 (+80 Poin)</div>
+        <div class="match-grid" id="matchGrid"></div>
+      </div>
+
       <div class="fb hidden" id="fbMem"></div>
     </div>
 
@@ -356,6 +373,31 @@ const puzzles = [
   { t: 'Pinjam Buku Perpustakaan', d: 'Susun langkah meminjam buku cerita.', actor: '📚', faceRight: false, mid: '💻', goal: '📖', bridge: false, space: false, anim: 'cross', winMid: '🪪', sol: ['pilih','kad','imbas','baca','pulang'], c: [{id:'pilih',ic:'📚',lb:'Pilih buku'},{id:'kad',ic:'🪪',lb:'Bawa kad ahli'},{id:'imbas',ic:'💻',lb:'Imbas di kaunter'},{id:'baca',ic:'📖',lb:'Baca di rumah'},{id:'pulang',ic:'🔄',lb:'Pulang tepat masa'},{id:'bising',ic:'📢',lb:'Jerit kuat'}] },
   { t: 'Selamatkan Anak Pokok', d: 'Susun langkah menjaga pokok layu di pasu.', actor: '💧', faceRight: false, mid: '🥀', goal: '☀️', bridge: false, space: false, anim: 'grow', winMid: '🌳🦋', sol: ['pasu','tanah','letak','siram','cahaya'], c: [{id:'pasu',ic:'🪴',lb:'Tukar pasu besar'},{id:'tanah',ic:'🌱',lb:'Tambah tanah'},{id:'letak',ic:'📍',lb:'Letak di sudut'},{id:'siram',ic:'💧',lb:'Siram air'},{id:'cahaya',ic:'☀️',lb:'Beri cahaya pagi'},{id:'cabut',ic:'🪓',lb:'Cabut akar'}] }
 ];
+
+/* SOALAN KHAS MOD MASA MISI LOGIK (BERBEZA DARIPADA MUDAH, SEDERHANA & SUSAH) */
+const timePuzzles = [
+  { t: 'Sarapan Pagi Sihat', actor: '🥣', faceRight: false, mid: '🥛', goal: '😋', bridge: false, space: false, anim: 'grow', winMid: '💪✨', sol: ['mangkuk','bijirin','susu'], c: [{id:'mangkuk',ic:'🥣',lb:'Ambil mangkuk'},{id:'bijirin',ic:'🌾',lb:'Tuang bijirin'},{id:'susu',ic:'🥛',lb:'Tuang susu'},{id:'mainan',ic:'🧸',lb:'Letak mainan'}] },
+  { t: 'Kemas Bilik Tidur', actor: '🛏️', faceRight: false, mid: '🧸', goal: '✨', bridge: false, space: false, anim: 'grow', winMid: '🌟🏠', sol: ['selimut','bantal','mainan'], c: [{id:'selimut',ic:'🛌',lb:'Lipat selimut'},{id:'bantal',ic:'🛋️',lb:'Susun bantal'},{id:'mainan',ic:'🧺',lb:'Simpan mainan'},{id:'sepah',ic:'💥',lb:'Tabur kertas'}] },
+  { t: 'Sedia Melukis Gambar', actor: '🎨', faceRight: false, mid: '🖌️', goal: '🖼️', bridge: false, space: false, anim: 'grow', winMid: '🌈🎨', sol: ['kertas','warna','lukis'], c: [{id:'kertas',ic:'📄',lb:'Sedia kertas'},{id:'warna',ic:'🎨',lb:'Buka cat warna'},{id:'lukis',ic:'🖌️',lb:'Mula melukis'},{id:'gunting',ic:'✂️',lb:'Gunting meja'}] },
+  { t: 'Basuh Baju Kotor', actor: '👕', faceRight: false, mid: '🧺', goal: '☀️', bridge: false, space: false, anim: 'cross', winMid: '👕✨', sol: ['masuk','sabun','sidai'], c: [{id:'masuk',ic:'🧺',lb:'Masuk mesin'},{id:'sabun',ic:'🧼',lb:'Letak sabun'},{id:'sidai',ic:'☀️',lb:'Sidai jemuran'},{id:'lumpur',ic:'💩',lb:'Pijak baju'}] },
+  { t: 'Bancuh Air Oren Sejuk', actor: '🍊', faceRight: false, mid: '🥤', goal: '🧊', bridge: false, space: false, anim: 'grow', winMid: '🍹✨', sol: ['perah','air','ais'], c: [{id:'perah',ic:'🍊',lb:'Perah oren'},{id:'air',ic:'💧',lb:'Tambah air'},{id:'ais',ic:'🧊',lb:'Masukkan ais'},{id:'garam',ic:'🧂',lb:'Tuang garam'}] },
+  { t: 'Menunggang Basikal Selamat', actor: '🚲', faceRight: true, mid: '⛑️', goal: '🏞️', bridge: false, space: false, anim: 'cross', winMid: '🏅', sol: ['topi','brek','kayuh'], c: [{id:'topi',ic:'⛑️',lb:'Pakai topi keledar'},{id:'brek',ic:'🔧',lb:'Periksa brek'},{id:'kayuh',ic:'🚲',lb:'Kayuh perlahan'},{id:'lepas',ic:'🙈',lb:'Lepas tangan'}] },
+  { t: 'Isi Bateri Lampu Suluh', actor: '🔦', faceRight: false, mid: '🔋', goal: '💡', bridge: false, space: false, anim: 'grow', winMid: '🔦✨', sol: ['buka','bateri','suis'], c: [{id:'buka',ic:'🔓',lb:'Buka penutup'},{id:'bateri',ic:'🔋',lb:'Pasang bateri'},{id:'suis',ic:'💡',lb:'Tekan suis'},{id:'rendam',ic:'💦',lb:'Rendam air'}] },
+  { t: 'Jaga Kesihatan Mata', actor: '📖', faceRight: false, mid: '💡', goal: '👀', bridge: false, space: false, anim: 'grow', winMid: '😊🌟', sol: ['lampu','jarak','rehat'], c: [{id:'lampu',ic:'💡',lb:'Pasang lampu cerah'},{id:'jarak',ic:'📏',lb:'Jarakkan buku'},{id:'rehat',ic:'🌿',lb:'Rehatkan mata'},{id:'gelap',ic:'🌑',lb:'Baca dalam gelap'}] },
+  { t: 'Beri Makan Ikan Akuarium', actor: '🐠', faceRight: false, mid: '🥫', goal: '🫧', bridge: false, space: false, anim: 'grow', winMid: '🐠💖', sol: ['ambil','tabur','tutup'], c: [{id:'ambil',ic:'🥫',lb:'Ambil makanan ikan'},{id:'tabur',ic:'🤏',lb:'Tabur sedikit'},{id:'tutup',ic:'🔒',lb:'Tutup tin rapat'},{id:'sabun',ic:'🧼',lb:'Tuang sabun'}] },
+  { t: 'Pulang Dari Hujan', actor: '☂️', faceRight: false, mid: '🚪', goal: '🏠', bridge: false, space: false, anim: 'cross', winMid: ' خشک✅', sol: ['tutuppayung','kasut','lapkaki'], c: [{id:'tutuppayung',ic:'☂️',lb:'Tutup payung luar'},{id:'kasut',ic:'👟',lb:'Tanggalkan kasut'},{id:'lapkaki',ic:'🧻',lb:'Lap kaki kering'},{id:'lompat',ic:'💦',lb:'Lompat atas sofa'}] }
+];
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
 
 function createDefaultProfile(name) {
   return {
@@ -723,32 +765,184 @@ function stopMemTimeModeTimer() {
   }
 }
 
+let bonusState = { active: false, round: 1, totalRounds: 2, nextTier: '' };
+let timeMixIsCard = false;
+let matchCards = [];
+let flippedIndices = [];
+let matchedCount = 0;
+let lockBoard = false;
+
 function resetMemPlayState() {
   showing = false;
   canTap = false;
+  lockBoard = false;
   const btnMem = document.getElementById('btnMem');
   if (btnMem) btnMem.disabled = false;
+}
+
+function showPatternArea() {
+  document.getElementById('patternPlayArea').classList.remove('hidden');
+  document.getElementById('cardMatchArea').classList.add('hidden');
+}
+
+function showCardMatchArea() {
+  document.getElementById('patternPlayArea').classList.add('hidden');
+  document.getElementById('cardMatchArea').classList.remove('hidden');
+}
+
+function startCardMatchRound(isBonus, roundNo, totalRounds) {
+  showCardMatchArea();
+  const header = document.getElementById('cardMatchHeader');
+  header.textContent = isBonus
+    ? '🎴 Pusingan Bonus Kad Ingatan ' + roundNo + '/' + totalRounds + ' (+80 Poin)'
+    : '🎴 Mod Masa: Padankan Kad Ingatan (+50 Poin)';
+
+  const tIdx = Math.floor(Math.random() * themes.length);
+  const icons = themes[tIdx].items.map(function(it) { return it.ic; });
+  const deck = shuffleArray(icons.concat(icons));
+
+  matchCards = deck;
+  flippedIndices = [];
+  matchedCount = 0;
+  lockBoard = false;
+
+  const grid = document.getElementById('matchGrid');
+  grid.innerHTML = '';
+  deck.forEach(function(ic, idx) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mcard';
+    btn.textContent = '❓';
+    btn.onclick = function() { flipMatchCard(idx, btn); };
+    grid.appendChild(btn);
+  });
+}
+
+function flipMatchCard(idx, btn) {
+  if (lockBoard) return;
+  if (btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+  if (memDiff === 'time' && memTimeLeft <= 0) return;
+
+  btn.classList.add('flipped');
+  btn.textContent = matchCards[idx];
+  tone(440 + idx * 30, 0.12, 'triangle');
+  flippedIndices.push({ idx: idx, btn: btn });
+
+  if (flippedIndices.length === 2) {
+    lockBoard = true;
+    const first = flippedIndices[0];
+    const second = flippedIndices[1];
+
+    if (matchCards[first.idx] === matchCards[second.idx]) {
+      setTimeout(function() {
+        first.btn.classList.remove('flipped');
+        second.btn.classList.remove('flipped');
+        first.btn.classList.add('matched');
+        second.btn.classList.add('matched');
+        matchedCount += 2;
+        flippedIndices = [];
+        lockBoard = false;
+        tone(659.25, 0.14);
+
+        if (matchedCount === matchCards.length) {
+          onCardMatchComplete();
+        }
+      }, 320);
+    } else {
+      setTimeout(function() {
+        first.btn.classList.remove('flipped');
+        second.btn.classList.remove('flipped');
+        first.btn.textContent = '❓';
+        second.btn.textContent = '❓';
+        flippedIndices = [];
+        lockBoard = false;
+        tone(220, 0.16, 'sawtooth');
+      }, 650);
+    }
+  }
+}
+
+function onCardMatchComplete() {
+  const prof = getProfile();
+  const fb = document.getElementById('fbMem');
+  fb.classList.remove('hidden');
+  fb.className = 'fb ok';
+
+  if (bonusState.active) {
+    const bonusPts = 80;
+    prof.points += bonusPts;
+    saveAll();
+    syncUI();
+    burstConfetti();
+    tone(783.99, 0.25);
+
+    if (bonusState.round < bonusState.totalRounds) {
+      bonusState.round++;
+      fb.textContent = '🎉 Bonus 1 selesai (+' + bonusPts + ' Poin)! Sedia untuk Bonus 2...';
+      setTimeout(function() {
+        fb.classList.add('hidden');
+        startCardMatchRound(true, bonusState.round, bonusState.totalRounds);
+      }, 1100);
+    } else {
+      const nextTierKey = bonusState.nextTier;
+      bonusState = { active: false, round: 1, totalRounds: 2, nextTier: '' };
+      if (nextTierKey) {
+        memDiff = nextTierKey;
+      }
+      saveAll();
+      syncUI();
+      showPatternArea();
+      const msg = nextTierKey
+        ? '🎆 Tahniah! Anda ke peringkat seterusnya (' + getDiffLabel(memDiff) + ')! +' + bonusPts + ' Poin!'
+        : '🎆 Tahniah! Semua peringkat Memori & Bonus selesai! +' + bonusPts + ' Poin!';
+      document.getElementById('banner').textContent = msg;
+      fb.textContent = msg;
+    }
+    return;
+  }
+
+  if (memDiff === 'time') {
+    const earnedTime = 50;
+    prof.points += earnedTime;
+    saveAll();
+    syncUI();
+    burstConfetti();
+    tone(783.99, 0.22);
+    fb.textContent = '🎉 Padanan tepat! +' + earnedTime + ' Poin! Seterusnya: Susunan Corak!';
+    setTimeout(function() {
+      if (memDiff === 'time' && memTimeLeft > 0) {
+        fb.classList.add('hidden');
+        timeMixIsCard = false;
+        showPatternArea();
+        startMem();
+      }
+    }, 800);
+  }
 }
 
 function startMemTimeMode() {
   stopMemTimeModeTimer();
   resetMemPlayState();
+  bonusState = { active: false, round: 1, totalRounds: 2, nextTier: '' };
+  timeMixIsCard = false;
+  showPatternArea();
   seq = [];
   uSeq = [];
   memTimeThemeIdx = Math.floor(Math.random() * themes.length);
   applyTheme();
   drawDots();
   memTimeLeft = MEM_TIME_SECONDS;
-  document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Tanpa Level (+50 Poin)';
+  document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Campuran Memori + Kad (+50 Poin)';
   memTimeInterval = setInterval(function() {
     memTimeLeft--;
     if (memTimeLeft > 0) {
       if (!showing) {
-        document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Tanpa Level (+50 Poin)';
+        document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Campuran Memori + Kad (+50 Poin)';
       }
     } else {
       stopMemTimeModeTimer();
       resetMemPlayState();
+      showPatternArea();
       seq = [];
       uSeq = [];
       drawDots();
@@ -757,7 +951,7 @@ function startMemTimeMode() {
       const fb = document.getElementById('fbMem');
       fb.classList.remove('hidden');
       fb.className = 'fb err';
-      fb.textContent = '⏰ Masa tamat! Tekan butang Mula Susunan Masa untuk main semula.';
+      fb.textContent = '⏰ Masa tamat! Tekan butang Mula Campuran Masa untuk main semula.';
     }
   }, 1000);
 }
@@ -775,6 +969,8 @@ function setMemDiff(d) {
   }
   stopMemTimeModeTimer();
   resetMemPlayState();
+  bonusState = { active: false, round: 1, totalRounds: 2, nextTier: '' };
+  showPatternArea();
   memDiff = d;
   document.getElementById('fbMem').classList.add('hidden');
   seq = [];
@@ -812,7 +1008,7 @@ function setLogDiff(d) {
   logDiff = d;
   syncDiffButtons();
   saveAll();
-  loadLog();
+  loadLog(false);
 }
 
 function syncDiffButtons() {
@@ -861,7 +1057,7 @@ function syncDiffButtons() {
 
 function getMemConfig(lv, diff) {
   if (diff === 'time') {
-    return { len: 4, speed: 520, mult: 0 };
+    return { len: 4, speed: 500, mult: 0 };
   }
   let baseLen = 3;
   let speed = 650;
@@ -901,7 +1097,7 @@ function applyTheme() {
     document.getElementById('lb' + i).textContent = item.lb;
   }
   if (memDiff === 'time') {
-    document.getElementById('mTag').textContent = 'Mod Masa • Tanpa Level • ' + th.name;
+    document.getElementById('mTag').textContent = 'Mod Masa • Memori + Kad • ' + th.name;
   } else {
     const tier = prof.mem[memDiff];
     document.getElementById('mTag').textContent = 'Level ' + tier.level + '/' + LEVELS_PER_TIER + ' • ' + getDiffLabel(memDiff) + ' • ' + th.name;
@@ -916,7 +1112,7 @@ function syncUI() {
   const btnMem = document.getElementById('btnMem');
   if (!showing) btnMem.disabled = false;
   if (memDiff === 'time') {
-    btnMem.textContent = '▶️ Mula Susunan Masa';
+    btnMem.textContent = '▶️ Mula Campuran Masa';
   } else {
     const tier = prof.mem[memDiff];
     btnMem.textContent = '▶️ Mula Level ' + tier.level + ' (' + getDiffLabel(memDiff) + ')';
@@ -948,13 +1144,14 @@ function setTab(m) {
     if (memDiff === 'time') {
       startMemTimeMode();
     } else {
+      showPatternArea();
       const tier = prof.mem[memDiff];
       document.getElementById('banner').textContent = 'Jom cabar Level ' + tier.level + ' (' + getDiffLabel(memDiff) + '), ' + currentUser + '! 🎨';
     }
   } else {
     stopMemTimeModeTimer();
     document.getElementById('banner').textContent = 'Susun langkah terbaik (' + getDiffLabel(logDiff) + '), ' + currentUser + '! 🧠';
-    loadLog();
+    loadLog(false);
   }
 }
 
@@ -962,11 +1159,12 @@ const freqs = [261.63, 329.63, 392.00, 523.25];
 let seq = [], uSeq = [], showing = false, canTap = false;
 
 function startMem() {
-  if (showing) return;
+  if (showing || bonusState.active) return;
   const prof = getProfile();
   if (memDiff === 'time' && !memTimeInterval) {
     startMemTimeMode();
   }
+  showPatternArea();
   const lvRef = (memDiff === 'time') ? 1 : prof.mem[memDiff].level;
   document.getElementById('fbMem').classList.add('hidden');
   const cfg = getMemConfig(lvRef, memDiff);
@@ -978,6 +1176,7 @@ function startMem() {
 }
 
 function replayMem() {
+  if (bonusState.active) return;
   if (seq.length && !showing) { uSeq = []; drawDots(); playSeq(); }
 }
 
@@ -1055,10 +1254,15 @@ function tapPad(i) {
       syncUI();
       burstConfetti();
       tone(587.33, 0.15); setTimeout(function() { tone(783.99, 0.3); }, 150);
-      fb.textContent = '🎉 Tepat! +' + earnedTime + ' Poin (Mod Masa)!';
+      fb.textContent = '🎉 Tepat! +' + earnedTime + ' Poin! Seterusnya: Kad Ingatan!';
       fb.className = 'fb ok';
-      document.getElementById('btnMem').disabled = false;
-      document.getElementById('btnMem').textContent = '▶️ Susunan Seterusnya';
+      setTimeout(function() {
+        if (memDiff === 'time' && memTimeLeft > 0) {
+          fb.classList.add('hidden');
+          timeMixIsCard = true;
+          startCardMatchRound(false, 1, 1);
+        }
+      }, 750);
       return;
     }
 
@@ -1084,24 +1288,16 @@ function tapPad(i) {
 
     if (finishedAllInTier) {
       launchFireworks();
-      let nextTierName = '';
-      if (memDiff === 'easy') {
-        memDiff = 'medium';
-        nextTierName = 'Sederhana';
-      } else if (memDiff === 'medium') {
-        memDiff = 'hard';
-        nextTierName = 'Susah';
-      }
-      saveAll();
-      syncUI();
-      const msg = nextTierName
-        ? '🎆 Tahniah! Anda ke peringkat seterusnya (' + nextTierName + ')! +' + earned + ' Poin!'
-        : '🎆 Tahniah! Semua peringkat Memori berjaya ditamatkan! +' + earned + ' Poin!';
+      const nextTierKey = memDiff === 'easy' ? 'medium' : (memDiff === 'medium' ? 'hard' : '');
+      bonusState = { active: true, round: 1, totalRounds: 2, nextTier: nextTierKey };
+      const msg = '🎆 Tahniah! Tamat semua Level ' + getDiffLabel(memDiff) + ' (+' + earned + ' Poin)! Buka 2 Bonus Kad Ingatan!';
       document.getElementById('banner').textContent = msg;
       fb.textContent = msg;
       fb.className = 'fb ok';
-      document.getElementById('btnMem').disabled = false;
-      document.getElementById('btnMem').textContent = '▶️ Mula Level ' + prof.mem[memDiff].level + ' (' + getDiffLabel(memDiff) + ')';
+      setTimeout(function() {
+        fb.classList.add('hidden');
+        startCardMatchRound(true, 1, 2);
+      }, 1400);
     } else {
       burstConfetti();
       tone(587.33, 0.15); setTimeout(function() { tone(783.99, 0.3); }, 150);
@@ -1122,6 +1318,12 @@ function getRequiredSteps(diff) {
   return 3;
 }
 
+function getActivePuzzleList(diff) {
+  return diff === 'time' ? timePuzzles : puzzles;
+}
+
+let logTimeSolvedCount = 0;
+
 function stopLogTimeModeTimer() {
   if (logTimeInterval) {
     clearInterval(logTimeInterval);
@@ -1133,24 +1335,22 @@ function startLogTimeModeTimer() {
   stopLogTimeModeTimer();
   if (logDiff !== 'time') return;
   logTimeLeft = LOG_TIME_SECONDS;
-  document.getElementById('sHint').textContent = '⏱️ Masa: ' + logTimeLeft + 's • +50 Poin';
+  logTimeSolvedCount = 0;
+  document.getElementById('sHint').textContent = '⏱️ ' + logTimeLeft + 's • Betul: ' + logTimeSolvedCount + ' (+' + (logTimeSolvedCount * 50) + ' Poin)';
   logTimeInterval = setInterval(function() {
     logTimeLeft--;
     if (logTimeLeft > 0) {
-      document.getElementById('sHint').textContent = '⏱️ Masa: ' + logTimeLeft + 's • +50 Poin';
+      document.getElementById('sHint').textContent = '⏱️ ' + logTimeLeft + 's • Betul: ' + logTimeSolvedCount + ' (+' + (logTimeSolvedCount * 50) + ' Poin)';
     } else {
       stopLogTimeModeTimer();
-      tone(180, 0.3, 'sawtooth');
-      const prof = getProfile();
-      prof.log.time.idx = (prof.log.time.idx + 1) % puzzles.length;
-      saveAll();
+      tone(180, 0.35, 'sawtooth');
+      document.getElementById('btnRun').disabled = true;
+      const totalEarned = logTimeSolvedCount * 50;
+      document.getElementById('sHint').textContent = '⏰ Masa Tamat! Jumlah: +' + totalEarned + ' Poin';
       const fb = document.getElementById('fbLog');
       fb.classList.remove('hidden');
-      fb.className = 'fb err';
-      fb.textContent = '⏰ Masa tamat! Misi seterusnya dimuatkan...';
-      setTimeout(function() {
-        loadLog();
-      }, 1100);
+      fb.className = 'fb ok';
+      fb.textContent = '⏰ Masa 30s tamat! Anda jawab ' + logTimeSolvedCount + ' soalan betul (+' + totalEarned + ' Poin). Tekan Padam/Masa untuk main lagi!';
     }
   }, 1000);
 }
@@ -1168,8 +1368,9 @@ function getCardLabelById(p, id) {
 function useHint() {
   const prof = getProfile();
   const tier = prof.log[logDiff];
-  const lIdx = tier.idx % puzzles.length;
-  const p = puzzles[lIdx];
+  const list = getActivePuzzleList(logDiff);
+  const lIdx = tier.idx % list.length;
+  const p = list[lIdx];
   const reqSteps = getRequiredSteps(logDiff);
 
   if (hintStepShown >= reqSteps) {
@@ -1195,12 +1396,15 @@ function useHint() {
   fb.textContent = '💡 Hint #' + stepNo + ' (-' + HINT_PENALTY + ' Poin): Langkah ' + stepNo + ' ialah "' + cardText + '".';
 }
 
-function loadLog() {
-  stopLogTimeModeTimer();
+function loadLog(keepTimeTimer) {
+  if (!keepTimeTimer) {
+    stopLogTimeModeTimer();
+  }
   const prof = getProfile();
   const tier = prof.log[logDiff];
-  const lIdx = tier.idx % puzzles.length;
-  const p = puzzles[lIdx];
+  const list = getActivePuzzleList(logDiff);
+  const lIdx = tier.idx % list.length;
+  const p = list[lIdx];
   const reqSteps = getRequiredSteps(logDiff);
   chosen = [];
   hintStepShown = 0;
@@ -1208,12 +1412,12 @@ function loadLog() {
   document.getElementById('fbLog').classList.add('hidden');
   document.getElementById('btnRun').disabled = false;
   document.getElementById('lTag').textContent = logDiff === 'time'
-    ? 'Mod Masa • +50 Poin/Misi'
-    : 'Misi Logik ' + (lIdx + 1) + '/' + puzzles.length + ' • ' + getDiffLabel(logDiff);
+    ? 'Mod Masa (30s) • +50 Poin/Soalan'
+    : 'Misi Logik ' + (lIdx + 1) + '/' + list.length + ' • ' + getDiffLabel(logDiff);
   document.getElementById('lTitle').textContent = p.t;
   document.getElementById('lDesc').textContent = 'Susun ' + reqSteps + ' langkah mengikut urutan betul untuk selesaikan misi.';
   document.getElementById('sHint').textContent = logDiff === 'time'
-    ? '⏱️ Masa: ' + LOG_TIME_SECONDS + 's • +50 Poin'
+    ? '⏱️ ' + logTimeLeft + 's • Betul: ' + logTimeSolvedCount + ' (+' + (logTimeSolvedCount * 50) + ' Poin)'
     : 'Misi ' + (lIdx + 1) + ' • ' + reqSteps + ' Langkah';
 
   const stage = document.getElementById('animStage');
@@ -1239,8 +1443,9 @@ function loadLog() {
   }
 
   const poolCount = logDiff === 'hard' ? 6 : (logDiff === 'medium' ? 5 : 4);
-  const pool = p.c.slice(0, Math.min(poolCount, p.c.length));
-  document.getElementById('cardsLbl').textContent = 'Pilih ' + reqSteps + ' kad mengikut susunan betul (' + pool.length + ' kad):';
+  /* SUSUNAN KAD DIACAK SECARA RAWAK SUPAYA TIDAK TERLALU MUDAH */
+  const pool = shuffleArray(p.c.slice(0, Math.min(poolCount, p.c.length)));
+  document.getElementById('cardsLbl').textContent = 'Pilih ' + reqSteps + ' kad mengikut susunan betul (' + pool.length + ' kad rawak):';
 
   const cardsWrap = document.getElementById('cards');
   cardsWrap.innerHTML = '';
@@ -1254,7 +1459,7 @@ function loadLog() {
     cardsWrap.appendChild(btn);
   });
   drawSlots();
-  if (logDiff === 'time') {
+  if (logDiff === 'time' && !keepTimeTimer) {
     startLogTimeModeTimer();
   }
 }
@@ -1306,6 +1511,11 @@ function runPlan() {
   const reqSteps = getRequiredSteps(logDiff);
   const fb = document.getElementById('fbLog');
   fb.classList.remove('hidden');
+  if (logDiff === 'time' && logTimeLeft <= 0) {
+    fb.textContent = '⏰ Masa telah tamat! Tekan tab Masa di atas untuk pusingan 30s baharu.';
+    fb.className = 'fb err';
+    return;
+  }
   if (chosen.length < reqSteps) {
     fb.textContent = '⚠️ Sila pilih cukup ' + reqSteps + ' langkah dahulu!';
     fb.className = 'fb err';
@@ -1314,8 +1524,9 @@ function runPlan() {
 
   const prof = getProfile();
   const tier = prof.log[logDiff];
-  const lIdx = tier.idx % puzzles.length;
-  const p = puzzles[lIdx];
+  const list = getActivePuzzleList(logDiff);
+  const lIdx = tier.idx % list.length;
+  const p = list[lIdx];
   let ok = true;
   for (let i = 0; i < reqSteps; i++) {
     if (!chosen[i] || chosen[i].id !== p.sol[i]) ok = false;
@@ -1327,13 +1538,17 @@ function runPlan() {
   const reward = logDiff === 'time' ? 50 : (logDiff === 'hard' ? 250 : (logDiff === 'medium' ? 200 : 150));
 
   if (ok) {
-    stopLogTimeModeTimer();
+    if (logDiff !== 'time') {
+      stopLogTimeModeTimer();
+    } else {
+      logTimeSolvedCount++;
+    }
     document.getElementById('btnRun').disabled = true;
     if (tier.completed.indexOf(lIdx) === -1) {
       tier.completed.push(lIdx);
     }
     const finishedAllLogInTier = logDiff !== 'time' && tier.completed.length >= puzzles.length;
-    tier.idx = (lIdx + 1) % puzzles.length;
+    tier.idx = (lIdx + 1) % list.length;
     prof.points += reward;
     saveAll();
     syncUI();
@@ -1344,7 +1559,7 @@ function runPlan() {
       if (p.anim === 'cross') actor.classList.add('anim-cross');
       if (p.anim === 'fly') mid.classList.add('anim-fly');
       if (p.anim === 'grow') mid.classList.add('anim-grow');
-    }, p.bridge ? 550 : 150);
+    }, p.bridge ? 350 : 100);
 
     if (finishedAllLogInTier) {
       launchFireworks();
@@ -1365,6 +1580,20 @@ function runPlan() {
       document.getElementById('banner').textContent = msg;
       fb.textContent = msg;
       fb.className = 'fb ok';
+      setTimeout(function() {
+        loadLog(false);
+      }, 2200);
+    } else if (logDiff === 'time') {
+      burstConfetti();
+      tone(587.33, 0.12); setTimeout(function() { tone(783.99, 0.2); }, 110);
+      document.getElementById('banner').textContent = '⚡ Pantas ' + currentUser + '! +' + reward + ' Poin!';
+      fb.textContent = '🎉 Betul! +' + reward + ' Poin! Terus ke soalan seterusnya...';
+      fb.className = 'fb ok';
+      setTimeout(function() {
+        if (logDiff === 'time' && logTimeLeft > 0) {
+          loadLog(true);
+        }
+      }, 650);
     } else {
       burstConfetti();
       tone(523.25, 0.15); setTimeout(function() { tone(659.25, 0.15); }, 140); setTimeout(function() { tone(783.99, 0.3); }, 280);
@@ -1372,11 +1601,10 @@ function runPlan() {
       document.getElementById('banner').textContent = '🌟 Hebat ' + currentUser + '! +' + reward + ' Poin!';
       fb.textContent = '🎉 Tahniah ' + currentUser + '! Susunan tepat! (+' + reward + ' Poin)';
       fb.className = 'fb ok';
+      setTimeout(function() {
+        loadLog(false);
+      }, 2200);
     }
-
-    setTimeout(function() {
-      loadLog();
-    }, 2200);
   } else {
     tone(180, 0.35, 'sawtooth');
     actor.classList.remove('anim-shake');
