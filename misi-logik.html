@@ -892,7 +892,7 @@
 
       <div class="panel-box hidden" id="logTimeBoardBox">
         <div class="panel-title">
-          <span>🏆 Top 5 Terpantas (Mod Masa 100s)</span>
+          <span>🏆 Top 5 Terpantas (Mod Masa 45s)</span>
           <span style="display:inline-flex;align-items:center;gap:6px;">
             <button type="button" class="btn-sm" id="btnResetLogTimeBoard" style="padding:2px 7px;font-size:0.68rem;">Reset</button>
             <span id="closeLogTimeBoard" style="cursor:pointer">✖</span>
@@ -905,7 +905,7 @@
             <button type="button" class="btn-sm" id="btnOkResetLogTime" style="padding:3px 10px;font-size:0.72rem;background:#e05646;color:#fff;border-color:#b8382c;border-bottom-color:#8a241b;">OK</button>
           </div>
         </div>
-        <div id="logTimeBoardList">Belum ada rekod Mod Masa 100s.</div>
+        <div id="logTimeBoardList">Belum ada rekod Mod Masa 45s.</div>
       </div>
 
       <h2 id="lTitle">Jambatan Angkat Sungai</h2>
@@ -935,8 +935,10 @@
   // Konfigurasi utama permainan dan pemboleh ubah keadaan
   const STORAGE_KEY = 'celikplay_pro_v9';
   const LEVELS_PER_TIER = 15;
-  const LOG_TIME_SECONDS = 100;
-  const MEM_TIME_SECONDS = 35;
+  const LOG_TIME_SECONDS = 45;
+  const MEM_TIME_SECONDS = 45;
+  const TIME_BONUS_SECONDS = 5;
+  const TIME_PENALTY_SECONDS = 3;
   const HINT_PENALTY = 25;
   const VALID_DIFFS = ['easy', 'medium', 'hard', 'time'];
   const freqs = [261.63, 329.63, 392.00, 523.25];
@@ -2336,7 +2338,7 @@
       .slice(0, 5);
 
     if (list.length === 0) {
-      box.textContent = 'Belum ada rekod Mod Masa 100s. Jawab seberapa banyak soalan!';
+      box.textContent = 'Belum ada rekod Mod Masa 45s. Jawab seberapa banyak soalan!';
       return;
     }
 
@@ -2744,6 +2746,18 @@
           flippedIndices = [];
           lockBoard = false;
           tone(220, 0.16, 'sawtooth');
+          if (memDiff === 'time') {
+            memTimeLeft = Math.max(0, memTimeLeft - TIME_PENALTY_SECONDS);
+            if (memTimeLeft <= 0) {
+              endMemTimeMode();
+              return;
+            }
+            document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Campuran Memori + Kad (+50 Poin)';
+            const fb = document.getElementById('fbMem');
+            fb.classList.remove('hidden');
+            fb.className = 'fb err';
+            fb.textContent = '❌ Pasangan tidak sepadan! (-' + TIME_PENALTY_SECONDS + 's)';
+          }
         }, 650);
       }
     }
@@ -2791,11 +2805,13 @@
     if (memDiff === 'time') {
       const earnedTime = 50;
       prof.points += earnedTime;
+      memTimeLeft += TIME_BONUS_SECONDS;
       saveAll();
       syncUI();
       burstConfetti();
       tone(783.99, 0.22);
-      fb.textContent = '🎉 Padanan tepat! +' + earnedTime + ' Poin! Seterusnya: Susunan Corak!';
+      document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Bonus +' + TIME_BONUS_SECONDS + 's!';
+      fb.textContent = '🎉 Padanan tepat! +' + earnedTime + ' Poin & +' + TIME_BONUS_SECONDS + 's! Seterusnya: Susunan Corak!';
       setTimeout(function () {
         if (memDiff === 'time' && memTimeLeft > 0) {
           fb.classList.add('hidden');
@@ -2805,6 +2821,22 @@
         }
       }, 800);
     }
+  }
+
+  function endMemTimeMode() {
+    stopMemTimeModeTimer();
+    memTimeLeft = 0;
+    resetMemPlayState();
+    showPatternArea();
+    seq = [];
+    uSeq = [];
+    drawDots();
+    tone(180, 0.3, 'sawtooth');
+    document.getElementById('banner').textContent = '⏰ Masa tamat! Tekan Mula untuk main lagi.';
+    const fb = document.getElementById('fbMem');
+    fb.classList.remove('hidden');
+    fb.className = 'fb err';
+    fb.textContent = '⏰ Masa 45s tamat! Tekan butang Mula Campuran Masa untuk main semula.';
   }
 
   function startMemTimeMode() {
@@ -2827,18 +2859,7 @@
           document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Campuran Memori + Kad (+50 Poin)';
         }
       } else {
-        stopMemTimeModeTimer();
-        resetMemPlayState();
-        showPatternArea();
-        seq = [];
-        uSeq = [];
-        drawDots();
-        tone(180, 0.3, 'sawtooth');
-        document.getElementById('banner').textContent = '⏰ Masa tamat! Tekan Mula untuk main lagi.';
-        const fb = document.getElementById('fbMem');
-        fb.classList.remove('hidden');
-        fb.className = 'fb err';
-        fb.textContent = '⏰ Masa tamat! Tekan butang Mula Campuran Masa untuk main semula.';
+        endMemTimeMode();
       }
     }, 1000);
   }
@@ -2938,7 +2959,7 @@
       ? '5 langkah'
       : '🔒 Sederhana ' + lSedDone + '/' + puzzlesSederhana.length;
     document.getElementById('lSub-time').textContent = timeLogOpen
-      ? '100s • +50 Poin'
+      ? '45s • +50 Poin'
       : '🔒 Mudah ' + lMudahDone + '/' + puzzles.length;
   }
 
@@ -3053,8 +3074,13 @@
   function startMem() {
     if (showing || bonusState.active) return;
     const prof = getProfile();
-    if (memDiff === 'time' && !memTimeInterval) {
-      startMemTimeMode();
+    if (memDiff === 'time') {
+      if (!memTimeInterval || memTimeLeft <= 0) {
+        startMemTimeMode();
+      } else {
+        memTimeThemeIdx = Math.floor(Math.random() * themes.length);
+        applyTheme();
+      }
     }
     showPatternArea();
     const lvRef = (memDiff === 'time') ? 1 : prof.mem[memDiff].level;
@@ -3141,7 +3167,17 @@
     if (uSeq[s] !== seq[s]) {
       canTap = false;
       tone(180, 0.35, 'sawtooth');
-      fb.textContent = '❌ Ops, tersilap langkah ke-' + (s + 1) + '! Cuba lagi ya.';
+      if (memDiff === 'time') {
+        memTimeLeft = Math.max(0, memTimeLeft - TIME_PENALTY_SECONDS);
+        if (memTimeLeft <= 0) {
+          endMemTimeMode();
+          return;
+        }
+        document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Campuran Memori + Kad (+50 Poin)';
+        fb.textContent = '❌ Ops, tersilap langkah ke-' + (s + 1) + '! (-' + TIME_PENALTY_SECONDS + 's) Cuba lagi ya.';
+      } else {
+        fb.textContent = '❌ Ops, tersilap langkah ke-' + (s + 1) + '! Cuba lagi ya.';
+      }
       fb.className = 'fb err';
       document.getElementById('btnMem').disabled = false;
       document.getElementById('btnMem').textContent = memDiff === 'time'
@@ -3155,12 +3191,14 @@
       if (memDiff === 'time') {
         const earnedTime = 50;
         prof.points += earnedTime;
+        memTimeLeft += TIME_BONUS_SECONDS;
         saveAll();
         syncUI();
         burstConfetti();
         tone(587.33, 0.15);
         setTimeout(function () { tone(783.99, 0.3); }, 150);
-        fb.textContent = '🎉 Tepat! +' + earnedTime + ' Poin! Seterusnya: Kad Ingatan!';
+        document.getElementById('banner').textContent = '⏱️ Masa: ' + memTimeLeft + 's • Bonus +' + TIME_BONUS_SECONDS + 's!';
+        fb.textContent = '🎉 Tepat! +' + earnedTime + ' Poin & +' + TIME_BONUS_SECONDS + 's! Seterusnya: Kad Ingatan!';
         fb.className = 'fb ok';
         setTimeout(function () {
           if (memDiff === 'time' && memTimeLeft > 0) {
@@ -3280,6 +3318,26 @@
     }
   }
 
+  function endLogTimeMode() {
+    stopLogTimeModeTimer();
+    logTimeLeft = 0;
+    tone(180, 0.35, 'sawtooth');
+    document.getElementById('btnRun').disabled = true;
+    const prof = getProfile();
+    if (logTimeSolvedCount > (prof.log.time.bestSolved || 0)) {
+      prof.log.time.bestSolved = logTimeSolvedCount;
+      saveAll();
+    }
+    renderLogTimeBoard();
+    document.getElementById('logTimeBoardBox').classList.remove('hidden');
+    const totalEarned = logTimeSolvedCount * 50;
+    document.getElementById('sHint').textContent = '⏰ Masa Tamat! Jumlah: +' + totalEarned + ' Poin';
+    const fb = document.getElementById('fbLog');
+    fb.classList.remove('hidden');
+    fb.className = 'fb ok';
+    fb.textContent = '⏰ Masa 45s tamat! Anda jawab ' + logTimeSolvedCount + ' soalan betul (+' + totalEarned + ' Poin). Tekan Padam atau Masa untuk main lagi!';
+  }
+
   function startLogTimeModeTimer() {
     stopLogTimeModeTimer();
     if (logDiff !== 'time') return;
@@ -3291,22 +3349,7 @@
       if (logTimeLeft > 0) {
         document.getElementById('sHint').textContent = '⏱️ ' + logTimeLeft + 's • Betul: ' + logTimeSolvedCount + ' (+' + (logTimeSolvedCount * 50) + ' Poin)';
       } else {
-        stopLogTimeModeTimer();
-        tone(180, 0.35, 'sawtooth');
-        document.getElementById('btnRun').disabled = true;
-        const prof = getProfile();
-        if (logTimeSolvedCount > (prof.log.time.bestSolved || 0)) {
-          prof.log.time.bestSolved = logTimeSolvedCount;
-          saveAll();
-        }
-        renderLogTimeBoard();
-        document.getElementById('logTimeBoardBox').classList.remove('hidden');
-        const totalEarned = logTimeSolvedCount * 50;
-        document.getElementById('sHint').textContent = '⏰ Masa Tamat! Jumlah: +' + totalEarned + ' Poin';
-        const fb = document.getElementById('fbLog');
-        fb.classList.remove('hidden');
-        fb.className = 'fb ok';
-        fb.textContent = '⏰ Masa 100s tamat! Anda jawab ' + logTimeSolvedCount + ' soalan betul (+' + totalEarned + ' Poin). Tekan Padam atau Masa untuk main lagi!';
+        endLogTimeMode();
       }
     }, 1000);
   }
@@ -3368,7 +3411,7 @@
     document.getElementById('fbLog').classList.add('hidden');
     document.getElementById('btnRun').disabled = false;
     document.getElementById('lTag').textContent = logDiff === 'time'
-      ? 'Mod Masa (100s) • +50 Poin/Soalan'
+      ? 'Mod Masa (45s) • +50 Poin/Soalan'
       : 'Misi Logik ' + (lIdx + 1) + '/' + list.length + ' • ' + getDiffLabel(logDiff);
     renderLogTimeBoard();
     document.getElementById('lTitle').textContent = p.t;
@@ -3473,7 +3516,7 @@
     const fb = document.getElementById('fbLog');
     fb.classList.remove('hidden');
     if (logDiff === 'time' && logTimeLeft <= 0) {
-      fb.textContent = '⏰ Masa telah tamat! Tekan Padam atau tab Masa di atas untuk pusingan 100s baharu.';
+      fb.textContent = '⏰ Masa telah tamat! Tekan Padam atau tab Masa di atas untuk pusingan 45s baharu.';
       fb.className = 'fb err';
       return;
     }
@@ -3495,6 +3538,7 @@
         stopLogTimeModeTimer();
       } else {
         logTimeSolvedCount++;
+        logTimeLeft += TIME_BONUS_SECONDS;
         if (logTimeSolvedCount > (prof.log.time.bestSolved || 0)) {
           prof.log.time.bestSolved = logTimeSolvedCount;
         }
@@ -3504,7 +3548,12 @@
         tier.completed.push(lIdx);
       }
       const finishedAllLogInTier = logDiff !== 'time' && tier.completed.length >= list.length;
-      tier.idx = (lIdx + 1) % list.length;
+      if (logDiff === 'time' && (lIdx + 1) >= list.length) {
+        timeModeDeck = shuffleArray(puzzles.concat(puzzlesSederhana, puzzlesSusah));
+        tier.idx = 0;
+      } else {
+        tier.idx = (lIdx + 1) % list.length;
+      }
       prof.points += reward;
       saveAll();
       syncUI();
@@ -3537,8 +3586,9 @@
         burstConfetti();
         tone(587.33, 0.12);
         setTimeout(function () { tone(783.99, 0.2); }, 110);
-        document.getElementById('banner').textContent = '⚡ Pantas ' + currentUser + '! +' + reward + ' Poin!';
-        fb.textContent = '🎉 Betul! +' + reward + ' Poin! Terus ke soalan seterusnya...';
+        document.getElementById('sHint').textContent = '⏱️ ' + logTimeLeft + 's • Betul: ' + logTimeSolvedCount + ' (+' + (logTimeSolvedCount * 50) + ' Poin)';
+        document.getElementById('banner').textContent = '⚡ Pantas ' + currentUser + '! +' + reward + ' Poin & +' + TIME_BONUS_SECONDS + 's!';
+        fb.textContent = '🎉 Betul! +' + reward + ' Poin & +' + TIME_BONUS_SECONDS + 's! Terus ke soalan seterusnya...';
         fb.className = 'fb ok';
         setTimeout(function () {
           if (logDiff === 'time' && logTimeLeft > 0) {
@@ -3561,7 +3611,17 @@
     } else {
       tone(180, 0.35, 'sawtooth');
       triggerStage3DWrong();
-      fb.textContent = '❌ Susunan belum tepat. Semua langkah mesti ikut urutan betul!';
+      if (logDiff === 'time') {
+        logTimeLeft = Math.max(0, logTimeLeft - TIME_PENALTY_SECONDS);
+        if (logTimeLeft <= 0) {
+          endLogTimeMode();
+          return;
+        }
+        document.getElementById('sHint').textContent = '⏱️ ' + logTimeLeft + 's • Betul: ' + logTimeSolvedCount + ' (+' + (logTimeSolvedCount * 50) + ' Poin)';
+        fb.textContent = '❌ Susunan belum tepat (-' + TIME_PENALTY_SECONDS + 's)! Semua langkah mesti ikut urutan betul!';
+      } else {
+        fb.textContent = '❌ Susunan belum tepat. Semua langkah mesti ikut urutan betul!';
+      }
       fb.className = 'fb err';
     }
   }
