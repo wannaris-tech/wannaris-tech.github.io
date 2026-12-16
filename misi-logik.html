@@ -831,7 +831,20 @@
       </div>
 
       <div class="panel-box hidden" id="boardBox">
-        <div class="panel-title"><span>🏆 Rekod Poin Tertinggi</span><span id="closeBoard" style="cursor:pointer">✖</span></div>
+        <div class="panel-title">
+          <span>🏆 Rekod Poin Tertinggi</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <button type="button" class="btn-sm" id="btnResetBoard" style="padding:2px 7px;font-size:0.68rem;">Reset</button>
+            <span id="closeBoard" style="cursor:pointer">✖</span>
+          </span>
+        </div>
+        <div class="hidden" id="confirmResetBoardBox" style="background:#ffe9e4;border:1.5px solid #e07b6b;border-radius:10px;padding:7px 8px;margin-bottom:6px;font-size:0.76rem;color:#8c2c1e;font-weight:700;">
+          <div style="margin-bottom:5px;">Padam semua rekod markah tertinggi?</div>
+          <div style="display:flex;gap:6px;justify-content:flex-end;">
+            <button type="button" class="btn-sm" id="btnCancelResetBoard" style="padding:3px 9px;font-size:0.72rem;">Batal</button>
+            <button type="button" class="btn-sm" id="btnOkResetBoard" style="padding:3px 10px;font-size:0.72rem;background:#e05646;color:#fff;border-color:#b8382c;border-bottom-color:#8a241b;">OK</button>
+          </div>
+        </div>
         <div id="boardList">Belum ada rekod.</div>
       </div>
 
@@ -878,7 +891,20 @@
       </div>
 
       <div class="panel-box hidden" id="logTimeBoardBox">
-        <div class="panel-title"><span>🏆 Top 5 Terpantas (Mod Masa 100s)</span><span id="closeLogTimeBoard" style="cursor:pointer">✖</span></div>
+        <div class="panel-title">
+          <span>🏆 Top 5 Terpantas (Mod Masa 100s)</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            <button type="button" class="btn-sm" id="btnResetLogTimeBoard" style="padding:2px 7px;font-size:0.68rem;">Reset</button>
+            <span id="closeLogTimeBoard" style="cursor:pointer">✖</span>
+          </span>
+        </div>
+        <div class="hidden" id="confirmResetLogTimeBox" style="background:#ffe9e4;border:1.5px solid #e07b6b;border-radius:10px;padding:7px 8px;margin-bottom:6px;font-size:0.76rem;color:#8c2c1e;font-weight:700;">
+          <div style="margin-bottom:5px;">Padam semua rekod markah tertinggi?</div>
+          <div style="display:flex;gap:6px;justify-content:flex-end;">
+            <button type="button" class="btn-sm" id="btnCancelResetLogTime" style="padding:3px 9px;font-size:0.72rem;">Batal</button>
+            <button type="button" class="btn-sm" id="btnOkResetLogTime" style="padding:3px 10px;font-size:0.72rem;background:#e05646;color:#fff;border-color:#b8382c;border-bottom-color:#8a241b;">OK</button>
+          </div>
+        </div>
         <div id="logTimeBoardList">Belum ada rekod Mod Masa 100s.</div>
       </div>
 
@@ -2331,14 +2357,54 @@
 
   function toggleLogTimeBoard() {
     renderLogTimeBoard();
+    document.getElementById('confirmResetLogTimeBox').classList.add('hidden');
     document.getElementById('logTimeBoardBox').classList.toggle('hidden');
+  }
+
+  // Simpan data pengguna ke localStorage
+  function persistUsersData() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        usersData: usersData,
+        lastSavedUser: lastSavedUser,
+        memDiff: memDiff,
+        logDiff: logDiff
+      }));
+    } catch (e) {}
+  }
+
+  // Kosongkan semua rekod markah tertinggi (Top 5 Misi Memori)
+  function resetBoardRecords() {
+    Object.values(usersData).forEach(function (item) {
+      if (item && typeof item === 'object') {
+        item.points = 0;
+      }
+    });
+    persistUsersData();
+    syncUI();
+    renderBoard();
+    document.getElementById('confirmResetBoardBox').classList.add('hidden');
+    tone(300, 0.14, 'triangle');
+  }
+
+  // Kosongkan semua rekod Top 5 Masa (Mod Masa 100s Misi Logik)
+  function resetLogTimeRecords() {
+    Object.values(usersData).forEach(function (item) {
+      if (item && item.log && item.log.time) {
+        item.log.time.bestSolved = 0;
+      }
+    });
+    persistUsersData();
+    renderLogTimeBoard();
+    document.getElementById('confirmResetLogTimeBox').classList.add('hidden');
+    tone(300, 0.14, 'triangle');
   }
 
   function renderBoard() {
     const box = document.getElementById('boardList');
     box.innerHTML = '';
     const list = Object.values(usersData)
-      .filter(function (item) { return item && typeof item.name === 'string'; })
+      .filter(function (item) { return item && typeof item.name === 'string' && (item.points || 0) > 0; })
       .sort(function (a, b) {
         if ((b.points || 0) !== (a.points || 0)) return (b.points || 0) - (a.points || 0);
         const aLv = (a.mem && a.mem.easy) ? a.mem.easy.level : 1;
@@ -2370,6 +2436,7 @@
 
   function toggleBoard() {
     renderBoard();
+    document.getElementById('confirmResetBoardBox').classList.add('hidden');
     document.getElementById('boardBox').classList.toggle('hidden');
     if (!document.getElementById('boardBox').classList.contains('hidden')) {
       document.getElementById('mapBox').classList.add('hidden');
@@ -3537,6 +3604,13 @@
       document.getElementById('btnReplayMem').addEventListener('click', replayMem);
       document.getElementById('closeMap').addEventListener('click', toggleMap);
       document.getElementById('closeBoard').addEventListener('click', toggleBoard);
+      document.getElementById('btnResetBoard').addEventListener('click', function () {
+        document.getElementById('confirmResetBoardBox').classList.remove('hidden');
+      });
+      document.getElementById('btnCancelResetBoard').addEventListener('click', function () {
+        document.getElementById('confirmResetBoardBox').classList.add('hidden');
+      });
+      document.getElementById('btnOkResetBoard').addEventListener('click', resetBoardRecords);
       document.getElementById('mDiff-easy').addEventListener('click', function () { setMemDiff('easy'); });
       document.getElementById('mDiff-medium').addEventListener('click', function () { setMemDiff('medium'); });
       document.getElementById('mDiff-hard').addEventListener('click', function () { setMemDiff('hard'); });
@@ -3552,6 +3626,13 @@
       document.getElementById('btnMem').addEventListener('click', startMem);
       document.getElementById('btnToggleLogTimeBoard').addEventListener('click', toggleLogTimeBoard);
       document.getElementById('closeLogTimeBoard').addEventListener('click', toggleLogTimeBoard);
+      document.getElementById('btnResetLogTimeBoard').addEventListener('click', function () {
+        document.getElementById('confirmResetLogTimeBox').classList.remove('hidden');
+      });
+      document.getElementById('btnCancelResetLogTime').addEventListener('click', function () {
+        document.getElementById('confirmResetLogTimeBox').classList.add('hidden');
+      });
+      document.getElementById('btnOkResetLogTime').addEventListener('click', resetLogTimeRecords);
       document.getElementById('btnUseHint').addEventListener('click', useHint);
       document.getElementById('btnClearSlots').addEventListener('click', clearSlots);
       document.getElementById('btnRun').addEventListener('click', runPlan);
