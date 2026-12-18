@@ -58,14 +58,14 @@ src="https://www.facebook.com/tr?id=1852598395964459&ev=PageView&noscript=1"
   <p class="sub">Pilih permainan pendidikan untuk anak anda</p>
 
   <button type="button" class="btn-combo" onclick="pilihSemuaCombo()">
-    🔥 PROMO 100 PEMBELI PERTAMA: COMBO SEMUA GAME (RM29.90)<br>
-  <span style="font-size:12px; font-weight:normal;">Harga Asal <del>RM49.90</del> • Jimat RM20.00 + PERCUMA Game Misi Angkasa!</span>
+    🔥 PROMO COMBO: SEMUA 4 GAME (RM39.90)<br>
+    <span style="font-size:12px; font-weight:normal;">Atau pilih mana-mana 3 game RM29.90 • PERCUMA Game Misi Angkasa!</span>
   </button>
 
   <label class="pilihan-game" id="label-tappy">
     <div>
       <strong>🍞 Kedai Roti Tappy</strong><br>
-      <span style="font-size:13px; color:#64748b;">Membilang, asas nombor & operasi tambah tolak</span>
+      <span style="font-size:13px; color:#64748b;">Membilang, asas nombor &amp; operasi tambah tolak</span>
     </div>
     <div style="display:flex; align-items:center; flex-shrink:0; margin-left:10px;">
       <span style="font-weight:bold; margin-right:8px;"><del style="color:#94a3b8; font-weight:normal; font-size:12px;">RM19.90</del> RM12.90</span>
@@ -76,7 +76,7 @@ src="https://www.facebook.com/tr?id=1852598395964459&ev=PageView&noscript=1"
   <label class="pilihan-game" id="label-english">
     <div>
       <strong>🔤 English First Words</strong><br>
-      <span style="font-size:13px; color:#64748b;">Fonik asas, kosa kata, ejaan & perbualan asas Bahasa Inggeris</span>
+      <span style="font-size:13px; color:#64748b;">Fonik asas, kosa kata, ejaan &amp; perbualan asas Bahasa Inggeris</span>
     </div>
     <div style="display:flex; align-items:center; flex-shrink:0; margin-left:10px;">
      <span style="font-weight:bold; margin-right:8px;"><del style="color:#94a3b8; font-weight:normal; font-size:12px;">RM19.90</del> RM12.90</span>
@@ -87,11 +87,22 @@ src="https://www.facebook.com/tr?id=1852598395964459&ev=PageView&noscript=1"
   <label class="pilihan-game" id="label-pasar">
     <div>
       <strong>🛒 Pasar Mini Bijak</strong><br>
-      <span style="font-size:13px; color:#64748b;">Mengecam wang, padanan logik & kemahiran berfikir</span>
+      <span style="font-size:13px; color:#64748b;">Mengecam wang, padanan logik &amp; kemahiran berfikir</span>
     </div>
     <div style="display:flex; align-items:center; flex-shrink:0; margin-left:10px;">
      <span style="font-weight:bold; margin-right:8px;"><del style="color:#94a3b8; font-weight:normal; font-size:12px;">RM19.90</del> RM12.90</span>
       <input type="checkbox" value="pasar" class="chk-game" onchange="kemaskiniHarga()">
+    </div>
+  </label>
+
+  <label class="pilihan-game" id="label-logik">
+    <div>
+      <strong>🧠 Misi Logik &amp; Memori 3D</strong><br>
+      <span style="font-size:13px; color:#64748b;">Susunan langkah harian 3D interaktif &amp; cabaran memori</span>
+    </div>
+    <div style="display:flex; align-items:center; flex-shrink:0; margin-left:10px;">
+     <span style="font-weight:bold; margin-right:8px;"><del style="color:#94a3b8; font-weight:normal; font-size:12px;">RM19.90</del> RM12.90</span>
+      <input type="checkbox" value="logik" class="chk-game" onchange="kemaskiniHarga()">
     </div>
   </label>
 
@@ -130,9 +141,11 @@ src="https://www.facebook.com/tr?id=1852598395964459&ev=PageView&noscript=1"
 </div>
 <script>
   const URL_APPS_SCRIPT = ["https:", "", "script." + "google.com", "macros", "s", "AKfycbx93hmttJCzlsVMqk2K1Ly34eFvPtUeaDcishAYvoL3KNu9qdB-as1-V_H4lw2mBLCUDw", "exec"].join("/");
-if (localStorage.getItem("celikplay_games")) {
+
+  if (localStorage.getItem("celikplay_games")) {
     document.getElementById("barKembali").style.display = "block";
   }
+
   function pilihSemuaCombo() {
     document.querySelectorAll('.chk-game').forEach(chk => chk.checked = true);
     kemaskiniHarga();
@@ -157,10 +170,14 @@ if (localStorage.getItem("celikplay_games")) {
     const paparanHarga = document.getElementById('paparanHarga');
 
     let total = 0;
-    if (jumlahDipilih === 3) {
+    if (jumlahDipilih === 4) {
+      total = 39.90;
+      kotakBonus.classList.add('terbuka');
+      statusBonus.innerText = "Tahniah! Combo Semua 4 Game + Misi Angkasa disertakan percuma.";
+    } else if (jumlahDipilih === 3) {
       total = 29.90;
       kotakBonus.classList.add('terbuka');
-      statusBonus.innerText = "Tahniah! Game Misi Angkasa disertakan percuma.";
+      statusBonus.innerText = "Tahniah! Combo 3 Game + Misi Angkasa disertakan percuma.";
     } else {
       total = jumlahDipilih * 12.90;
       kotakBonus.classList.remove('terbuka');
@@ -171,57 +188,67 @@ if (localStorage.getItem("celikplay_games")) {
   }
 
   function prosesBayaran() {
-    const nama = document.getElementById('namaPembeli').value.trim();
-    const email = document.getElementById('emailPembeli').value.trim();
-    const btn = document.getElementById('btnBayar');
-    
-    let gamesDipilih = [];
-    document.querySelectorAll('.chk-game:checked').forEach(chk => {
-      gamesDipilih.push(chk.value);
-    });
-
-    if (gamesDipilih.length === 0) {
-      alert("Sila pilih sekurang-kurangnya 1 permainan.");
-      return;
-    }
-    if (!nama || !email) {
-      alert("Sila isi nama dan alamat e-mel anda.");
-      return;
-    }
-
-    if (gamesDipilih.length === 3) {
-      gamesDipilih.push("angkasa");
-    }
-
-    btn.innerText = "Menjana Bil Billplz...";
-    btn.disabled = true;
-
-    fetch(URL_APPS_SCRIPT, {
-      method: "POST",
-      body: JSON.stringify({
-        tindakan: "cipta_bil",
-        nama: nama,
-        email: email,
-        games: gamesDipilih,
-        gabung: "ya"
-      })
-    })
-    .then(res => res.json())
-    .then(data => {
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        alert("Ralat menjana bil. Sila cuba lagi.");
-        btn.innerText = "Teruskan ke Pembayaran FPX";
-        btn.disabled = false;
-      }
-    })
-    .catch(err => {
-      alert("Ralat sambungan. Sila semak internet anda.");
-      btn.innerText = "Teruskan ke Pembayaran FPX";
-      btn.disabled = false;
-    });
-  }
+  const nama = document.getElementById('namaPembeli').value.trim();
+const email = document.getElementById('emailPembeli').value.trim();
+const btn = document.getElementById('btnBayar');
+let gamesDipilih = [];
+document.querySelectorAll('.chk-game:checked').forEach(chk => {
+gamesDipilih.push(chk.value);
+});
+if (gamesDipilih.length === 0) {
+alert("Sila pilih sekurang-kurangnya 1 permainan.");
+return;
+}
+if (!nama || !email) {
+alert("Sila isi nama dan alamat e-mel anda.");
+return;
+}
+if (gamesDipilih.length >= 3) {
+gamesDipilih.push("angkasa");
+}
+btn.innerText = "Menjana Bil Billplz...";
+btn.disabled = true;
+fetch(URL_APPS_SCRIPT, {
+method: "POST",
+body: JSON.stringify({
+tindakan: "cipta_bil",
+nama: nama,
+email: email,
+games: gamesDipilih,
+gabung: "ya"
+})
+})
+.then(res => res.json())
+.then(data => {
+if (data.url) {
+window.location.href = data.url;
+} else {
+alert("Ralat menjana bil. Sila cuba lagi.");
+btn.innerText = "Teruskan ke Pembayaran FPX";
+btn.disabled = false;
+}
+})
+.catch(err => {
+alert("Ralat sambungan. Sila semak internet anda.");
+btn.innerText = "Teruskan ke Pembayaran FPX";
+btn.disabled = false;
+});
+}
+// Auto-tick jika dibuka melalui pautan seperti sales.html?pilih=logik
+const urlParams = new URLSearchParams(window.location.search);
+const pilihAuto = urlParams.get('pilih');
+if (pilihAuto) {
+if (pilihAuto === 'semua' || pilihAuto === 'combo') {
+pilihSemuaCombo();
+} else {
+const senaraiAuto = pilihAuto.split(',');
+senaraiAuto.forEach(g => {
+const chk = document.querySelector('.chk-game[value="' + g.trim() + '"]');
+if (chk) chk.checked = true;
+});
+kemaskiniHarga();
+}
+}
 </script>
 </body>
 </html>
