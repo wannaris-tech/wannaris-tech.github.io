@@ -31,9 +31,9 @@
   </div>
 
   <div style="text-align: center; margin-bottom: 10px;">
-  <img src="logo.png" alt="CelikPlay Logo" style="width: 130px; height: auto; border-radius: 50%;">
-</div>
-<h1>Lobi Permainan</h1>
+    <img src="logo.png" alt="CelikPlay Logo" style="width: 130px; height: auto; border-radius: 50%;">
+  </div>
+  <h1>Lobi Permainan</h1>
   <p style="color:#475569;">Pilih permainan yang telah diaktifkan untuk anak anda:</p>
 
   <div class="grid-game">
@@ -55,6 +55,12 @@
       <a href="/pasar/" class="btn-main" id="btn-pasar">🔒 Terkunci</a>
     </div>
 
+    <div class="kad-game terkunci" id="kad-logik">
+      <div style="font-size:40px;">🧠</div>
+      <h3>Misi Logik &amp; Memori 3D</h3>
+      <a href="/logik/" class="btn-main" id="btn-logik">🔒 Terkunci</a>
+    </div>
+
     <div class="kad-game terkunci" id="kad-angkasa">
       <div style="font-size:40px;">🚀</div>
       <h3>Misi Angkasa (Bonus)</h3>
@@ -67,11 +73,11 @@
   </p>
 
   <p style="font-size: 13px; color: #64748b; margin-top: 10px;">
-  Ada kod akses lain? <a href="#" onclick="tukarKod(); return false;" style="color: #0284c7; font-weight: bold;">Tukar Kod di sini</a>
-</p>
+    Ada kod akses lain? <a href="#" onclick="tukarKod(); return false;" style="color: #0284c7; font-weight: bold;">Tukar Kod di sini</a>
+  </p>
 
 <script>
- const URL_APPS_SCRIPT = ["https:", "", "script." + "google.com", "macros", "s", "AKfycbx93hmttJCzlsVMqk2K1Ly34eFvPtUeaDcishAYvoL3KNu9qdB-as1-V_H4lw2mBLCUDw", "exec"].join("/");
+  const URL_APPS_SCRIPT = ["https:", "", "script." + "google.com", "macros", "s", "AKfycbx93hmttJCzlsVMqk2K1Ly34eFvPtUeaDcishAYvoL3KNu9qdB-as1-V_H4lw2mBLCUDw", "exec"].join("/");
 
   let deviceId = localStorage.getItem("celikplay_device_id");
   if (!deviceId) {
@@ -81,7 +87,7 @@
 
   function bukaKunciGame(senaraiString) {
     const senarai = senaraiString.toLowerCase();
-    const semuaGame = ["tappy", "english", "pasar", "angkasa"];
+    const semuaGame = ["tappy", "english", "pasar", "logik", "angkasa"];
 
     semuaGame.forEach(nama => {
       const kad = document.getElementById("kad-" + nama);
@@ -101,7 +107,7 @@
     });
   }
 
-function tukarKod() {
+  function tukarKod() {
     document.getElementById("inputKod").value = "";
     document.getElementById("mesejRalat").style.display = "none";
     document.getElementById("skrinKunci").style.display = "flex";
