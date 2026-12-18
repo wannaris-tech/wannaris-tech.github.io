@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Misi Logik & Memori 3D – CelikPlay</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f0fdf4; color: #1e293b; line-height: 1.6; padding-bottom: 85px; }
+    .container { max-width: 540px; margin: 0 auto; background: #ffffff; min-height: 100vh; box-shadow: 0 0 25px rgba(0,0,0,0.06); }
+    
+    /* Header & Hero */
+    .header { text-align: center; padding: 24px 20px 10px; background: linear-gradient(180deg, #dcfce7 0%, #ffffff 100%); }
+    .logo { width: 95px; height: auto; border-radius: 50%; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    .badge-top { display: inline-block; background: #15803d; color: #ffffff; font-size: 12px; font-weight: bold; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px; }
+    h1 { font-size: 25px; color: #0f172a; line-height: 1.3; margin-bottom: 12px; }
+    .sub-hero { font-size: 15px; color: #475569; margin-bottom: 20px; }
+    
+    /* CTA Button */
+    .btn-utama { display: block; width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; text-decoration: none; text-align: center; padding: 16px 20px; border-radius: 14px; font-size: 17px; font-weight: bold; box-shadow: 0 6px 15px rgba(16,185,129,0.35); transition: transform 0.15s; }
+    .btn-utama:active { transform: scale(0.98); }
+    .nota-bawah-btn { font-size: 12px; color: #64748b; text-align: center; margin-top: 8px; }
+
+    /* Sections */
+    .section { padding: 24px 20px; border-top: 1px solid #f1f5f9; }
+    h2 { font-size: 20px; color: #0f172a; margin-bottom: 14px; text-align: center; }
+
+    /* Feature Cards */
+    .kad-ciri { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 12px; display: flex; gap: 14px; align-items: flex-start; }
+    .ikon-ciri { font-size: 28px; flex-shrink: 0; background: #dcfce7; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+    .kad-ciri h3 { font-size: 16px; color: #0f172a; margin-bottom: 4px; }
+    .kad-ciri p { font-size: 14px; color: #475569; }
+
+    /* Highlight Family Box */
+    .kotak-keluarga { background: #fefce8; border: 2px dashed #eab308; border-radius: 14px; padding: 18px; text-align: center; }
+    .kotak-keluarga h3 { color: #854d0e; font-size: 17px; margin-bottom: 6px; }
+    .kotak-keluarga p { font-size: 14px; color: #713f12; }
+
+    /* Price Box */
+    .kotak-harga { background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%); border: 2px solid #10b981; border-radius: 18px; padding: 24px 20px; text-align: center; }
+    .label-promo { display: inline-block; background: #ef4444; color: white; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; }
+    .harga-asal { font-size: 15px; color: #94a3b8; }
+    .harga-promo { font-size: 40px; font-weight: 800; color: #059669; line-height: 1.1; margin: 6px 0 14px; }
+    .senarai-semak { list-style: none; text-align: left; max-width: 320px; margin: 0 auto 20px; font-size: 14px; color: #334155; }
+    .senarai-semak li { margin-bottom: 8px; }
+
+    /* Cross-sell Promo.html */
+    .kotak-combo { background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 18px; text-align: center; }
+    .kotak-combo h3 { font-size: 16px; color: #92400e; margin-bottom: 6px; }
+    .kotak-combo p { font-size: 13px; color: #78350f; margin-bottom: 12px; }
+    .btn-sekunder { display: inline-block; background: #f59e0b; color: white; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: bold; }
+
+    /* FAQ */
+    .faq-item { margin-bottom: 14px; }
+    .faq-item strong { display: block; font-size: 14px; color: #0f172a; margin-bottom: 3px; }
+    .faq-item p { font-size: 13px; color: #475569; }
+
+    /* Footer */
+    .footer { text-align: center; padding: 20px; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #ffffff; border-top: 1px solid #e2e8f0; padding: 12px 16px; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); z-index: 999; }
+    .sticky-inner { max-width: 540px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .sticky-harga { font-size: 12px; color: #64748b; line-height: 1.2; }
+    .sticky-harga strong { font-size: 20px; color: #059669; display: block; }
+    .btn-sticky { background: #10b981; color: white; text-decoration: none; padding: 12px 22px; border-radius: 10px; font-weight: bold; font-size: 15px; flex-shrink: 0; }
+  </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://facebook.net');
+  fbq('init', '1852598395964459');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { content_name: 'Misi Logik & Memori 3D', value: 12.90, currency: 'MYR' });
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+src="https://facebook.com"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<div class="container">
+  <!-- HERO -->
+  <div class="header">
+    <img src="logo.png" alt="Logo CelikPlay" class="logo">
+    <div><span class="badge-top">✨ BAHARU: PERMAINAN 3D BAHASA MELAYU</span></div>
+    <h1>Tukar <em>Screen Time</em> Anak Jadi Waktu Latih Otak Bersama Keluarga!</h1>
+    <p class="sub-hero">
+      <strong>Misi Logik &amp; Memori 3D</strong> membantu anak berumur 5–8 tahun berlatih menyusun langkah harian dan menguatkan daya ingatan sambil bermain dengan ibu ayah.
+    </p>
+    <a href="sales.html?pilih=logik" class="btn-utama">Dapatkan Sekarang – RM12.90 👉</a>
+    <p class="nota-bawah-btn">Bayar sekali sahaja • Terus main di telefon/tablet • Bebas iklan</p>
+  </div>
+
+  <!-- APA YANG ADA DALAM GAME INI -->
+  <div class="section">
+    <h2>2 Mod Permainan Dalam 1 Aplikasi</h2>
+
+    <div class="kad-ciri">
+      <div class="ikon-ciri">🧠</div>
+      <div>
+        <h3>Misi Logik (Pentas 3D Interaktif)</h3>
+        <p>Anak menyusun langkah aktiviti harian (seperti cuci tangan, beli roti, mandikan kucing). Jika betul, watak 3D akan berjalan dan melompat gembira beserta kesan bunyi ceria!</p>
+      </div>
+    </div>
+
+    <div class="kad-ciri">
+      <div class="ikon-ciri">⚡</div>
+      <div>
+        <h3>Misi Memori &amp; Cabaran Masa</h3>
+        <p>Latih fokus dan daya ingatan anak dengan mengingati susunan corak. Lengkap dengan Mod Masa berterusan (bonus +5 saat setiap jawapan betul!).</p>
+      </div>
+    </div>
+
+    <div class="kad-ciri">
+      <div class="ikon-ciri">🏆</div>
+      <div>
+        <h3>Papan Markah Top 5 Keluarga</h3>
+        <p>Cipta suasana seronok di rumah—ibu, ayah, dan anak boleh berlumba memecahkan rekod siapa juara nombor 1 di rumah! Boleh di-<em>reset</em> bila-bila masa.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- KOTAK KELUARGA -->
+  <div class="section">
+    <div class="kotak-keluarga">
+      <h3>👨‍👩‍👧‍👦 Selamat &amp; Mesra Kanak-Kanak</h3>
+      <p>100% Bahasa Melayu, tiada iklan <em>pop-up</em> yang mengganggu, tiada pautan luar merbahaya, dan tidak perlu muat turun fail berat yang memenuhkan memori telefon anda.</p>
+    </div>
+  </div>
+
+  <!-- HARGA PROMO -->
+  <div class="section">
+    <div class="kotak-harga">
+      <span class="label-promo">🔥 PROMO 100 PEMBELI PERTAMA</span>
+      <h2>Misi Logik &amp; Memori 3D</h2>
+      <div class="harga-asal">Harga Asal: <del>RM19.90</del></div>
+      <div class="harga-promo">RM12.90</div>
+      
+      <ul class="senarai-semak">
+        <li>✅ <strong>Bayar sekali, akses selamanya</strong> (Tiada caj bulanan)</li>
+        <li>✅ <strong>Sah sehingga 3 peranti keluarga</strong> (Telefon/Tablet/PC)</li>
+        <li>✅ <strong>Klik &amp; terus main</strong> melalui pelayar web</li>
+        <li>✅ <strong>Kod akses dihantar automatik</strong> ke e-mel selepas bayaran FPX</li>
+      </ul>
+
+      <a href="sales.html?pilih=logik" class="btn-utama">AMBIL PROMO RM12.90 SEKARANG 👉</a>
+    </div>
+  </div>
+
+  <!-- CROSS-SELL KE PROMO.HTML -->
+  <div class="section">
+    <div class="kotak-combo">
+      <h3>🎁 Mahu Lebih Jimat Dengan Pakej Combo?</h3>
+      <p>CelikPlay juga mempunyai permainan <strong>Matematik (Kedai Roti Tappy)</strong>, <strong>Kenal Wang (Pasar Mini Bijak)</strong> &amp; <strong>English First Words</strong>. Pilih mana-mana 3 game hanya RM29.90 + PERCUMA Game Misi Angkasa!</p>
+      <a href="promo.html" class="btn-sekunder">Lihat Semua Game CelikPlay →</a>
+    </div>
+  </div>
+
+  <!-- FAQ RINGKAS -->
+  <div class="section">
+    <h2>Soalan Lazim (FAQ)</h2>
+    <div class="faq-item">
+      <strong>1. Bagaimana cara main selepas bayar?</strong>
+      <p>Sebaik selesai bayaran FPX, pautan Lobi Permainan dan Kod Akses akan terus dihantar ke e-mel anda secara automatik.</p>
+    </div>
+    <div class="faq-item">
+      <strong>2. Perlu muat turun aplikasi di Play Store / App Store?</strong>
+      <p>Tidak perlu. Anda cuma klik pautan dan terus main di Chrome atau Safari (boleh juga disimpan di skrin utama seperti aplikasi biasa).</p>
+    </div>
+    <div class="faq-item">
+      <strong>3. Sesuai untuk anak umur berapa?</strong>
+      <p>Sangat sesuai untuk kanak-kanak berumur 5 hingga 8 tahun, dan seronok dimainkan bersama ibu bapa.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2026 CelikPlay • Dimiliki oleh Nurwan Trading
+  </div>
+</div>
+<!-- STICKY BOTTOM BAR -->
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="sticky-harga">
+      Promo Terhad <del>RM19.90</del>
+      <strong>RM12.90</strong>
+    </div>
+    <a href="sales.html?pilih=logik" class="btn-sticky">Beli Sekarang 👉</a>
+  </div>
+</div>
+
+</body>
+</html>
